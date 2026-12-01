@@ -1,0 +1,27 @@
+Wide-swing 1:2 cascode current mirror DC ratio and Rout TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IREF VDD IIN 20u
+ICBI IBIAS_C VSS 20u
+VOUT IOUT 0 1.0
+XDUT IIN IOUT IBIAS_C VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+dc VOUT 0.6 1.4 0.4
+meas dc i_lo find i(VOUT) at=0.6
+meas dc i_mid find i(VOUT) at=1.0
+meas dc i_hi find i(VOUT) at=1.4
+let io_lo = abs(i_lo)
+let io_mid = abs(i_mid)
+let io_hi = abs(i_hi)
+let ratio_mid = io_mid / 20e-6
+let rout_ohm = 0.8 / max(abs(io_hi - io_lo), 1e-12)
+echo RESULT ratio_mid = $&ratio_mid
+echo RESULT rout_ohm = $&rout_ohm
+quit
+.endc
+.end

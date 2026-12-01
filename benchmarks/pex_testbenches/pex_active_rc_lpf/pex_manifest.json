@@ -1,0 +1,37 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "ac_lpf",
+      "tb": "tb/ac_lpf.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "passband_gain_dB",
+          "unit": "dB",
+          "min": -1.0,
+          "max": 1.0
+        },
+        {
+          "name": "fc_3db_Hz",
+          "unit": "Hz",
+          "min": 7500000.0,
+          "max": 13500000.0
+        },
+        {
+          "name": "peaking_dB",
+          "unit": "dB",
+          "max": 2.5
+        },
+        {
+          "name": "stopband_atten_dB",
+          "unit": "dB",
+          "min": 20.0
+        }
+      ]
+    }
+  ]
+}

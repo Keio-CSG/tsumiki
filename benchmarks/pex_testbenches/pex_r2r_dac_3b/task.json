@@ -1,0 +1,298 @@
+{
+  "id": "pex_r2r_dac_3b",
+  "tier": "T4",
+  "family": "pex_r2r_dac_3b",
+  "variant": 0,
+  "seed": 1229796082,
+  "generator_version": "tsumiki.benchmark.1.0",
+  "subckt": "TOP",
+  "ports": [
+    "B0",
+    "B1",
+    "B2",
+    "VOUT",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_i0p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "B0B",
+        "B0",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.5,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_i0n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "B0B",
+        "B0",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_d0p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "S0",
+        "B0B",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 0.2,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_d0n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "S0",
+        "B0B",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.2,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_i1p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "B1B",
+        "B1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.5,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_i1n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "B1B",
+        "B1",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_d1p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "S1",
+        "B1B",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 0.2,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_d1n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "S1",
+        "B1B",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.2,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_i2p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "B2B",
+        "B2",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.5,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_i2n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "B2B",
+        "B2",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_d2p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "S2",
+        "B2B",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 0.2,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_d2n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "S2",
+        "B2B",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.2,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XR_t",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "N0",
+        "VSS",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 12.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_2r0",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "S0",
+        "N0",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 12.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_r01",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "N0",
+        "N1",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_2r1",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "S1",
+        "N1",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 12.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_r12",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "N1",
+        "VOUT",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_2r2",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "S2",
+        "VOUT",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 12.0,
+      "nf": 1,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP B0 B1 B2 VOUT VDD VSS\nXM_i0p B0B B0 VDD VDD sky130_fd_pr__pfet_01v8 w=5.0 l=0.2 nf=2 m=1\nXM_i0n B0B B0 VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.2 nf=2 m=1\nXM_d0p S0 B0B VDD VDD sky130_fd_pr__pfet_01v8 w=24.0 l=0.2 nf=4 m=1\nXM_d0n S0 B0B VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.2 nf=4 m=1\nXM_i1p B1B B1 VDD VDD sky130_fd_pr__pfet_01v8 w=5.0 l=0.2 nf=2 m=1\nXM_i1n B1B B1 VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.2 nf=2 m=1\nXM_d1p S1 B1B VDD VDD sky130_fd_pr__pfet_01v8 w=24.0 l=0.2 nf=4 m=1\nXM_d1n S1 B1B VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.2 nf=4 m=1\nXM_i2p B2B B2 VDD VDD sky130_fd_pr__pfet_01v8 w=5.0 l=0.2 nf=2 m=1\nXM_i2n B2B B2 VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.2 nf=2 m=1\nXM_d2p S2 B2B VDD VDD sky130_fd_pr__pfet_01v8 w=24.0 l=0.2 nf=4 m=1\nXM_d2n S2 B2B VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.2 nf=4 m=1\nXR_t N0 VSS VSS sky130_fd_pr__res_high_po_0p69 l=12.0\nXR_2r0 S0 N0 VSS sky130_fd_pr__res_high_po_0p69 l=12.0\nXR_r01 N0 N1 VSS sky130_fd_pr__res_high_po_0p69 l=6.0\nXR_2r1 S1 N1 VSS sky130_fd_pr__res_high_po_0p69 l=12.0\nXR_r12 N1 VOUT VSS sky130_fd_pr__res_high_po_0p69 l=6.0\nXR_2r2 S2 VOUT VSS sky130_fd_pr__res_high_po_0p69 l=12.0\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 2776.5,
+  "area_ratio_limit": 1.5,
+  "description": "3-bit R-2R poly-resistor ladder DAC with non-inverting low-Ron CMOS bit-switch drivers.",
+  "split": "rc_pex"
+}

@@ -1,0 +1,40 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_vco_tune",
+      "tb": "tb/tran_vco_tune.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 180,
+      "measures": [
+        {
+          "name": "vpp_mid_V",
+          "unit": "V",
+          "min": 1.4
+        },
+        {
+          "name": "f_lo_Hz",
+          "unit": "Hz",
+          "min": 20000000.0
+        },
+        {
+          "name": "df_lo_mid_Hz",
+          "unit": "Hz",
+          "min": 20000000.0
+        },
+        {
+          "name": "df_mid_hi_Hz",
+          "unit": "Hz",
+          "min": 20000000.0
+        },
+        {
+          "name": "tuning_ratio",
+          "unit": "ratio",
+          "min": 1.8
+        }
+      ]
+    }
+  ]
+}

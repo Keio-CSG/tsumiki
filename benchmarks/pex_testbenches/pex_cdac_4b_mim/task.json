@@ -1,0 +1,379 @@
+{
+  "id": "pex_cdac_4b_mim",
+  "tier": "T4",
+  "family": "pex_cdac_4b_mim",
+  "variant": 0,
+  "seed": 3842938138,
+  "generator_version": "tsumiki.benchmark.1.0",
+  "subckt": "TOP",
+  "ports": [
+    "B0B",
+    "B1B",
+    "B2B",
+    "B3B",
+    "RST",
+    "VOUT",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_d0p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "S0",
+        "B0B",
+        "VDD",
+        "VDD"
+      ],
+      "w": 5.0,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_d0n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "S0",
+        "B0B",
+        "VSS",
+        "VSS"
+      ],
+      "w": 3.5,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_d1p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "S1",
+        "B1B",
+        "VDD",
+        "VDD"
+      ],
+      "w": 5.0,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_d1n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "S1",
+        "B1B",
+        "VSS",
+        "VSS"
+      ],
+      "w": 3.5,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_d2p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "S2",
+        "B2B",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 0.2,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_d2n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "S2",
+        "B2B",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.2,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_d3p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "S3",
+        "B3B",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.2,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_d3n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "S3",
+        "B3B",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 0.2,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_rst",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VOUT",
+        "RST",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.2,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XC_term",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b0",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S0"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b1_0",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S1"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b1_1",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S1"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b2_0",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S2"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b2_1",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S2"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b2_2",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S2"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b2_3",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S2"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b3_0",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S3"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b3_1",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S3"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b3_2",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S3"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b3_3",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S3"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b3_4",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S3"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b3_5",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S3"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b3_6",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S3"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_b3_7",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "S3"
+      ],
+      "w": 6.0,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP B0B B1B B2B B3B RST VOUT VDD VSS\nXM_d0p S0 B0B VDD VDD sky130_fd_pr__pfet_01v8 w=10.0 l=0.2 nf=2 m=1\nXM_d0n S0 B0B VSS VSS sky130_fd_pr__nfet_01v8 w=7.0 l=0.2 nf=2 m=1\nXM_d1p S1 B1B VDD VDD sky130_fd_pr__pfet_01v8 w=10.0 l=0.2 nf=2 m=1\nXM_d1n S1 B1B VSS VSS sky130_fd_pr__nfet_01v8 w=7.0 l=0.2 nf=2 m=1\nXM_d2p S2 B2B VDD VDD sky130_fd_pr__pfet_01v8 w=24.0 l=0.2 nf=4 m=1\nXM_d2n S2 B2B VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.2 nf=4 m=1\nXM_d3p S3 B3B VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.2 nf=4 m=1\nXM_d3n S3 B3B VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=0.2 nf=4 m=1\nXM_rst VOUT RST VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.2 nf=2 m=1\nXC_term VOUT VSS sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b0 VOUT S0 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b1_0 VOUT S1 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b1_1 VOUT S1 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b2_0 VOUT S2 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b2_1 VOUT S2 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b2_2 VOUT S2 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b2_3 VOUT S2 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b3_0 VOUT S3 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b3_1 VOUT S3 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b3_2 VOUT S3 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b3_3 VOUT S3 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b3_4 VOUT S3 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b3_5 VOUT S3 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b3_6 VOUT S3 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\nXC_b3_7 VOUT S3 sky130_fd_pr__cap_mim_m3_1 w=6.0 l=6.0 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 16051.5,
+  "area_ratio_limit": 1.5,
+  "description": "4-bit binary-weighted charge-redistribution MIM CDAC using 16 matched 6x6um unit MIM capacitors (1:1:2:4:8), scaled CMOS bottom-plate drivers, and a top-plate reset switch.",
+  "split": "rc_pex"
+}

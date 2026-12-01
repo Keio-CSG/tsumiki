@@ -1,0 +1,15 @@
+.subckt TOP IIN IOUT2 IOUT4 IBIAS_B VDD VSS
+XM_pb0 IBIAS_B IBIAS_B VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=1.0 nf=2 m=1
+XM_m0 DN0 IIN VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.5 nf=2 m=1
+XM_c0 IIN VG_C0 DN0 VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1
+XM_gb0_n VG_C0 DN0 VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=1.0 nf=2 m=1
+XM_gb0_p VG_C0 IBIAS_B VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=1.0 nf=2 m=1
+XM_m2 DN2 IIN VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.5 nf=4 m=1
+XM_c2 IOUT2 VG_C2 DN2 VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=1
+XM_gb2_n VG_C2 DN2 VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=1.0 nf=2 m=1
+XM_gb2_p VG_C2 IBIAS_B VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=1.0 nf=2 m=1
+XM_m4 DN4 IIN VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.5 nf=4 m=2
+XM_c4 IOUT4 VG_C4 DN4 VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=2
+XM_gb4_n VG_C4 DN4 VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=1.0 nf=2 m=1
+XM_gb4_p VG_C4 IBIAS_B VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=1.0 nf=2 m=1
+.ends TOP

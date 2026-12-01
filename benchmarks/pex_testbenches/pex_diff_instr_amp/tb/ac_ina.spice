@@ -1,0 +1,34 @@
+Current-feedback instrumentation amplifier differential gain, CMRR, and BW TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VRF VREF 0 0.9
+* Differential-mode DUT
+IB1 VDD IBIAS1 20u
+VIP1 INP1 0 dc 0.9 ac 0.5
+VIN1 INN1 0 dc 0.9 ac -0.5
+CL1 OUT1 VSS 0.5p
+XDUT_DM INP1 INN1 VREF OUT1 IBIAS1 VDD VSS DUT_WRAPPER
+* Common-mode DUT
+IB2 VDD IBIAS2 20u
+VCM INP2 0 dc 0.9 ac 1
+CL2 OUT2 VSS 0.5p
+XDUT_CM INP2 INP2 VREF OUT2 IBIAS2 VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+ac dec 50 10 500Meg
+let dm_db = db(v(OUT1))
+let cm_db = db(v(OUT2))
+let diff_gain_dB = dm_db[0]
+let cmrr_dB = dm_db[0] - cm_db[0]
+let g_3db = diff_gain_dB - 3.0
+meas ac bw_3db_Hz when dm_db=g_3db fall=1
+echo RESULT diff_gain_dB = $&diff_gain_dB
+echo RESULT cmrr_dB = $&cmrr_dB
+echo RESULT bw_3db_Hz = $&bw_3db_Hz
+quit
+.endc
+.end

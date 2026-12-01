@@ -1,0 +1,142 @@
+{
+  "id": "pex_ota_5t_diff",
+  "tier": "T4",
+  "family": "pex_ota_5t_diff",
+  "variant": 0,
+  "seed": 3334273595,
+  "generator_version": "tsumiki.benchmark.1.0",
+  "subckt": "TOP",
+  "ports": [
+    "INP",
+    "INN",
+    "OUT",
+    "IBIAS",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_b0",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IBIAS",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_tail",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "TAIL",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_in_p",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "MIR",
+        "INP",
+        "TAIL",
+        "VSS"
+      ],
+      "w": 5.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_in_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUT",
+        "INN",
+        "TAIL",
+        "VSS"
+      ],
+      "w": 5.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_ld_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "MIR",
+        "MIR",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_ld_n",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUT",
+        "MIR",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP INP INN OUT IBIAS VDD VSS\nXM_b0 IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_tail TAIL IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.0 nf=4 m=1\nXM_in_p MIR INP TAIL VSS sky130_fd_pr__nfet_01v8 w=20.0 l=1.0 nf=4 m=1\nXM_in_n OUT INN TAIL VSS sky130_fd_pr__nfet_01v8 w=20.0 l=1.0 nf=4 m=1\nXM_ld_p MIR MIR VDD VDD sky130_fd_pr__pfet_01v8 w=24.0 l=1.0 nf=4 m=1\nXM_ld_n OUT MIR VDD VDD sky130_fd_pr__pfet_01v8 w=24.0 l=1.0 nf=4 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "INP",
+          "kind": "nfet"
+        },
+        "b": {
+          "gate": "INN",
+          "kind": "nfet"
+        },
+        "nets": [
+          [
+            "INP",
+            "INN"
+          ]
+        ],
+        "route_mirror": false
+      }
+    ],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 2958.0,
+  "area_ratio_limit": 1.5,
+  "description": "5T differential OTA with diode-connected bias mirror, symmetric NMOS input pair, and PMOS current-mirror load.",
+  "split": "rc_pex"
+}

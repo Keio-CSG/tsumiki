@@ -1,0 +1,50 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "ac_ina",
+      "tb": "tb/ac_ina.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "diff_gain_dB",
+          "unit": "dB",
+          "min": 12.0,
+          "max": 15.5
+        },
+        {
+          "name": "cmrr_dB",
+          "unit": "dB",
+          "min": 50.0
+        },
+        {
+          "name": "bw_3db_Hz",
+          "unit": "Hz",
+          "min": 2000000.0
+        }
+      ]
+    },
+    {
+      "id": "dc_ina",
+      "tb": "tb/dc_ina.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "offset_V",
+          "unit": "V",
+          "max": 0.04
+        },
+        {
+          "name": "swing_V",
+          "unit": "V",
+          "min": 0.65
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_mirror",
+      "tb": "tb/dc_mirror.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "ratio_mid",
+          "unit": "ratio",
+          "min": 1.7,
+          "max": 2.3
+        },
+        {
+          "name": "rout_ohm",
+          "unit": "Ohm",
+          "min": 500000.0
+        }
+      ]
+    }
+  ]
+}

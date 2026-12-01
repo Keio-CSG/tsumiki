@@ -1,0 +1,47 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_vref_linereg",
+      "tb": "tb/dc_vref.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "vref_nom_V",
+          "unit": "V",
+          "min": 0.75,
+          "max": 1.25
+        },
+        {
+          "name": "line_reg_V_per_V",
+          "unit": "V/V",
+          "max": 0.04
+        },
+        {
+          "name": "idd_A",
+          "unit": "A",
+          "min": 1.5e-05,
+          "max": 0.0003
+        }
+      ]
+    },
+    {
+      "id": "tran_startup",
+      "tb": "tb/tran_startup.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "vref_settled_V",
+          "unit": "V",
+          "min": 0.75,
+          "max": 1.25
+        }
+      ]
+    }
+  ]
+}

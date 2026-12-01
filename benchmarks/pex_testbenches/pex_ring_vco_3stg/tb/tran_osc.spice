@@ -1,0 +1,24 @@
+3-stage Ring VCO transient oscillation and frequency TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-3 abstol=1e-11 method=gear
+VG VSS 0 0
+VA VDD 0 PWL(0 0 2n 1.8)
+VC VCTRL 0 PWL(0 0 2n 0 3n 0.78)
+CL VOUT VSS 50f
+XDUT VCTRL VOUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.05n 80n uic
+meas tran vmax max v(VOUT) from=30n to=80n
+meas tran vmin min v(VOUT) from=30n to=80n
+meas tran t1 when v(VOUT)=0.9 rise=3 td=30n
+meas tran t2 when v(VOUT)=0.9 rise=7 td=30n
+let vpp_V = vmax - vmin
+let freq_Hz = 4.0 / (t2 - t1)
+echo RESULT vpp_V = $&vpp_V
+echo RESULT freq_Hz = $&freq_Hz
+quit
+.endc
+.end

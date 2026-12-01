@@ -1,0 +1,138 @@
+{
+  "id": "pex_cascode_mirror",
+  "tier": "T4",
+  "family": "pex_cascode_mirror",
+  "variant": 0,
+  "seed": 1625193663,
+  "generator_version": "tsumiki.benchmark.1.0",
+  "subckt": "TOP",
+  "ports": [
+    "IIN",
+    "IOUT",
+    "IBIAS_C",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_pb_d",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "IBIAS_C",
+        "IBIAS_C",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pb_m",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "VCAS",
+        "IBIAS_C",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_nb_c",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VCAS",
+        "VCAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 4.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_c_in",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IIN",
+        "VCAS",
+        "DN_IN",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_m_in",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "DN_IN",
+        "IIN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_c_out",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IOUT",
+        "VCAS",
+        "DN_OUT",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_m_out",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "DN_OUT",
+        "IIN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP IIN IOUT IBIAS_C VDD VSS\nXM_pb_d IBIAS_C IBIAS_C VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_pb_m VCAS IBIAS_C VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_nb_c VCAS VCAS VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=4.0 nf=2 m=1\nXM_c_in IIN VCAS DN_IN VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1\nXM_m_in DN_IN IIN VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_c_out IOUT VCAS DN_OUT VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=1\nXM_m_out DN_OUT IIN VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.0 nf=4 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 1866.0,
+  "area_ratio_limit": 1.5,
+  "description": "1:2 wide-swing self-biased NMOS cascode current mirror with PMOS cascode-bias generator.",
+  "split": "rc_pex"
+}

@@ -1,0 +1,10 @@
+gdstk>=0.9.50
+klayout>=0.29.0
+gdsfactory>=8.0.0,<9.0.0
+loguru>=0.7.0
+networkx>=3.0
+numpy>=1.24
+scipy>=1.10
+requests>=2.31
+matplotlib>=3.7
+pytest>=8.0

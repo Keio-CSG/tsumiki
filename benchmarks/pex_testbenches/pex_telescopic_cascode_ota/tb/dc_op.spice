@@ -1,0 +1,24 @@
+Telescopic cascode OTA unity-gain DC swing and offset TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 20u
+VI INP 0 0.85
+CL OUT VSS 0.5p
+XDUT INP OUT OUT IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+dc VI 0.65 1.15 0.05
+meas dc v_lo find v(OUT) at=0.65
+meas dc v_mid find v(OUT) at=0.85
+meas dc v_hi find v(OUT) at=1.15
+let swing_V = v_hi - v_lo
+let offset_V = abs(v_mid - 0.85)
+echo RESULT swing_V = $&swing_V
+echo RESULT offset_V = $&offset_V
+quit
+.endc
+.end

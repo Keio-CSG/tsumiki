@@ -1,0 +1,28 @@
+Class-AB output buffer closed-loop bandwidth under 2k || 2pF load TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 20u
+VCM VCM 0 0.9
+VI INP 0 dc 0.9 ac 1
+RL OUT VCM 2k
+CL OUT VSS 2p
+XDUT INP OUT OUT IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+ac dec 50 1k 1G
+let g_db = db(v(OUT))
+let dc_gain_cl_dB = g_db[0]
+let g_target = dc_gain_cl_dB - 3.0
+meas ac bw_3db_Hz when g_db=g_target fall=1
+meas ac g_max max g_db
+let peaking_dB = g_max - dc_gain_cl_dB
+echo RESULT dc_gain_cl_dB = $&dc_gain_cl_dB
+echo RESULT bw_3db_Hz = $&bw_3db_Hz
+echo RESULT peaking_dB = $&peaking_dB
+quit
+.endc
+.end

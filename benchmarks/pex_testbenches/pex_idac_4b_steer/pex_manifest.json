@@ -1,0 +1,41 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_idac_16",
+      "tb": "tb/dc_idac.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "i_fs_A",
+          "unit": "A",
+          "min": 0.000125,
+          "max": 0.000175
+        },
+        {
+          "name": "min_step_A",
+          "unit": "A",
+          "min": 6e-06
+        },
+        {
+          "name": "max_dnl_lsb",
+          "unit": "LSB",
+          "max": 0.35
+        },
+        {
+          "name": "max_inl_lsb",
+          "unit": "LSB",
+          "max": 0.4
+        },
+        {
+          "name": "i_zero_A",
+          "unit": "A",
+          "max": 1e-06
+        }
+      ]
+    }
+  ]
+}

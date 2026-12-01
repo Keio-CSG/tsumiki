@@ -1,0 +1,211 @@
+{
+  "id": "pex_ldo_pass_reg",
+  "tier": "T4",
+  "family": "pex_ldo_pass_reg",
+  "variant": 0,
+  "seed": 1162267728,
+  "generator_version": "tsumiki.benchmark.1.0",
+  "subckt": "TOP",
+  "ports": [
+    "VREF",
+    "VOUT",
+    "IBIAS",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_b0",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IBIAS",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_tail",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "TAIL",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_in_fb",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "MIR",
+        "VFB",
+        "TAIL",
+        "VSS"
+      ],
+      "w": 5.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_in_ref",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "GPASS",
+        "VREF",
+        "TAIL",
+        "VSS"
+      ],
+      "w": 5.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_ld_1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "MIR",
+        "MIR",
+        "VDD",
+        "VDD"
+      ],
+      "w": 5.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_ld_2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "GPASS",
+        "MIR",
+        "VDD",
+        "VDD"
+      ],
+      "w": 5.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_pass",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "VOUT",
+        "GPASS",
+        "VDD",
+        "VDD"
+      ],
+      "w": 12.0,
+      "l": 0.35,
+      "nf": 8,
+      "m": 1
+    },
+    {
+      "name": "XR_z",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "GPASS",
+        "RZ",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 2.5,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_m",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "RZ",
+        "VOUT"
+      ],
+      "w": 10.0,
+      "l": 10.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_fb1",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "VOUT",
+        "VFB",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 5.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_fb2",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "VFB",
+        "VSS",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 10.0,
+      "nf": 1,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP VREF VOUT IBIAS VDD VSS\nXM_b0 IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_tail TAIL IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.0 nf=4 m=1\nXM_in_fb MIR VFB TAIL VSS sky130_fd_pr__nfet_01v8 w=20.0 l=1.0 nf=4 m=1\nXM_in_ref GPASS VREF TAIL VSS sky130_fd_pr__nfet_01v8 w=20.0 l=1.0 nf=4 m=1\nXM_ld_1 MIR MIR VDD VDD sky130_fd_pr__pfet_01v8 w=20.0 l=1.0 nf=4 m=1\nXM_ld_2 GPASS MIR VDD VDD sky130_fd_pr__pfet_01v8 w=20.0 l=1.0 nf=4 m=1\nXM_pass VOUT GPASS VDD VDD sky130_fd_pr__pfet_01v8 w=96.0 l=0.35 nf=8 m=1\nXR_z GPASS RZ VSS sky130_fd_pr__res_high_po_0p69 l=2.5\nXC_m RZ VOUT sky130_fd_pr__cap_mim_m3_1 w=10.0 l=10.0 m=1\nXR_fb1 VOUT VFB VSS sky130_fd_pr__res_high_po_0p69 l=5.0\nXR_fb2 VFB VSS VSS sky130_fd_pr__res_high_po_0p69 l=10.0\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "VFB",
+          "kind": "nfet"
+        },
+        "b": {
+          "gate": "VREF",
+          "kind": "nfet"
+        },
+        "nets": [
+          [
+            "VFB",
+            "VREF"
+          ]
+        ],
+        "route_mirror": false
+      }
+    ],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 5905.1,
+  "area_ratio_limit": 1.5,
+  "description": "PMOS-pass LDO voltage regulator core targeting 1.20V output from 0.80V reference with error amplifier and RC Miller compensation.",
+  "split": "rc_pex"
+}

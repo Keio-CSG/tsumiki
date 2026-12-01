@@ -1,0 +1,32 @@
+Folded-cascode OTA open-loop AC TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VBN VBN 0 0.70
+VBP VBP 0 0.65
+VCASN VCASN 0 1.05
+VCASP VCASP 0 0.70
+VIP INP 0 dc 0.9 ac 0.5
+VIN_S INN_S 0 dc 0.9 ac -0.5
+LFB OUT INN 1G
+CIN INN_S INN 1k
+CL OUT VSS 0.5p
+XDUT INP INN OUT VBN VBP VCASN VCASP VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+ac dec 50 1 1G
+let gain_db = db(v(OUT))
+let dc_gain_dB = gain_db[0]
+meas ac ugbw_Hz when gain_db=0 fall=1
+let ph_deg = 180 / 3.141592653589793 * cph(v(OUT))
+meas ac ph_ug find ph_deg at=ugbw_Hz
+let phase_margin_deg = 180 + ph_ug
+echo RESULT dc_gain_dB = $&dc_gain_dB
+echo RESULT ugbw_Hz = $&ugbw_Hz
+echo RESULT phase_margin_deg = $&phase_margin_deg
+quit
+.endc
+.end

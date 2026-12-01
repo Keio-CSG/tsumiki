@@ -1,0 +1,36 @@
+5T differential OTA open-loop gain and CMRR TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+* Differential-mode DUT
+IB1 VDD IBIAS1 20u
+VIP1 INP1 0 dc 0.9 ac 0.5
+VIN1_S INN1_S 0 dc 0.9 ac -0.5
+LFB1 OUT1 INN1 1G
+CIN1 INN1_S INN1 1k
+CL1 OUT1 VSS 0.5p
+XDUT_DM INP1 INN1 OUT1 IBIAS1 VDD VSS DUT_WRAPPER
+* Common-mode DUT
+IB2 VDD IBIAS2 20u
+VCM INP2 0 dc 0.9 ac 1
+LFB2 OUT2 INN2 1G
+CIN2 INP2 INN2 1k
+CL2 OUT2 VSS 0.5p
+XDUT_CM INP2 INN2 OUT2 IBIAS2 VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+ac dec 50 1 1G
+let dm_db = db(v(OUT1))
+let cm_db = db(v(OUT2))
+let dc_gain_dB = dm_db[0]
+let cmrr_dB = dm_db[0] - cm_db[0]
+meas ac ugbw_Hz when dm_db=0 fall=1
+echo RESULT dc_gain_dB = $&dc_gain_dB
+echo RESULT ugbw_Hz = $&ugbw_Hz
+echo RESULT cmrr_dB = $&cmrr_dB
+quit
+.endc
+.end

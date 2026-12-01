@@ -1,0 +1,49 @@
+Rail-to-rail dual-input OTA open-loop AC across low/mid/high VCM TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VBN VBN 0 0.70
+VBP VBP 0 0.62
+VCASN VCASN 0 0.95
+VCASP VCASP 0 0.85
+* Low CM (0.40V)
+VIP1 INP1 0 dc 0.40 ac 0.5
+VIN1_S INN1_S 0 dc 0.40 ac -0.5
+LFB1 OUT1 INN1 1G
+CIN1 INN1_S INN1 1k
+CL1 OUT1 VSS 0.5p
+XDUT1 INP1 INN1 OUT1 VBN VBP VCASN VCASP VDD VSS DUT_WRAPPER
+* Mid CM (0.90V)
+VIP2 INP2 0 dc 0.90 ac 0.5
+VIN2_S INN2_S 0 dc 0.90 ac -0.5
+LFB2 OUT2 INN2 1G
+CIN2 INN2_S INN2 1k
+CL2 OUT2 VSS 0.5p
+XDUT2 INP2 INN2 OUT2 VBN VBP VCASN VCASP VDD VSS DUT_WRAPPER
+* High CM (1.40V)
+VIP3 INP3 0 dc 1.40 ac 0.5
+VIN3_S INN3_S 0 dc 1.40 ac -0.5
+LFB3 OUT3 INN3 1G
+CIN3 INN3_S INN3 1k
+CL3 OUT3 VSS 0.5p
+XDUT3 INP3 INN3 OUT3 VBN VBP VCASN VCASP VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+ac dec 50 1 1G
+let g1 = db(v(OUT1))
+let g2 = db(v(OUT2))
+let g3 = db(v(OUT3))
+let gain_low_dB = g1[0]
+let gain_mid_dB = g2[0]
+let gain_high_dB = g3[0]
+meas ac ugbw_mid_Hz when g2=0 fall=1
+echo RESULT gain_low_dB = $&gain_low_dB
+echo RESULT gain_mid_dB = $&gain_mid_dB
+echo RESULT gain_high_dB = $&gain_high_dB
+echo RESULT ugbw_mid_Hz = $&ugbw_mid_Hz
+quit
+.endc
+.end

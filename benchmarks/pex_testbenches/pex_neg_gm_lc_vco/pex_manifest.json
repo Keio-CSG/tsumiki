@@ -1,0 +1,31 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_lc_osc",
+      "tb": "tb/tran_lc.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "vdiff_tank_pp_V",
+          "unit": "V",
+          "min": 1.2
+        },
+        {
+          "name": "vbuf_pp_V",
+          "unit": "V",
+          "min": 0.85
+        },
+        {
+          "name": "freq_Hz",
+          "unit": "Hz",
+          "min": 1200000000.0,
+          "max": 2600000000.0
+        }
+      ]
+    }
+  ]
+}

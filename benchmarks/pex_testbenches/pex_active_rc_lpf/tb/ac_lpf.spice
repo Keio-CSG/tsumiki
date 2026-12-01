@@ -1,0 +1,30 @@
+2nd-order Sallen-Key Active-RC LPF AC frequency response TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VRF VREF 0 0.9
+IB VDD IBIAS 20u
+VI VIN 0 dc 0.9 ac 1
+CL VOUT VSS 0.2p
+XDUT VIN VREF VOUT IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+ac dec 80 10k 1G
+let g_db = db(v(VOUT))
+let passband_gain_dB = g_db[0]
+let g_target = passband_gain_dB - 3.0
+meas ac fc_3db_Hz when g_db=g_target fall=1
+meas ac g_max max g_db
+let peaking_dB = g_max - passband_gain_dB
+meas ac g_stop find g_db at=100Meg
+let stopband_atten_dB = passband_gain_dB - g_stop
+echo RESULT passband_gain_dB = $&passband_gain_dB
+echo RESULT fc_3db_Hz = $&fc_3db_Hz
+echo RESULT peaking_dB = $&peaking_dB
+echo RESULT stopband_atten_dB = $&stopband_atten_dB
+quit
+.endc
+.end

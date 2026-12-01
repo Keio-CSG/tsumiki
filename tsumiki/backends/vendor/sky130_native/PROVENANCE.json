@@ -1,0 +1,16 @@
+{
+  "description": "Unmodified vendored copies of the open SKY130 KLayout PCell wrapper (native.py) and physical pin graph (pins.py) for reproducible, standalone GDS generation.",
+  "license": "Apache-2.0 (open SKY130)",
+  "files": {
+    "native.py": {
+      "sha256": "a8cfaf86951285cbbc6fccb89cee4085d5b9a776b647c78a9f6364eab71aee1d",
+      "bytes": 3708,
+      "unmodified": true
+    },
+    "pins.py": {
+      "sha256": "54b509c5e516d43d902250290a133ec4c5838ed2bea9989096e0eb2e6e728cfc",
+      "bytes": 3444,
+      "unmodified": true
+    }
+  }
+}

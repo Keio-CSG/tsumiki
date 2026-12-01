@@ -1,0 +1,29 @@
+PMOS-pass LDO DC regulation (nominal, load, line) TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VRF VREF 0 0.8
+IB VDD IBIAS 20u
+IL VOUT VSS 100u
+CL VOUT VSS 5p
+XDUT VREF VOUT IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+alter IL = 500u
+op
+alter IL = 100u
+alter VA = 1.6
+op
+let vout_nom_V = op1.v(VOUT)
+let load_reg_V = abs(op1.v(VOUT) - op2.v(VOUT))
+let line_reg_V = abs(op1.v(VOUT) - op3.v(VOUT))
+echo RESULT vout_nom_V = $&vout_nom_V
+echo RESULT load_reg_V = $&load_reg_V
+echo RESULT line_reg_V = $&line_reg_V
+quit
+.endc
+.end

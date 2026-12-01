@@ -1,0 +1,35 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_cdac_16",
+      "tb": "tb/tran_cdac.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "full_scale_V",
+          "unit": "V",
+          "min": 1.35
+        },
+        {
+          "name": "min_step_V",
+          "unit": "V",
+          "min": 0.055
+        },
+        {
+          "name": "max_dnl_lsb",
+          "unit": "LSB",
+          "max": 0.4
+        },
+        {
+          "name": "max_inl_lsb",
+          "unit": "LSB",
+          "max": 0.45
+        }
+      ]
+    }
+  ]
+}

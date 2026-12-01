@@ -1,0 +1,35 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_codes",
+      "tb": "tb/dc_dac.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "v0_V",
+          "unit": "V",
+          "max": 0.1
+        },
+        {
+          "name": "v7_V",
+          "unit": "V",
+          "min": 1.4
+        },
+        {
+          "name": "min_step_V",
+          "unit": "V",
+          "min": 0.12
+        },
+        {
+          "name": "full_scale_V",
+          "unit": "V",
+          "min": 1.35
+        }
+      ]
+    }
+  ]
+}

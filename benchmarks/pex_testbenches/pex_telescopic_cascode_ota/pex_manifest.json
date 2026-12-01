@@ -1,0 +1,49 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "ac_openloop",
+      "tb": "tb/ac_ol.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "dc_gain_dB",
+          "unit": "dB",
+          "min": 55.0
+        },
+        {
+          "name": "ugbw_Hz",
+          "unit": "Hz",
+          "min": 20000000.0
+        },
+        {
+          "name": "phase_margin_deg",
+          "unit": "deg",
+          "min": 55.0
+        }
+      ]
+    },
+    {
+      "id": "dc_follower",
+      "tb": "tb/dc_op.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "swing_V",
+          "unit": "V",
+          "min": 0.45
+        },
+        {
+          "name": "offset_V",
+          "unit": "V",
+          "max": 0.015
+        }
+      ]
+    }
+  ]
+}

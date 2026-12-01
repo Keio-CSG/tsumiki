@@ -1,0 +1,31 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_reg",
+      "tb": "tb/dc_reg.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "vout_nom_V",
+          "unit": "V",
+          "min": 1.12,
+          "max": 1.28
+        },
+        {
+          "name": "load_reg_V",
+          "unit": "V",
+          "max": 0.04
+        },
+        {
+          "name": "line_reg_V",
+          "unit": "V",
+          "max": 0.04
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tsumiki"
+version = "1.0.0"
+description = "TSUMIKI: Typed Symbolic Analog IC Layout API, GDS-only Verifier, and 189-Task Open SKY130 Benchmark"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Keio University Circuits and Systems Group (Keio-CSG)" }
+]
+keywords = ["analog-ic", "eda", "sky130", "layout-automation", "gds", "llm", "benchmark"]
+dependencies = [
+    "gdstk>=0.9.50",
+    "klayout>=0.29.0",
+    "gdsfactory>=8.0.0,<9.0.0",
+    "loguru>=0.7.0",
+    "networkx>=3.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "requests>=2.31",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Keio-CSG/tsumiki"
+Repository = "https://github.com/Keio-CSG/tsumiki"
+
+[tool.setuptools.packages.find]
+include = ["tsumiki*", "verifier*"]
+
+[tool.setuptools.package-data]
+tsumiki = ["backends/*.json", "backends/vendor/sky130_native/*.json", "docs/*.md"]

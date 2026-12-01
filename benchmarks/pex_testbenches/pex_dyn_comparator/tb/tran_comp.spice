@@ -1,0 +1,32 @@
+StrongARM dynamic comparator +20mV / -20mV transient TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+* Cycle 1 (0..10n): INP=0.91, INN=0.89 (+20mV); Cycle 2 (10..20n): INP=0.89, INN=0.91 (-20mV)
+VIP INP 0 PWL(0 0.91 10.5n 0.91 11n 0.89 22n 0.89)
+VIN INN 0 PWL(0 0.89 10.5n 0.89 11n 0.91 22n 0.91)
+VCK CLK 0 PWL(0 0 3n 0 3.2n 1.8 9n 1.8 9.2n 0 13n 0 13.2n 1.8 19n 1.8 19.2n 0 22n 0)
+CLP OUTP VSS 20f
+CLN OUTN VSS 20f
+XDUT INP INN CLK OUTP OUTN VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.05n 22n
+meas tran vp_pos find v(OUTP) at=8.5n
+meas tran vn_pos find v(OUTN) at=8.5n
+meas tran vp_rst find v(OUTP) at=12.5n
+meas tran vn_rst find v(OUTN) at=12.5n
+meas tran vp_neg find v(OUTP) at=18.5n
+meas tran vn_neg find v(OUTN) at=18.5n
+let vdiff_pos_V = vp_pos - vn_pos
+let vdiff_neg_V = vn_neg - vp_neg
+let vreset_min_V = min(vp_rst, vn_rst)
+echo RESULT vdiff_pos_V = $&vdiff_pos_V
+echo RESULT vdiff_neg_V = $&vdiff_neg_V
+echo RESULT vreset_min_V = $&vreset_min_V
+quit
+.endc
+.end

@@ -1,0 +1,123 @@
+4-bit unit-MIM CDAC 16-code monotonic staircase, DNL, and INL TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+* 16 cycles of 10ns each (0..160ns): RST=1.8V for [k*10n, k*10n+3n] with all bits=0 (B*B=1.8V);
+* then RST=0 at k*10n+3.2n, assert code k at k*10n+4n..k*10n+9.5n, sample VOUT at k*10n+8.5n
+VRST RST 0 PULSE(1.8 0 3n 0.2n 0.2n 6.6n 10n)
+VB0B B0B 0 PWL(
++ 0n 1.8 13.8n 1.8 14n 0 19.5n 0 19.7n 1.8
++ 33.8n 1.8 34n 0 39.5n 0 39.7n 1.8
++ 53.8n 1.8 54n 0 59.5n 0 59.7n 1.8
++ 73.8n 1.8 74n 0 79.5n 0 79.7n 1.8
++ 93.8n 1.8 94n 0 99.5n 0 99.7n 1.8
++ 113.8n 1.8 114n 0 119.5n 0 119.7n 1.8
++ 133.8n 1.8 134n 0 139.5n 0 139.7n 1.8
++ 153.8n 1.8 154n 0 159.5n 0 159.7n 1.8 162n 1.8)
+VB1B B1B 0 PWL(
++ 0n 1.8 23.8n 1.8 24n 0 29.5n 0 29.7n 1.8
++ 33.8n 1.8 34n 0 39.5n 0 39.7n 1.8
++ 63.8n 1.8 64n 0 69.5n 0 69.7n 1.8
++ 73.8n 1.8 74n 0 79.5n 0 79.7n 1.8
++ 103.8n 1.8 104n 0 109.5n 0 109.7n 1.8
++ 113.8n 1.8 114n 0 119.5n 0 119.7n 1.8
++ 143.8n 1.8 144n 0 149.5n 0 149.7n 1.8
++ 153.8n 1.8 154n 0 159.5n 0 159.7n 1.8 162n 1.8)
+VB2B B2B 0 PWL(
++ 0n 1.8 43.8n 1.8 44n 0 49.5n 0 49.7n 1.8
++ 53.8n 1.8 54n 0 59.5n 0 59.7n 1.8
++ 63.8n 1.8 64n 0 69.5n 0 69.7n 1.8
++ 73.8n 1.8 74n 0 79.5n 0 79.7n 1.8
++ 123.8n 1.8 124n 0 129.5n 0 129.7n 1.8
++ 133.8n 1.8 134n 0 139.5n 0 139.7n 1.8
++ 143.8n 1.8 144n 0 149.5n 0 149.7n 1.8
++ 153.8n 1.8 154n 0 159.5n 0 159.7n 1.8 162n 1.8)
+VB3B B3B 0 PWL(
++ 0n 1.8 83.8n 1.8 84n 0 89.5n 0 89.7n 1.8
++ 93.8n 1.8 94n 0 99.5n 0 99.7n 1.8
++ 103.8n 1.8 104n 0 109.5n 0 109.7n 1.8
++ 113.8n 1.8 114n 0 119.5n 0 119.7n 1.8
++ 123.8n 1.8 124n 0 129.5n 0 129.7n 1.8
++ 133.8n 1.8 134n 0 139.5n 0 139.7n 1.8
++ 143.8n 1.8 144n 0 149.5n 0 149.7n 1.8
++ 153.8n 1.8 154n 0 159.5n 0 159.7n 1.8 162n 1.8)
+CL VOUT VSS 10f
+XDUT B0B B1B B2B B3B RST VOUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.05n 162n
+meas tran v0 find v(VOUT) at=8.5n
+meas tran v1 find v(VOUT) at=18.5n
+meas tran v2 find v(VOUT) at=28.5n
+meas tran v3 find v(VOUT) at=38.5n
+meas tran v4 find v(VOUT) at=48.5n
+meas tran v5 find v(VOUT) at=58.5n
+meas tran v6 find v(VOUT) at=68.5n
+meas tran v7 find v(VOUT) at=78.5n
+meas tran v8 find v(VOUT) at=88.5n
+meas tran v9 find v(VOUT) at=98.5n
+meas tran v10 find v(VOUT) at=108.5n
+meas tran v11 find v(VOUT) at=118.5n
+meas tran v12 find v(VOUT) at=128.5n
+meas tran v13 find v(VOUT) at=138.5n
+meas tran v14 find v(VOUT) at=148.5n
+meas tran v15 find v(VOUT) at=158.5n
+let full_scale_V = v15 - v0
+let lsb = full_scale_V / 15.0
+let d1 = v1 - v0
+let d2 = v2 - v1
+let d3 = v3 - v2
+let d4 = v4 - v3
+let d5 = v5 - v4
+let d6 = v6 - v5
+let d7 = v7 - v6
+let d8 = v8 - v7
+let d9 = v9 - v8
+let d10 = v10 - v9
+let d11 = v11 - v10
+let d12 = v12 - v11
+let d13 = v13 - v12
+let d14 = v14 - v13
+let d15 = v15 - v14
+let min_step_V = min(d1, min(d2, min(d3, min(d4, min(d5, min(d6, min(d7, min(d8, min(d9, min(d10, min(d11, min(d12, min(d13, min(d14, d15))))))))))))))
+let dn1 = abs(d1 / lsb - 1.0)
+let dn2 = abs(d2 / lsb - 1.0)
+let dn3 = abs(d3 / lsb - 1.0)
+let dn4 = abs(d4 / lsb - 1.0)
+let dn5 = abs(d5 / lsb - 1.0)
+let dn6 = abs(d6 / lsb - 1.0)
+let dn7 = abs(d7 / lsb - 1.0)
+let dn8 = abs(d8 / lsb - 1.0)
+let dn9 = abs(d9 / lsb - 1.0)
+let dn10 = abs(d10 / lsb - 1.0)
+let dn11 = abs(d11 / lsb - 1.0)
+let dn12 = abs(d12 / lsb - 1.0)
+let dn13 = abs(d13 / lsb - 1.0)
+let dn14 = abs(d14 / lsb - 1.0)
+let dn15 = abs(d15 / lsb - 1.0)
+let max_dnl_lsb = max(dn1, max(dn2, max(dn3, max(dn4, max(dn5, max(dn6, max(dn7, max(dn8, max(dn9, max(dn10, max(dn11, max(dn12, max(dn13, max(dn14, dn15))))))))))))))
+let in1 = abs((v1 - v0) / lsb - 1.0)
+let in2 = abs((v2 - v0) / lsb - 2.0)
+let in3 = abs((v3 - v0) / lsb - 3.0)
+let in4 = abs((v4 - v0) / lsb - 4.0)
+let in5 = abs((v5 - v0) / lsb - 5.0)
+let in6 = abs((v6 - v0) / lsb - 6.0)
+let in7 = abs((v7 - v0) / lsb - 7.0)
+let in8 = abs((v8 - v0) / lsb - 8.0)
+let in9 = abs((v9 - v0) / lsb - 9.0)
+let in10 = abs((v10 - v0) / lsb - 10.0)
+let in11 = abs((v11 - v0) / lsb - 11.0)
+let in12 = abs((v12 - v0) / lsb - 12.0)
+let in13 = abs((v13 - v0) / lsb - 13.0)
+let in14 = abs((v14 - v0) / lsb - 14.0)
+let max_inl_lsb = max(in1, max(in2, max(in3, max(in4, max(in5, max(in6, max(in7, max(in8, max(in9, max(in10, max(in11, max(in12, max(in13, in14)))))))))))))
+echo RESULT full_scale_V = $&full_scale_V
+echo RESULT min_step_V = $&min_step_V
+echo RESULT max_dnl_lsb = $&max_dnl_lsb
+echo RESULT max_inl_lsb = $&max_inl_lsb
+quit
+.endc
+.end

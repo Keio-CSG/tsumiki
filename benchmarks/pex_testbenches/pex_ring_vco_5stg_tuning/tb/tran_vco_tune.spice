@@ -1,0 +1,42 @@
+5-stage Ring VCO monotonic frequency tuning across VCTRL=0.68V/0.85V/1.10V TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-3 abstol=1e-11 method=gear
+VG VSS 0 0
+VA VDD 0 PWL(0 0 2n 1.8)
+VC1 VCTRL1 0 PWL(0 0 2n 0 3n 0.74)
+VC2 VCTRL2 0 PWL(0 0 2n 0 3n 0.90)
+VC3 VCTRL3 0 PWL(0 0 2n 0 3n 1.15)
+CL1 VOUT1 VSS 50f
+CL2 VOUT2 VSS 50f
+CL3 VOUT3 VSS 50f
+XDUT1 VCTRL1 VOUT1 VDD VSS DUT_WRAPPER
+XDUT2 VCTRL2 VOUT2 VDD VSS DUT_WRAPPER
+XDUT3 VCTRL3 VOUT3 VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.08n 160n uic
+meas tran vmax2 max v(VOUT2) from=50n to=160n
+meas tran vmin2 min v(VOUT2) from=50n to=160n
+meas tran t1a when v(VOUT1)=0.9 rise=2 td=50n
+meas tran t1b when v(VOUT1)=0.9 rise=5 td=50n
+meas tran t2a when v(VOUT2)=0.9 rise=3 td=50n
+meas tran t2b when v(VOUT2)=0.9 rise=7 td=50n
+meas tran t3a when v(VOUT3)=0.9 rise=3 td=50n
+meas tran t3b when v(VOUT3)=0.9 rise=7 td=50n
+let vpp_mid_V = vmax2 - vmin2
+let f_lo_Hz = 3.0 / (t1b - t1a)
+let f_mid_Hz = 4.0 / (t2b - t2a)
+let f_hi_Hz = 4.0 / (t3b - t3a)
+let df_lo_mid_Hz = f_mid_Hz - f_lo_Hz
+let df_mid_hi_Hz = f_hi_Hz - f_mid_Hz
+let tuning_ratio = f_hi_Hz / f_lo_Hz
+echo RESULT vpp_mid_V = $&vpp_mid_V
+echo RESULT f_lo_Hz = $&f_lo_Hz
+echo RESULT df_lo_mid_Hz = $&df_lo_mid_Hz
+echo RESULT df_mid_hi_Hz = $&df_mid_hi_Hz
+echo RESULT tuning_ratio = $&tuning_ratio
+quit
+.endc
+.end

@@ -1,0 +1,253 @@
+{
+  "id": "pex_active_rc_lpf",
+  "tier": "T4",
+  "family": "pex_active_rc_lpf",
+  "variant": 0,
+  "seed": 3843934420,
+  "generator_version": "tsumiki.benchmark.1.0",
+  "subckt": "TOP",
+  "ports": [
+    "VIN",
+    "VREF",
+    "VOUT",
+    "IBIAS",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_b0",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IBIAS",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_tail",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "TAIL",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_in_p",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N1",
+        "N_LPF",
+        "TAIL",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_in_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "MIR",
+        "VOUT",
+        "TAIL",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_ld_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "MIR",
+        "MIR",
+        "VDD",
+        "VDD"
+      ],
+      "w": 5.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_ld_n",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N1",
+        "MIR",
+        "VDD",
+        "VDD"
+      ],
+      "w": 5.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_s2_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "VOUT",
+        "N1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 6,
+      "m": 1
+    },
+    {
+      "name": "XM_s2_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VOUT",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 1.0,
+      "nf": 6,
+      "m": 1
+    },
+    {
+      "name": "XR_z",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "N1",
+        "RZ",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 5.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_m",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "RZ",
+        "VOUT"
+      ],
+      "w": 12.0,
+      "l": 12.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_1",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "VIN",
+        "N_MID",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 30.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_2",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "N_MID",
+        "N_LPF",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 30.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_1",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "N_MID",
+        "VOUT"
+      ],
+      "w": 26.0,
+      "l": 26.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_2",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "N_LPF",
+        "VREF"
+      ],
+      "w": 18.0,
+      "l": 18.0,
+      "nf": 1,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP VIN VREF VOUT IBIAS VDD VSS\nXM_b0 IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_tail TAIL IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.0 nf=4 m=1\nXM_in_p N1 N_LPF TAIL VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.0 nf=4 m=1\nXM_in_n MIR VOUT TAIL VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.0 nf=4 m=1\nXM_ld_p MIR MIR VDD VDD sky130_fd_pr__pfet_01v8 w=20.0 l=1.0 nf=4 m=1\nXM_ld_n N1 MIR VDD VDD sky130_fd_pr__pfet_01v8 w=20.0 l=1.0 nf=4 m=1\nXM_s2_p VOUT N1 VDD VDD sky130_fd_pr__pfet_01v8 w=48.0 l=0.5 nf=6 m=1\nXM_s2_n VOUT IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=36.0 l=1.0 nf=6 m=1\nXR_z N1 RZ VSS sky130_fd_pr__res_high_po_0p69 l=5.0\nXC_m RZ VOUT sky130_fd_pr__cap_mim_m3_1 w=12.0 l=12.0 m=1\nXR_1 VIN N_MID VSS sky130_fd_pr__res_high_po_0p69 l=30.0\nXR_2 N_MID N_LPF VSS sky130_fd_pr__res_high_po_0p69 l=30.0\nXC_1 N_MID VOUT sky130_fd_pr__cap_mim_m3_1 w=26.0 l=26.0 m=1\nXC_2 N_LPF VREF sky130_fd_pr__cap_mim_m3_1 w=18.0 l=18.0 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "N_LPF",
+          "kind": "nfet"
+        },
+        "b": {
+          "gate": "VOUT",
+          "kind": "nfet"
+        },
+        "nets": [
+          [
+            "N_LPF",
+            "VOUT"
+          ]
+        ],
+        "route_mirror": false
+      }
+    ],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 22152.8,
+  "area_ratio_limit": 1.5,
+  "description": "2nd-order Sallen-Key Butterworth active-RC low-pass filter combining a Miller-compensated 2-stage OTA buffer with matched poly resistors and MIM filter capacitors.",
+  "split": "rc_pex"
+}

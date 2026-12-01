@@ -1,0 +1,40 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_double_tail",
+      "tb": "tb/tran_dtcomp.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "vdiff_pos_V",
+          "unit": "V",
+          "min": 1.5
+        },
+        {
+          "name": "vdiff_neg_V",
+          "unit": "V",
+          "min": 1.5
+        },
+        {
+          "name": "vreset_max_V",
+          "unit": "V",
+          "max": 0.15
+        },
+        {
+          "name": "t_delay_pos_s",
+          "unit": "s",
+          "max": 2.5e-09
+        },
+        {
+          "name": "t_delay_neg_s",
+          "unit": "s",
+          "max": 2.5e-09
+        }
+      ]
+    }
+  ]
+}

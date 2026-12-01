@@ -1,0 +1,18 @@
+.subckt TOP INP INN OUT IBIAS VDD VSS
+XM_b0 IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1
+XM_tail TAIL IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=1.0 nf=6 m=1
+XM_bn1 VBP IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1
+XM_bp0 VBP VBP VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.0 nf=2 m=1
+XM_bp_c VCASN VBP VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.0 nf=2 m=1
+XM_nc_gen VCASN VCASN VSS VSS sky130_fd_pr__nfet_01v8 w=3.0 l=4.0 nf=2 m=1
+XM_bn_c VCASP IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1
+XM_pc_gen VCASP VCASP VDD VDD sky130_fd_pr__pfet_01v8 w=4.0 l=4.0 nf=2 m=1
+XM_in_p DN_P INP TAIL VSS sky130_fd_pr__nfet_01v8 w=20.0 l=1.5 nf=4 m=1
+XM_in_n DN_N INN TAIL VSS sky130_fd_pr__nfet_01v8 w=20.0 l=1.5 nf=4 m=1
+XM_nc_p MIR VCASN DN_P VSS sky130_fd_pr__nfet_01v8_lvt w=20.0 l=0.5 nf=4 m=1
+XM_nc_n OUT VCASN DN_N VSS sky130_fd_pr__nfet_01v8_lvt w=20.0 l=0.5 nf=4 m=1
+XM_pc_p MIR VCASP DP_P VDD sky130_fd_pr__pfet_01v8_lvt w=24.0 l=0.5 nf=4 m=1
+XM_pc_n OUT VCASP DP_N VDD sky130_fd_pr__pfet_01v8_lvt w=24.0 l=0.5 nf=4 m=1
+XM_pld_p DP_P MIR VDD VDD sky130_fd_pr__pfet_01v8 w=24.0 l=1.5 nf=4 m=1
+XM_pld_n DP_N MIR VDD VDD sky130_fd_pr__pfet_01v8 w=24.0 l=1.5 nf=4 m=1
+.ends TOP

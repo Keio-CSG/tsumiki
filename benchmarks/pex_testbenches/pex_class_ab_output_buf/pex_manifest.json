@@ -1,0 +1,56 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_load_drive",
+      "tb": "tb/dc_load.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "swing_loaded_V",
+          "unit": "V",
+          "min": 0.9
+        },
+        {
+          "name": "offset_V",
+          "unit": "V",
+          "max": 0.02
+        },
+        {
+          "name": "iq_A",
+          "unit": "A",
+          "min": 3e-05,
+          "max": 0.0006
+        }
+      ]
+    },
+    {
+      "id": "ac_cl_bw",
+      "tb": "tb/ac_cl.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "dc_gain_cl_dB",
+          "unit": "dB",
+          "min": -0.5,
+          "max": 0.5
+        },
+        {
+          "name": "bw_3db_Hz",
+          "unit": "Hz",
+          "min": 15000000.0
+        },
+        {
+          "name": "peaking_dB",
+          "unit": "dB",
+          "max": 3.5
+        }
+      ]
+    }
+  ]
+}

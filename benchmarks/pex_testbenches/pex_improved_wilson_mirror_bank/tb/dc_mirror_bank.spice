@@ -1,0 +1,38 @@
+Gain-boosted regulated-cascode 1:2:4 mirror bank DC accuracy and Rout TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IREF VDD IIN 20u
+IBB IBIAS_B VSS 10u
+VO2 IOUT2 0 1.1
+VO4 IOUT4 0 1.1
+XDUT IIN IOUT2 IOUT4 IBIAS_B VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+alter VO2 = 0.75
+alter VO4 = 0.75
+op
+alter VO2 = 1.45
+alter VO4 = 1.45
+op
+let i2_mid = abs(op1.i(VO2))
+let i4_mid = abs(op1.i(VO4))
+let i2_lo = abs(op2.i(VO2))
+let i4_lo = abs(op2.i(VO4))
+let i2_hi = abs(op3.i(VO2))
+let i4_hi = abs(op3.i(VO4))
+let ratio_2x = i2_mid / 20e-6
+let ratio_4x = i4_mid / 20e-6
+let rout_2x_ohm = 0.70 / max(abs(i2_hi - i2_lo), 1e-13)
+let rout_4x_ohm = 0.70 / max(abs(i4_hi - i4_lo), 1e-13)
+echo RESULT ratio_2x = $&ratio_2x
+echo RESULT ratio_4x = $&ratio_4x
+echo RESULT rout_2x_ohm = $&rout_2x_ohm
+echo RESULT rout_4x_ohm = $&rout_4x_ohm
+quit
+.endc
+.end

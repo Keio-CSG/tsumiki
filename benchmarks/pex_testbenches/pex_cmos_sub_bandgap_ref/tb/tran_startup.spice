@@ -1,0 +1,17 @@
+CMOS sub-bandgap voltage reference power-on startup transient TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-3 abstol=1e-11 method=gear
+VG VSS 0 0
+VA VDD 0 PWL(0 0 10n 1.8)
+CL VREF VSS 100f
+XDUT VREF VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 1n 200n uic
+meas tran vref_settled_V find v(VREF) at=195n
+echo RESULT vref_settled_V = $&vref_settled_V
+quit
+.endc
+.end

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.gds
+*.oas
+*.ext
+*.sim
+*.lyrdb
+runs/
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.tmp/
+.DS_Store

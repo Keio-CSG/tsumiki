@@ -1,0 +1,24 @@
+CMOS sub-bandgap voltage reference nominal VREF and line regulation TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-3 abstol=1e-11 method=gear
+VG VSS 0 0
+VA VDD 0 PWL(0 0 10n 1.80 150n 1.80 160n 1.65 300n 1.65 310n 2.00 450n 2.00)
+CL VREF VSS 100f
+XDUT VREF VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 1n 450n uic
+meas tran vref_nom_V find v(VREF) at=145n
+meas tran vref_lo find v(VREF) at=295n
+meas tran vref_hi find v(VREF) at=445n
+meas tran idd_raw find i(VA) at=145n
+let line_reg_V_per_V = abs(vref_hi - vref_lo) / 0.35
+let idd_A = abs(idd_raw)
+echo RESULT vref_nom_V = $&vref_nom_V
+echo RESULT line_reg_V_per_V = $&line_reg_V_per_V
+echo RESULT idd_A = $&idd_A
+quit
+.endc
+.end

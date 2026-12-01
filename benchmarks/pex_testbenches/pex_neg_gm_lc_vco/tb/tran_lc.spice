@@ -1,0 +1,34 @@
+Complementary negative-Gm LC tank oscillator transient startup and frequency TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-3 abstol=1e-11 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 250u
+* External high-Q differential tank inductor (L=16nH, Rp=2.5kOhm) + tiny kick pulse
+LTANK OUTP OUTN 16n
+RP OUTP OUTN 2.5k
+IKICK OUTP OUTN PULSE(0 80u 0.5n 0.05n 0.05n 0.3n 100n)
+CL1 BUFP VSS 30f
+CL2 BUFN VSS 30f
+XDUT OUTP OUTN BUFP BUFN IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.01n 25n uic
+let vdiff = v(OUTP) - v(OUTN)
+meas tran vd_max max vdiff from=15n to=25n
+meas tran vd_min min vdiff from=15n to=25n
+meas tran vb_max max v(BUFP) from=15n to=25n
+meas tran vb_min min v(BUFP) from=15n to=25n
+meas tran t1 when vdiff=0 rise=4 td=15n
+meas tran t2 when vdiff=0 rise=10 td=15n
+let vdiff_tank_pp_V = vd_max - vd_min
+let vbuf_pp_V = vb_max - vb_min
+let freq_Hz = 6.0 / (t2 - t1)
+echo RESULT vdiff_tank_pp_V = $&vdiff_tank_pp_V
+echo RESULT vbuf_pp_V = $&vbuf_pp_V
+echo RESULT freq_Hz = $&freq_Hz
+quit
+.endc
+.end

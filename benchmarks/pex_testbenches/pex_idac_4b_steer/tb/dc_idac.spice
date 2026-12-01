@@ -1,0 +1,133 @@
+4-bit binary-weighted current-steering IDAC all 16 codes DNL/INL TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 10u
+VP IOUTP 0 1.4
+VN IOUTN 0 1.4
+VB0 B0 0 0
+VB1 B1 0 0
+VB2 B2 0 0
+VB3 B3 0 0
+XDUT B0 B1 B2 B3 IBIAS IOUTP IOUTN VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+alter VB0 = 1.8
+op
+alter VB0 = 0
+alter VB1 = 1.8
+op
+alter VB0 = 1.8
+op
+alter VB0 = 0
+alter VB1 = 0
+alter VB2 = 1.8
+op
+alter VB0 = 1.8
+op
+alter VB0 = 0
+alter VB1 = 1.8
+op
+alter VB0 = 1.8
+op
+alter VB0 = 0
+alter VB1 = 0
+alter VB2 = 0
+alter VB3 = 1.8
+op
+alter VB0 = 1.8
+op
+alter VB0 = 0
+alter VB1 = 1.8
+op
+alter VB0 = 1.8
+op
+alter VB0 = 0
+alter VB1 = 0
+alter VB2 = 1.8
+op
+alter VB0 = 1.8
+op
+alter VB0 = 0
+alter VB1 = 1.8
+op
+alter VB0 = 1.8
+op
+let c0 = abs(op1.i(VP))
+let c1 = abs(op2.i(VP))
+let c2 = abs(op3.i(VP))
+let c3 = abs(op4.i(VP))
+let c4 = abs(op5.i(VP))
+let c5 = abs(op6.i(VP))
+let c6 = abs(op7.i(VP))
+let c7 = abs(op8.i(VP))
+let c8 = abs(op9.i(VP))
+let c9 = abs(op10.i(VP))
+let c10 = abs(op11.i(VP))
+let c11 = abs(op12.i(VP))
+let c12 = abs(op13.i(VP))
+let c13 = abs(op14.i(VP))
+let c14 = abs(op15.i(VP))
+let c15 = abs(op16.i(VP))
+let i_zero_A = c0
+let i_fs_A = c15 - c0
+let lsb = i_fs_A / 15.0
+let d1 = c1 - c0
+let d2 = c2 - c1
+let d3 = c3 - c2
+let d4 = c4 - c3
+let d5 = c5 - c4
+let d6 = c6 - c5
+let d7 = c7 - c6
+let d8 = c8 - c7
+let d9 = c9 - c8
+let d10 = c10 - c9
+let d11 = c11 - c10
+let d12 = c12 - c11
+let d13 = c13 - c12
+let d14 = c14 - c13
+let d15 = c15 - c14
+let min_step_A = min(d1, min(d2, min(d3, min(d4, min(d5, min(d6, min(d7, min(d8, min(d9, min(d10, min(d11, min(d12, min(d13, min(d14, d15))))))))))))))
+let dn1 = abs(d1 / lsb - 1.0)
+let dn2 = abs(d2 / lsb - 1.0)
+let dn3 = abs(d3 / lsb - 1.0)
+let dn4 = abs(d4 / lsb - 1.0)
+let dn5 = abs(d5 / lsb - 1.0)
+let dn6 = abs(d6 / lsb - 1.0)
+let dn7 = abs(d7 / lsb - 1.0)
+let dn8 = abs(d8 / lsb - 1.0)
+let dn9 = abs(d9 / lsb - 1.0)
+let dn10 = abs(d10 / lsb - 1.0)
+let dn11 = abs(d11 / lsb - 1.0)
+let dn12 = abs(d12 / lsb - 1.0)
+let dn13 = abs(d13 / lsb - 1.0)
+let dn14 = abs(d14 / lsb - 1.0)
+let dn15 = abs(d15 / lsb - 1.0)
+let max_dnl_lsb = max(dn1, max(dn2, max(dn3, max(dn4, max(dn5, max(dn6, max(dn7, max(dn8, max(dn9, max(dn10, max(dn11, max(dn12, max(dn13, max(dn14, dn15))))))))))))))
+let in1 = abs((c1 - c0) / lsb - 1.0)
+let in2 = abs((c2 - c0) / lsb - 2.0)
+let in3 = abs((c3 - c0) / lsb - 3.0)
+let in4 = abs((c4 - c0) / lsb - 4.0)
+let in5 = abs((c5 - c0) / lsb - 5.0)
+let in6 = abs((c6 - c0) / lsb - 6.0)
+let in7 = abs((c7 - c0) / lsb - 7.0)
+let in8 = abs((c8 - c0) / lsb - 8.0)
+let in9 = abs((c9 - c0) / lsb - 9.0)
+let in10 = abs((c10 - c0) / lsb - 10.0)
+let in11 = abs((c11 - c0) / lsb - 11.0)
+let in12 = abs((c12 - c0) / lsb - 12.0)
+let in13 = abs((c13 - c0) / lsb - 13.0)
+let in14 = abs((c14 - c0) / lsb - 14.0)
+let max_inl_lsb = max(in1, max(in2, max(in3, max(in4, max(in5, max(in6, max(in7, max(in8, max(in9, max(in10, max(in11, max(in12, max(in13, in14)))))))))))))
+echo RESULT i_fs_A = $&i_fs_A
+echo RESULT min_step_A = $&min_step_A
+echo RESULT max_dnl_lsb = $&max_dnl_lsb
+echo RESULT max_inl_lsb = $&max_inl_lsb
+echo RESULT i_zero_A = $&i_zero_A
+quit
+.endc
+.end
