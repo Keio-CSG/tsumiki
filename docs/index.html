@@ -65,11 +65,11 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/custom.css">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 
   <noscript>
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   </noscript>
 
@@ -189,6 +189,14 @@
                 </span>
 
                 <span class="link-block">
+                  <a href="https://huggingface.co/spaces/keio-csg/tsumiki-demo" target="_blank" rel="noopener noreferrer"
+                  class="external-link button is-normal is-rounded is-primary">
+                    <span class="icon" aria-hidden="true">&#129521;</span>
+                    <span>Interactive Demo</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
                   <a href="https://github.com/Keio-CSG/tsumiki" target="_blank" rel="noopener noreferrer"
                   class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span>
@@ -294,6 +302,7 @@
                 Fine-tuned on 3,428 verified SKY130 layouts and repairs, a 27B model on two consumer GPUs solves 155 of 164 held-out leaf blocks within four verifier-guided runs (66&ndash;76% in one run), statistically indistinguishable from two frontier closed models (157, 154) and far ahead of non-LLM placers (54&ndash;55).
                 On 58&ndash;110-device subsystems, where flat synthesis fails for every model (&le;4 of 16), composing verified subcircuits recovers 12 of 16 locally (closed models: 15 and 10) and 6 of 6 on unseen holdouts.
                 Behind the foundry firewall, swapping only the compiler backend transfers a SKY130-trained checkpoint with zero retraining to confidential commercial 65-nm planar CMOS (18/32 [56%] Calibre DRC+LVS+density pass; 28/32 LVS) and 16-nm FinFET (11/32 [34%] pass with 0.35&times; compiler pitch rescaling), demonstrating end-to-end analog layout generation across commercial nodes entirely on-premise.
+                Code, the 195-task SKY130 evaluation benchmark, and open-weight 9B/27B LoRA models are publicly available at <a href="https://keio-csg.github.io/tsumiki/">https://keio-csg.github.io/tsumiki/</a>.
               </p>
             </div>
           </div>

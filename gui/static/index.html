@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSUMIKI-GUI — Analog Schematic &amp; Layout Co-Design</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">◈</span>
+      <span class="brand-name">TSUMIKI-GUI</span>
+      <span class="brand-badge">SKY130A · API v1.0</span>
+    </div>
+
+    <div class="task-controls">
+      <select id="taskSelect" data-i18n-title="selectTaskTitle"></select>
+      <button id="btnCustomSpice" class="btn btn-ghost" data-i18n="customSpice" data-i18n-title="customSpiceTitle">Custom SPICE</button>
+    </div>
+
+    <div class="primary-actions">
+      <button id="btnAutoLayout" class="btn btn-primary" data-i18n="autoLayout" data-i18n-title="autoLayoutTitle">
+        ✨ 1-Shot
+      </button>
+      <div class="bestk-group">
+        <button id="btnBestOf4" class="btn btn-secondary" data-i18n="bestOfK" data-i18n-title="bestOfKTitle">
+          ⚡ Best-of-K
+        </button>
+        <select id="bestKSelect" title="Number of parallel candidates K">
+          <option value="1" selected>K=1</option>
+          <option value="2">K=2</option>
+          <option value="4">K=4</option>
+          <option value="8">K=8</option>
+        </select>
+      </div>
+      <div class="bestk-group">
+        <button id="btnAutoRepair" class="btn btn-purple" data-i18n="autoRepair" data-i18n-title="autoRepairTitle">
+          🔄 Step
+        </button>
+        <select id="maxRoundsSelect" title="Max self-repair iterations on DRC/LVS errors (used by Step &amp; Edit Layout Auto-Fix)">
+          <option value="1">1R</option>
+          <option value="3">3R</option>
+          <option value="5" selected>5R</option>
+          <option value="8">8R</option>
+        </select>
+      </div>
+      <button id="btnStopLoop" class="btn btn-danger hidden" data-i18n="stopLoop">⏹ Stop</button>
+      <button id="btnRunLayout" class="btn btn-secondary" data-i18n="runLayout" data-i18n-title="runLayoutTitle">
+        ▶ Run
+      </button>
+      <button id="btnRunGrade" class="btn btn-accent" data-i18n="runGrade" data-i18n-title="runGradeTitle">
+        ✓ Verify
+      </button>
+      <label class="chk-chip active" id="lblAutoGrade" data-i18n-title="autoGradeTitle">
+        <input type="checkbox" id="chkAutoGrade" checked /> <span data-i18n="autoGrade">Auto-Verify</span>
+      </label>
+      <label class="chk-chip pex-chip active" id="lblRunPex" data-i18n-title="runPexTitle">
+        <input type="checkbox" id="chkRunPex" checked /> <span data-i18n="runPex">RC-PEX</span>
+      </label>
+    </div>
+
+    <div class="util-actions">
+      <button id="btnUndo" class="btn btn-ghost" data-i18n-title="undoTitle">↶</button>
+      <button id="btnRedo" class="btn btn-ghost" data-i18n-title="redoTitle">↷</button>
+      <button id="btnDownloadGds" class="btn btn-ghost" data-i18n-title="downloadGdsTitle">⬇ GDS</button>
+      <div class="model-switch-group">
+        <span id="llmStatusDot" class="status-dot offline" title="LLM runtime status"></span>
+        <select id="modelQuickSelect" title="Switch TSUMIKI model (Hugging Face Hub / Local vLLM / Offline)">
+          <option value="hf_9b" selected>★ TSUMIKI-9B (HF: keio-csg/tsumiki-9b-lora)</option>
+          <option value="hf_27b">TSUMIKI-27B -RL10 (HF: keio-csg/tsumiki-27b-lora)</option>
+          <option value="vllm_27b">Local vLLM · TSUMIKI-27B (:8000)</option>
+          <option value="vllm_9b">Local vLLM · TSUMIKI-9B (:8000)</option>
+          <option value="heuristic">Heuristic (Offline CPU)</option>
+        </select>
+        <button id="btnLlmConfig" class="btn btn-ghost btn-icon" data-i18n-title="llmConfigTitle">⚙</button>
+      </div>
+      <button id="btnLangToggle" class="btn btn-lang" title="Switch English / Japanese">日本語</button>
+    </div>
+  </header>
+
+  <div class="status-strip">
+    <div class="stage-pills" id="stagePills">
+      <span class="pill" data-stage="exec">Exec</span>
+      <span class="pill" data-stage="DRC">DRC</span>
+      <span class="pill" data-stage="LVS">LVS</span>
+      <span class="pill" data-stage="structure">Struct</span>
+      <span class="pill" data-stage="constraints">Constr</span>
+      <span class="pill" data-stage="area">Area</span>
+      <span class="pill" data-stage="KLayout">KLayout</span>
+      <span class="pill" data-stage="PEX">RC-PEX</span>
+    </div>
+    <div class="timeline-bar" id="timelineBar"></div>
+    <div class="status-msg" id="statusMsg">Ready.</div>
+  </div>
+
+  <main class="workspace" id="workspace">
+    <!-- LEFT PANE: ANALOG SCHEMATIC -->
+    <section class="pane pane-left" id="paneLeft">
+      <div class="pane-header">
+        <span data-i18n="paneSchematic">📐 Schematic &amp; Netlist</span>
+        <div class="subtabs" id="leftTabs">
+          <button class="tab-btn active" data-tab="schem" data-i18n="tabSchem">Schematic</button>
+          <button class="tab-btn" data-tab="devices" data-i18n="tabDevices">Devices</button>
+          <button class="tab-btn" data-tab="nets" data-i18n="tabNets">Nets</button>
+          <button class="tab-btn" data-tab="spice">SPICE</button>
+        </div>
+      </div>
+
+      <div class="pane-body">
+        <div id="tab-schem" class="tab-panel active schem-wrap">
+          <svg id="schemSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="schem-overlay-bar">
+            <button id="btnSchemFit" class="btn-xs">Fit</button>
+            <span id="schemHint" class="muted" data-i18n="schemHint">Click device/net to cross-probe</span>
+          </div>
+        </div>
+        <div id="tab-devices" class="tab-panel scroll-panel"></div>
+        <div id="tab-nets" class="tab-panel scroll-panel"></div>
+        <div id="tab-spice" class="tab-panel scroll-panel">
+          <pre id="spiceReadonly" class="code-readonly"></pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="splitter" id="splitLeft" title="Drag to resize"></div>
+
+    <!-- CENTER PANE: LAYOUT CANVAS -->
+    <section class="pane pane-center" id="paneCenter">
+      <div class="layout-toolbar">
+        <div class="tool-group">
+          <button class="tool-btn active" data-tool="select" data-i18n="toolSelect" data-i18n-title="toolSelectTitle">↖ Select/Move</button>
+          <button class="tool-btn" data-tool="pan" data-i18n="toolPan" data-i18n-title="toolPanTitle">✋ Pan</button>
+          <button class="tool-btn" data-tool="ruler" data-i18n="toolRuler" data-i18n-title="toolRulerTitle">📏 Ruler</button>
+          <button id="btnClearRulers" class="btn-xs" data-i18n="clearRulers">Clear</button>
+        </div>
+        <div class="tool-group">
+          <button id="btnRotCCW" class="btn-xs" data-i18n-title="rotCcwTitle">↺ 90°</button>
+          <button id="btnRotCW" class="btn-xs" data-i18n-title="rotCwTitle">↻ 90°</button>
+          <button id="btnMirror" class="btn-xs" data-i18n-title="mirrorTitle">⇄ Mirror</button>
+          <button id="btnFlip" class="btn-xs" data-i18n-title="flipTitle">⇅ Flip</button>
+          <button id="btnGuard" class="btn-xs" data-i18n-title="guardTitle">▣ Guard</button>
+          <button id="btnAddRing" class="btn-xs" data-i18n-title="addRingTitle">+ Ring</button>
+          <button id="btnShieldNet" class="btn-xs" data-i18n-title="shieldNetTitle">+ Shield</button>
+        </div>
+        <div class="tool-group">
+          <label class="muted">Snap:
+            <select id="snapSelect">
+              <option value="0.005">0.005 µm</option>
+              <option value="0.05">0.05 µm</option>
+              <option value="0.1" selected>0.1 µm</option>
+              <option value="0.5">0.5 µm</option>
+              <option value="0.7">0.7 µm (Track)</option>
+            </select>
+          </label>
+          <button id="btnFit" class="btn-xs" data-i18n-title="fitTitle">Fit (F)</button>
+          <label class="chk-inline" data-i18n-title="diffOverlayTitle"><input type="checkbox" id="chkShowDiff" /> <span data-i18n="diffOverlay">⇄ Diff</span></label>
+          <label class="chk-inline" data-i18n-title="capHeatTitle"><input type="checkbox" id="chkCapHeat" /> <span data-i18n="capHeat">◉ Cap</span></label>
+          <label class="chk-inline"><input type="checkbox" id="chkStipple" checked /> <span data-i18n="stipple">Stipple</span></label>
+          <label class="chk-inline"><input type="checkbox" id="chkShowDrc" checked /> <span data-i18n="drcOverlay">DRC</span></label>
+          <label class="chk-inline"><input type="checkbox" id="chkShowMeta" checked /> <span data-i18n="metaOverlay">Pins</span></label>
+        </div>
+      </div>
+
+      <div class="layout-main">
+        <aside class="lsw-panel">
+          <div class="lsw-header">
+            <span>LSW</span>
+            <div class="lsw-presets">
+              <button id="lswAll" class="btn-xxs" title="All layers">All</button>
+              <button id="lswFeol" class="btn-xxs" title="FEOL">F</button>
+              <button id="lswMetal" class="btn-xxs" title="Metals">M</button>
+              <button id="lswNone" class="btn-xxs" title="Hide all">0</button>
+            </div>
+          </div>
+          <div id="lswList" class="lsw-list"></div>
+        </aside>
+
+        <div class="canvas-col">
+          <div class="canvas-stage" id="canvasStage">
+            <canvas id="layoutCanvas"></canvas>
+            <div class="canvas-hud-top" id="selectionHud"></div>
+            <div class="activity-overlay hidden" id="activityOverlay">
+              <div class="activity-row">
+                <span class="spinner"></span>
+                <span class="activity-stage" id="activityStage">Working...</span>
+                <span class="activity-timer" id="activityTimer">0.0s · ETA ~--s</span>
+              </div>
+              <div class="activity-detail" id="activityDetail"></div>
+              <div class="activity-track"><div class="activity-fill" id="activityFill" style="width:10%"></div></div>
+            </div>
+            <div class="canvas-hud-bottom">
+              <span id="coordHud">X: 0.000 µm  Y: 0.000 µm</span>
+              <span id="bboxHud">Area: -</span>
+            </div>
+          </div>
+          <!-- PROPERTY INSPECTOR BAR -->
+          <div class="prop-bar hidden" id="propBar">
+            <span class="prop-title" id="propTitle">Instance</span>
+            <label>Rot:
+              <select id="propRot">
+                <option value="0">0°</option>
+                <option value="90">90°</option>
+                <option value="180">180°</option>
+                <option value="270">270°</option>
+              </select>
+            </label>
+            <label class="chk-inline"><input type="checkbox" id="propMirror" /> Mirror</label>
+            <label class="chk-inline"><input type="checkbox" id="propFlip" /> Flip</label>
+            <button id="btnPropApply" class="btn-xs btn-primary-sm" data-i18n="applyProp">Apply</button>
+            <span class="muted" id="propHint" data-i18n="nudgeHint">Arrow keys: nudge by Snap</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="splitter" id="splitRight" title="Drag to resize"></div>
+
+    <!-- RIGHT PANE: LLM COPILOT / CODE / VERIFY -->
+    <section class="pane pane-right" id="paneRight">
+      <div class="pane-header">
+        <div class="subtabs" id="rightTabs">
+          <button class="tab-btn active" data-tab="copilot" data-i18n="tabCopilot">🤖 LLM FB</button>
+          <button class="tab-btn" data-tab="code">🐍 build(c)</button>
+          <button class="tab-btn" data-tab="verify" data-i18n="tabVerify">🔍 DRC/LVS/PEX</button>
+        </div>
+      </div>
+
+      <div class="pane-body">
+        <!-- COPILOT TAB -->
+        <div id="tab-copilot" class="tab-panel active copilot-wrap">
+          <div id="chatHistory" class="chat-history"></div>
+          <div class="quick-chips" id="quickChips"></div>
+          <div class="chat-compose">
+            <textarea id="fbInput" rows="3" data-i18n-placeholder="fbPlaceholder"></textarea>
+            <div class="compose-bar">
+              <div class="tool-group">
+                <button id="btnChatAsk" class="btn-xs" data-i18n="askLlm" data-i18n-title="askLlmTitle">💬 Discuss</button>
+                <button id="btnClearChat" class="btn-xs" data-i18n="clearChat">Clear</button>
+              </div>
+              <button id="btnSendFb" class="btn btn-primary" data-i18n="sendFb">▶ Edit Layout (Ctrl+Enter)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PYTHON CODE TAB -->
+        <div id="tab-code" class="tab-panel code-wrap">
+          <div class="code-toolbar">
+            <span class="muted">TSUMIKI API v1.0 Python (`def build(c):`)</span>
+            <button id="btnCodeRun" class="btn-xs btn-primary-sm" data-i18n="runCodeBtn">▶ Run (Ctrl+S)</button>
+          </div>
+          <textarea id="codeEditor" spellcheck="false" placeholder="def build(c):&#10;    ..."></textarea>
+          <pre id="execLog" class="exec-log"></pre>
+        </div>
+
+        <!-- VERIFY / DRC / LVS / PEX TAB -->
+        <div id="tab-verify" class="tab-panel scroll-panel">
+          <div id="verifySummary" class="verify-summary"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CUSTOM SPICE MODAL -->
+  <div id="spiceModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="spiceModalTitle">Import Custom SPICE Netlist</h3>
+        <button class="btn-xs modal-close" data-close="spiceModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-lbl"><span data-i18n="spiceTaskIdLbl">Circuit Name (Task ID)</span>
+          <input id="customTaskId" type="text" value="custom_diff_amp" />
+        </label>
+        <label class="field-lbl"><span data-i18n="spiceBodyLbl">SPICE `.subckt` (SKY130: `nfet`, `pfet`, `cap_mim`, `res_high_po`)</span>
+          <textarea id="customSpiceText" rows="12">.subckt TOP INN INP OUT VDD VSS BIAS
+XM1 DP INP TAIL VSS sky130_fd_pr__nfet_01v8 w=2 l=0.15 nf=2 m=1
+XM2 OUT INN TAIL VSS sky130_fd_pr__nfet_01v8 w=2 l=0.15 nf=2 m=1
+XMTAIL TAIL BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=4 l=0.5 nf=2 m=1
+XM3 DP DP VDD VDD sky130_fd_pr__pfet_01v8 w=2 l=0.15 nf=2 m=1
+XM4 OUT DP VDD VDD sky130_fd_pr__pfet_01v8 w=2 l=0.15 nf=2 m=1
+.ends TOP</textarea>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost modal-close" data-close="spiceModal" data-i18n="cancel">Cancel</button>
+        <button id="btnParseSpice" class="btn btn-primary" data-i18n="loadSpice">Load Circuit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LLM CONFIG MODAL -->
+  <div id="llmModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="llmModalTitle">LLM Backend Settings</h3>
+        <button class="btn-xs modal-close" data-close="llmModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-lbl"><span data-i18n="cfgProviderLbl">Provider / Model</span>
+          <select id="cfgProvider">
+            <option value="hf_local">Hugging Face Hub Direct (ZeroGPU / CUDA)</option>
+            <option value="tsumiki_27b">TSUMIKI-27B (-RL10) · Local vLLM</option>
+            <option value="tsumiki_9b">TSUMIKI-9B · Local vLLM</option>
+            <option value="openai_compat">OpenAI-Compatible / vLLM / SGLang</option>
+            <option value="anthropic">Anthropic Claude API</option>
+            <option value="gemini">Google Gemini API</option>
+            <option value="heuristic">Built-in TSUMIKI Heuristic (Offline CPU)</option>
+          </select>
+        </label>
+        <label class="field-lbl"><span data-i18n="cfgBaseUrlLbl">Base URL (Local vLLM / OpenAI-compatible; unused for HF Hub Direct)</span>
+          <input id="cfgBaseUrl" type="text" placeholder="http://127.0.0.1:8000/v1" />
+        </label>
+        <label class="field-lbl"><span data-i18n="cfgModelLbl">Model Name / HF Adapter ID</span>
+          <input id="cfgModel" type="text" placeholder="keio-csg/tsumiki-9b-lora" />
+        </label>
+        <label class="field-lbl"><span data-i18n="cfgApiKeyLbl">API Key (leave empty for HF Hub Direct / local vLLM)</span>
+          <input id="cfgApiKey" type="password" placeholder="sk-... or empty" />
+        </label>
+        <div class="cfg-row">
+          <label class="field-lbl" style="flex:1"><span data-i18n="cfgTempLbl">Temperature (TSUMIKI optimal: 0.6)</span>
+            <input id="cfgTemp" type="number" step="0.05" min="0" max="1.5" value="0.6" />
+          </label>
+          <label class="chk-inline" style="align-self:flex-end;padding-bottom:6px">
+            <input type="checkbox" id="cfgFallback" checked />
+            <span data-i18n="cfgFallbackLbl">Auto-fallback to Showcase / Heuristic if offline</span>
+          </label>
+        </div>
+        <div class="cfg-hint" id="cfgServeHint"></div>
+        <div id="cfgProbeResult" class="muted"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnProbeLlm" class="btn btn-secondary" data-i18n="testConn">Test Connection</button>
+        <button class="btn btn-ghost modal-close" data-close="llmModal" data-i18n="close">Close</button>
+        <button id="btnSaveLlmCfg" class="btn btn-primary" data-i18n="save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
