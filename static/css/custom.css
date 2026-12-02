@@ -2,7 +2,15 @@
 .paper-figure {
   width: 100%;
   height: auto;
-  border-radius: 6px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  cursor: zoom-in;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.paper-figure:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
 }
 
 .figure-block {
@@ -10,9 +18,9 @@
 }
 
 .figure-caption {
-  margin-top: 0.6rem;
+  margin-top: 0.65rem;
   font-size: 0.92rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #4a4a4a;
 }
 
@@ -22,13 +30,119 @@
   margin-right: auto;
 }
 
+.figure-compact {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.figure-hint {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+/* ---- Sticky / Compact Section Nav ---- */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.9rem;
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.86rem;
+}
+
+.page-nav a {
+  color: #0f766e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page-nav a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Lightbox Zoom Modal ---- */
+.lightbox-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.90);
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  cursor: zoom-out;
+}
+
+.lightbox-overlay.is-active {
+  display: flex;
+}
+
+.lightbox-overlay img {
+  max-width: 95vw;
+  max-height: 90vh;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border: none;
+  border-radius: 999px;
+  width: 38px;
+  height: 38px;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+/* ---- Code example card ---- */
+.code-example-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.code-example-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ---- Honest boundaries callout ---- */
+.boundaries-box {
+  background: #f8fafc;
+  border-left: 4px solid #0f766e;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
 /* ---- Headline numbers ---- */
 .highlight-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  max-width: 760px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  max-width: 920px;
   margin: 1.5rem auto 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .highlight-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .highlight-stat {
@@ -41,10 +155,10 @@
 
 .highlight-stat .stat-value {
   display: block;
-  font-size: 2rem;
+  font-size: clamp(1.3rem, 2.3vw, 2rem);
   font-weight: 800;
-  line-height: 1.1;
-  color: #2563eb;
+  line-height: 1.15;
+  color: #0f766e;
   text-align: center !important;
 }
 
@@ -90,6 +204,26 @@
 .fwltable__table td {
   vertical-align: middle;
   white-space: nowrap;
+}
+
+.fwltable__table th:first-child,
+.fwltable__table td:first-child {
+  white-space: normal;
+  min-width: 150px;
+}
+
+.section-white {
+  background-color: #ffffff !important;
+}
+
+.glossary-bar {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  font-size: 0.88rem;
+  color: #134e4a;
+  margin-bottom: 1.1rem;
 }
 
 .fwltable__table td:not(:first-child),

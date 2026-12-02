@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R6BS853MB3"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-R6BS853MB3');
   </script>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Primary Meta Tags -->
   <meta name="title" content="TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall - Kentaro Yoshioka">
@@ -20,12 +20,13 @@
   <meta name="author" content="Kentaro Yoshioka">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
+  <link rel="canonical" href="https://keio-csg.github.io/tsumiki/">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Keio CSG (Computing &amp; Sensing Group) - Keio University">
   <meta property="og:title" content="TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall">
-  <meta property="og:description" content="Local 27B open-weight LLM solving 155/164 held-out SKY130 analog blocks (36/36 Medium macros) on two consumer GPUs, plus hierarchical scaling to 58–110-device subsystems and on-premise 65-nm/16-nm FinFET transfer.">
+  <meta property="og:description" content="Local 27B open-weight LLM solving 155/164 held-out SKY130 analog blocks (36/36 Medium macros) within four verifier-guided runs on two consumer GPUs, plus hierarchical scaling to 58–110-device subsystems and behind-the-firewall 65-nm/16-nm transfer.">
   <meta property="og:url" content="https://keio-csg.github.io/tsumiki/">
   <meta property="og:image" content="https://keio-csg.github.io/tsumiki/static/images/fig_hero_split.png">
   <meta property="og:image:alt" content="Overview of TSUMIKI analog layout intent API vs raw GDS scripting">
@@ -37,46 +38,37 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall">
-  <meta name="twitter:description" content="Local 27B open-weight LLM solves 155/164 held-out SKY130 analog blocks (36/36 Medium macros) on two consumer GPUs with zero PDK data leaving the server.">
+  <meta name="twitter:description" content="Local 27B open-weight LLM solves 155/164 held-out SKY130 analog blocks within four verifier-guided runs on two consumer GPUs with zero PDK data leaving the server.">
   <meta name="twitter:image" content="https://keio-csg.github.io/tsumiki/static/images/fig_hero_split.png">
   <meta name="twitter:image:alt" content="Overview of TSUMIKI analog layout intent API">
 
   <!-- Academic/Research Specific -->
   <meta name="citation_title" content="TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall">
   <meta name="citation_author" content="Yoshioka, Kentaro">
-  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_publication_date" content="2026/12/02">
 
-  <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
-  <meta name="msapplication-TileColor" content="#2563eb">
+  <!-- Theme -->
+  <meta name="theme-color" content="#0f766e">
+  <meta name="msapplication-TileColor" content="#0f766e">
 
-  <!-- Preconnect for performance -->
+  <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
   <title>TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall</title>
 
-  <!-- Favicon and App Icons -->
+  <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="static/favicon/csg-favicon.ico">
-  <link rel="apple-touch-icon" href="static/favicon/csg-favicon.ico">
 
-  <!-- Critical CSS - Load synchronously -->
+  <!-- CSS -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/custom.css">
-
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 
-  <!-- Fallback for browsers that don't support preload -->
   <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
     <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   </noscript>
@@ -84,24 +76,20 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
+  <!-- JS -->
   <script defer src="static/js/index.js"></script>
 
-  <!-- Structured Data for Academic Papers -->
+  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall",
-    "description": "TSUMIKI pairs a netlist-bound analog layout API with a GDS-only verifier and local open-weight fine-tuning, solving 155/164 held-out SKY130 leaf blocks on two consumer GPUs and scaling via hierarchical subcircuit composition.",
+    "description": "TSUMIKI pairs a netlist-bound analog layout API with a GDS-only verifier and local open-weight fine-tuning, solving 155/164 held-out SKY130 leaf blocks within four verifier-guided runs on two consumer GPUs and scaling via hierarchical subcircuit composition.",
     "author": [
       { "@type": "Person", "name": "Kentaro Yoshioka", "affiliation": { "@type": "Organization", "name": "Keio University" } }
     ],
-    "datePublished": "2026",
+    "datePublished": "2026-12-02",
     "url": "https://keio-csg.github.io/tsumiki/",
     "image": "https://keio-csg.github.io/tsumiki/static/images/fig_hero_split.png",
     "keywords": ["analog IC layout", "open-weight LLM", "SKY130", "DRC", "LVS", "RC-PEX", "EDA"],
@@ -113,127 +101,137 @@
 
   <!-- Scroll to Top Button -->
   <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
   </button>
 
   <!-- More Works Dropdown -->
   <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
-      <i class="fas fa-flask"></i>
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab" aria-expanded="false" aria-controls="moreWorksDropdown">
+      <i class="fas fa-flask" aria-hidden="true"></i>
       More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
+      <i class="fas fa-chevron-down dropdown-arrow" aria-hidden="true"></i>
     </button>
     <div class="more-works-dropdown" id="moreWorksDropdown">
       <div class="dropdown-header">
-        <h4>More Works from Our Lab</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
+        <span class="has-text-weight-bold">More Works from Our Lab</span>
+        <button class="close-btn" onclick="toggleMoreWorks()" aria-label="Close More Works menu">
+          <i class="fas fa-times" aria-hidden="true"></i>
         </button>
       </div>
       <div class="works-list">
-        <a href="https://arxiv.org/abs/2610.15240" class="work-item" target="_blank">
+        <a href="https://arxiv.org/abs/2610.15240" class="work-item" target="_blank" rel="noopener noreferrer">
           <div class="work-info">
-            <h5>The Era of Vibe Tapeout: Dark Age or Golden Age for Analog Circuit Design?</h5>
-            <p>End-to-end agentic analog IC design and tapeout analysis exploring where frontier coding agents succeed and where local open models struggle.</p>
+            <div class="has-text-weight-semibold">The Era of Vibe Tapeout: Dark Age or Golden Age for Analog Circuit Design?</div>
+            <p>End-to-end agentic analog IC design and tapeout analysis motivating local open-weight models behind the foundry firewall.</p>
             <span class="work-venue">arXiv 2026</span>
           </div>
-          <i class="fas fa-external-link-alt"></i>
+          <i class="fas fa-external-link-alt" aria-hidden="true"></i>
         </a>
-        <a href="https://keio-csg.github.io/FWL-ToPM/" class="work-item" target="_blank">
+        <a href="https://keio-csg.github.io/FWL-ToPM/" class="work-item" target="_blank" rel="noopener noreferrer">
           <div class="work-info">
-            <h5>FWL-ToPM: Towards Real-Time Full-Waveform LiDAR Transformers</h5>
+            <div class="has-text-weight-semibold">FWL-ToPM: Towards Real-Time Full-Waveform LiDAR Transformers</div>
             <p>Intensity-guided token pruning and merging plus physics-aware augmentation reaching 53.2 FPS (8&times; faster) with a 9-point F1 gain.</p>
             <span class="work-venue">NeurIPS 2026</span>
           </div>
-          <i class="fas fa-external-link-alt"></i>
+          <i class="fas fa-external-link-alt" aria-hidden="true"></i>
         </a>
-        <a href="https://keio-csg.github.io/Ghost-FWL/" class="work-item" target="_blank">
+        <a href="https://keio-csg.github.io/Ghost-FWL/" class="work-item" target="_blank" rel="noopener noreferrer">
           <div class="work-info">
-            <h5>Ghost-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Ghost Detection and Removal</h5>
+            <div class="has-text-weight-semibold">Ghost-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Ghost Detection and Removal</div>
             <p>The first and largest annotated mobile full-waveform LiDAR dataset for ghost detection and removal, with 24K frames across 10 scenes.</p>
             <span class="work-venue">CVPR 2026</span>
           </div>
-          <i class="fas fa-external-link-alt"></i>
+          <i class="fas fa-external-link-alt" aria-hidden="true"></i>
         </a>
-        <a href="https://keio-csg.github.io/PULSAR_Net_project_page/" class="work-item" target="_blank">
+        <a href="https://keio-csg.github.io/PULSAR_Net_project_page/" class="work-item" target="_blank" rel="noopener noreferrer">
           <div class="work-info">
-            <h5>PULSAR-Net: Neural Reconstruction of LiDAR Point Clouds under Jamming Attacks</h5>
+            <div class="has-text-weight-semibold">PULSAR-Net: Neural Reconstruction of LiDAR Point Clouds under Jamming Attacks</div>
             <p>Separates attack pulses from real reflections in the full waveform to reconstruct point clouds under active LiDAR jamming.</p>
             <span class="work-venue">NeurIPS 2026</span>
           </div>
-          <i class="fas fa-external-link-alt"></i>
+          <i class="fas fa-external-link-alt" aria-hidden="true"></i>
         </a>
       </div>
     </div>
   </div>
 
+  <!-- Accessible Lightbox Modal -->
+  <div class="lightbox-overlay" id="figLightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+    <button type="button" class="lightbox-close" id="figLightboxClose" aria-label="Close enlarged figure">&times;</button>
+    <img id="figLightboxImg" alt="Enlarged paper figure">
+  </div>
+
   <main id="main-content">
-  <section class="hero top-hero">
+  <section class="hero top-hero" id="overview">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
             <h1 class="title is-1 publication-title">TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall</h1>
             <div class="is-size-5 publication-authors">
-              <span class="author-block"><a href="https://sites.google.com/keio.jp/keio-csg/home" target="_blank">Kentaro Yoshioka</a></span>
+              <span class="author-block"><a href="https://sites.google.com/keio.jp/keio-csg/home" target="_blank" rel="noopener noreferrer">Kentaro Yoshioka</a></span>
             </div>
 
             <div class="is-size-5 publication-authors">
               <span class="author-block">
                 Department of Electronics and Electrical Engineering, Keio University<br>
-                arXiv Preprint 2026
+                Preprint (2026)
               </span>
             </div>
 
             <div class="column has-text-centered">
               <div class="publication-links">
                 <span class="link-block link-block-pending">
-                  <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark is-link-pending" aria-disabled="true">
-                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span class="external-link button is-normal is-rounded is-dark is-link-pending" aria-disabled="true">
+                    <span class="icon"><i class="ai ai-arxiv" aria-hidden="true"></i></span>
                     <span>arXiv (Coming Soon)</span>
+                  </span>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://github.com/Keio-CSG/tsumiki" target="_blank" rel="noopener noreferrer"
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span>
+                    <span>Code &amp; Verifier</span>
                   </a>
                 </span>
 
                 <span class="link-block">
-                  <a href="https://github.com/Keio-CSG/tsumiki" target="_blank"
+                  <a href="https://huggingface.co/keio-csg/tsumiki-27b-lora" target="_blank" rel="noopener noreferrer"
                   class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code &amp; Benchmark</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="https://huggingface.co/keio-csg/tsumiki-27b-lora" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">&#129303;</span>
+                    <span class="icon" aria-hidden="true">&#129303;</span>
                     <span>TSUMIKI-27B LoRA</span>
                   </a>
                 </span>
 
                 <span class="link-block">
-                  <a href="https://huggingface.co/keio-csg/tsumiki-9b-lora" target="_blank"
+                  <a href="https://huggingface.co/keio-csg/tsumiki-9b-lora" target="_blank" rel="noopener noreferrer"
                   class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">&#129303;</span>
+                    <span class="icon" aria-hidden="true">&#129303;</span>
                     <span>TSUMIKI-9B LoRA</span>
                   </a>
                 </span>
 
                 <span class="link-block">
-                  <a href="https://huggingface.co/datasets/keio-csg/tsumiki-sky130-bench" target="_blank"
+                  <a href="https://huggingface.co/datasets/keio-csg/tsumiki-sky130-bench" target="_blank" rel="noopener noreferrer"
                   class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">&#129303;</span>
-                    <span>SKY130 Benchmark (195 Tasks)</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="https://huggingface.co/datasets/keio-csg/tsumiki-sky130-bench" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">&#129303;</span>
+                    <span class="icon" aria-hidden="true">&#129303;</span>
                     <span>SKY130 Benchmark (195 Tasks)</span>
                   </a>
                 </span>
               </div>
+
+              <nav class="page-nav" aria-label="Page sections">
+                <a href="#abstract">Abstract</a>
+                <a href="#results">SKY130 Results</a>
+                <a href="#masks">Mask Gallery</a>
+                <a href="#api">Layout API</a>
+                <a href="#dataset">Dataset</a>
+                <a href="#method">Method</a>
+                <a href="#commercial">Commercial PDKs</a>
+                <a href="#limitations">Limitations</a>
+                <a href="#quickstart">Quick Start</a>
+              </nav>
             </div>
           </div>
         </div>
@@ -242,58 +240,62 @@
   </section>
 
 
-  <!-- Teaser -->
+  <!-- Teaser (Paper Fig. 1) -->
   <section class="hero teaser">
     <div class="container is-max-desktop">
       <div class="hero-body">
         <div class="image is-fullwidth">
-          <img src="static/images/fig_hero_split.png" alt="Comparison of raw GDS scripting vs TSUMIKI analog intent API" class="paper-figure">
+          <img src="static/images/fig_hero_split.png" alt="Paper Fig. 1: Raw GDS scripting vs TSUMIKI analog layout intent API" class="paper-figure js-zoomable" tabindex="0" role="button">
         </div>
         <p class="figure-caption">
-          <strong>Overview.</strong>
-          Same 27B base architecture and 5-transistor differential OTA specification.
+          <strong>Overview (Paper Fig. 1).</strong>
+          Same 27B base architecture and 5-transistor differential OTA specification (progression on RC-PEX-20: 0/20 raw <code>gdstk</code> &rarr; 5/20 zero-shot API &rarr; 17&ndash;20/20 fine-tuned).
           <strong>(a)</strong> Scripting raw <code>gdstk</code> polygons produces 299 lines of brittle coordinates and 126 fragmented rectangles that fail Magic DRC, Netgen LVS, and ngspice RC-PEX (0/20 circuits passed).
           <strong>(b)</strong> In <strong>TSUMIKI</strong>, a local fine-tuned 27B model writes 30 lines of analog layout intent; the deterministic compiler expands them into 2,582 verified SKY130 polygons passing DRC, LVS, KLayout, and ngspice RC-PEX on Round 1 entirely on local GPUs.
+          <span class="figure-hint">(Click or press Enter on any figure to zoom.)</span>
         </p>
 
         <div class="highlight-stats">
           <div class="highlight-stat">
             <span class="stat-value">155 / 164</span>
-            <span class="stat-label">94.5% held-out leaf blocks (best-of-4) on 2 local GPUs</span>
+            <span class="stat-label">94.5% held-out leaf blocks (best-of-4; 66&ndash;76% single-run)</span>
           </div>
           <div class="highlight-stat">
             <span class="stat-value">36 / 36</span>
-            <span class="stat-label">100% unseen Medium analog macros (45/45 full set)</span>
+            <span class="stat-label">100% unseen Medium macros (45/45 full set)</span>
           </div>
           <div class="highlight-stat">
             <span class="stat-value">12/16 &amp; 6/6</span>
-            <span class="stat-label">58&ndash;110-device Hard &amp; frozen-assembler subsystems</span>
+            <span class="stat-label">58&ndash;110-dev Hard-16 &amp; 70&ndash;90-dev Frozen-6 subsystems</span>
+          </div>
+          <div class="highlight-stat">
+            <span class="stat-value">100% Local</span>
+            <span class="stat-label">Open-weight 9B/27B inference on 1&ndash;2 consumer GPUs</span>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <!-- End teaser -->
 
 
-  <!-- Paper abstract -->
-  <section class="hero is-small is-light">
+  <!-- Paper Abstract (verbatim with paper) -->
+  <section class="hero is-small is-light" id="abstract">
     <div class="hero-body">
       <div class="container">
-        <div class="columns is-centered has-text-centered">
+        <div class="columns is-centered">
           <div class="column is-four-fifths">
             <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified">
+            <div class="content">
               <p>
-                Foundry process design kits (PDKs) are confidential, so LLM-driven analog IC layout in industry must run on local open-weight models.
+                Foundry PDKs are confidential, so LLM-driven analog layout must run on local open-weight models.
                 Out of the box these fail: a 27B open model scripting raw mask polygons passes 0 of 20 SKY130 circuits.
                 In <strong>TSUMIKI</strong> (Japanese for <em>wooden building blocks</em>), the LLM never draws polygons.
-                It writes a short Python program of analog layout intent; a deterministic compiler and router produce the GDS, and an independent verifier grades only that flattened GDS (Magic DRC, Netgen LVS, analog geometric constraints, compactness, and post-layout ngspice RC-PEX simulation).
+                It writes a short Python program of layout intent; a deterministic compiler and router produce the GDS, and an independent verifier grades only that GDS (DRC, LVS, analog constraints, post-layout simulation).
               </p>
               <p>
-                Fine-tuned on 3,428 verified SKY130 layouts and repair trajectories plus verifier-reward RL, one local 27B model running inference on two consumer GPUs solves <strong>155 of 164</strong> held-out leaf blocks within four verifier-guided runs (66&ndash;76% within a single run; including 36/36 Medium macros), on par with two frontier closed models (154 and 157), well ahead of <code>claude-haiku</code> (114), and far above non-LLM placers on the identical router (54&ndash;55).
-                On 58&ndash;110-device subsystems, flat synthesis collapses for every model (0&ndash;4 of 16), whereas composing verified subcircuits recovers 12 of 16 locally (13/16 DRC+LVS; closed models: 15 and 10) and 6 of 6 on six additional unseen subsystems under the frozen assembler.
-                Behind the foundry firewall on commercial 65-nm planar and 16-nm FinFET PDKs under Calibre DRC/LVS, zero-retraining transfer lifts 65-nm first-shot success 10&times; (10/32 vs. 1/32 any-of-4; 19/128 vs. 1/128 per run) and pre-cleanup structural LVS 2&times;&ndash;7&times;, while at 16 nm rescaling spacing literals in the compiler (2 &rarr; 11 of 32) and 3-iteration on-premise Calibre-reward RL (0 &rarr; 4 of 16 held-out; LVS 37.5% &rarr; 75.0%) recover base-model-level pass rates without exposing any PDK data to the cloud.
+                Fine-tuned on 3,428 verified SKY130 layouts and repairs, one 27B model running inference on two consumer GPUs solves 155 of 164 held-out leaf blocks within four verifier-guided runs (66&ndash;76% within one run), including 36/36 Medium macros, against 157 and 154 for two frontier closed models, 114 for <code>claude-haiku</code>, and 54&ndash;55 for non-LLM placers.
+                On 58&ndash;110-device subsystems, flat synthesis collapses for every model (0&ndash;4 of 16), but composing verified subcircuits recovers 12 of 16 locally (13/16 DRC+LVS; closed models: 15 and 10) and 6 of 6 on six additional unseen subsystems under the frozen assembler.
+                In a preliminary on-premise pilot behind the foundry firewall (swapping only the compiler backend, with zero retraining), an earlier SKY130 checkpoint (<code>-RL7</code>) runs end-to-end under commercial Calibre DRC/LVS on 32 analog topologies per node, passing 18/32 (56%) on 65-nm planar CMOS (10/32 first-shot; 10/16 pre-cleanup LVS) while dropping to 2/32 (6%) on 16-nm FinFET due to 130-nm absolute-spacing inertia; rescaling spacing literals by 0.35&times; inside the compiler recovers 11/32 (34%) without retraining, motivating pitch-normalized coordinates (API v2) and dedicated on-premise commercial-PDK fine-tuning in future work.
               </p>
             </div>
           </div>
@@ -301,83 +303,40 @@
       </div>
     </div>
   </section>
-  <!-- End paper abstract -->
 
 
-  <!-- Contributions -->
-  <section class="hero is-small is-light section-white">
+  <!-- SKY130 Benchmark Results (moved directly after Abstract for instant visibility!) -->
+  <section class="hero is-small is-light section-white" id="results">
     <div class="hero-body">
       <div class="container">
         <div class="columns is-centered">
           <div class="column is-four-fifths">
-            <h2 class="title is-3">Contributions</h2>
+            <h2 class="title is-3">SKY130 Benchmark Results &amp; Hierarchical Scaling</h2>
+
+            <div class="glossary-bar">
+              <strong>Metric definitions:</strong>
+              a <strong>round</strong> is one LLM generation + GDS-only verification;
+              a <strong>run</strong> is up to 5 rounds on one seed (10 on flat Hard);
+              <strong>first-shot</strong> = Round-1 pass rate per run;
+              <strong>single-run</strong> = 5-round pass rate per run;
+              <strong>best-of-4</strong> = fraction of tasks solved in &ge;1 of 4 runs;
+              <strong>FULL</strong> = simultaneous Magic DRC=0, Netgen LVS clean, structure, analog constraints, area/density/ALW, plus typical-corner ngspice bounds on RC-PEX.
+            </div>
+
             <div class="content">
-              <ul class="contribution-list">
-                <li><strong>Intent-Level Layout API &amp; GDS-Only Verifier:</strong> A read-only netlist-bound Python API (<code>TSUMIKI API v1.0</code>) for matched rows, shared guard rings, block snapping, power rings, differential pairs, and shielding, paired with a strict flattened-GDS verifier (Magic DRC, Netgen LVS, geometric constraints, ALW compactness, and ngspice RC-PEX).</li>
-                <li><strong>Family-Separated Benchmark &amp; Local 9B/27B Specialists:</strong> 3,428 verified SKY130 single-shot and repair trajectories across 263 circuit families (zero graph-isomorphic overlap with 180+ evaluation tasks), enabling <strong>TSUMIKI-27B</strong> (155/164 on 2 GPUs) and <strong>TSUMIKI-9B</strong> (113/164 on 1 GPU, matching <code>claude-haiku</code> at 114/164).</li>
-                <li><strong>Hierarchical Subsystem Scaling:</strong> Breaking the 58-device flat synthesis cliff via deterministic subcircuit decomposition and M3&ndash;M5 assembly: <strong>12/16 FULL (13/16 DRC+LVS)</strong> on Hard-16 and <strong>6/6 FULL</strong> on six additional unseen 70&ndash;90-device subsystems under the frozen assembler (vs. 0/16 and 0/6 for Greedy-Row).</li>
-                <li><strong>Behind-the-Firewall Commercial PDK Transfer:</strong> Process-independent backend swap evaluated strictly on-premise on commercial 65-nm planar and 16-nm FinFET PDKs under Calibre DRC/LVS, diagnosing <em>130-nm spacing inertia</em> and validating both compiler pitch-ratio rescaling (2 &rarr; 11/32) and on-premise Calibre-reward GRPO (0 &rarr; 4/16 held-out).</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End contributions -->
-
-
-  <!-- Method -->
-  <section class="hero is-small is-light">
-    <div class="hero-body">
-      <div class="container">
-        <div class="columns is-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Method: Completion-Only Repair SFT &amp; Verifier-Reward GRPO</h2>
-            <div class="content has-text-justified">
               <p>
-                Rather than predicting brittle coordinates, TSUMIKI separates analog layout intent (written by the LLM in 25&ndash;60 lines of Python) from deterministic PCell instantiation and gridded Manhattan constraint routing.
-                We fine-tune open-weight dense models (<code>Qwen3.5-9B</code> and <code>Qwen3.8-27B</code>) using <strong>strict completion-only loss masking</strong> at 12,288 tokens with zero truncation, followed by repair-only diagnostic reasoning SFT and 10-iteration deterministic GDS-verifier GRPO.
+                Across 164 held-out SKY130 leaf blocks (&lt;30 devices), local <strong>TSUMIKI-27B (<code>-RL10</code>)</strong> solves <strong>155/164 (94.5%)</strong> within four verifier-guided runs (all 155/155 also pass KLayout DRC=0), on par with <code>gpt-6.1-terra</code> (154/164) and with no statistically significant difference against <code>gpt-6.1-sol</code> (157/164).
+                Single-GPU <strong>TSUMIKI-9B</strong> reaches <strong>113/164 (68.9%)</strong>, virtually matching <code>claude-haiku</code> (114/164), whereas non-LLM placers on the identical router solve only 54&ndash;55/164 (~33%).
+                TSUMIKI-27B leads on first-shot synthesis (40.0% Easy, 43.1% Medium), while frontier closed models retain a 2&ndash;24 pp single-run repair advantage.
               </p>
             </div>
 
             <div class="figure-block">
-              <img src="static/images/fig_ft_mechanics_v2.png" alt="TSUMIKI completion-only SFT and Verifier-Reward GRPO pipeline" class="paper-figure" loading="lazy">
+              <img src="static/images/fig_hero_scorecard.png" alt="Paper Fig. 6: TSUMIKI headline leaf-block scorecard and honest capability boundaries" class="paper-figure js-zoomable" loading="lazy" tabindex="0" role="button">
               <p class="figure-caption">
-                <strong>Training pipeline on a 5T differential OTA.</strong>
-                <strong>(a)</strong> Supervised fine-tuning masks the task spec, broken draft, and verifier JSON (<code>labels = -100</code>), optimizing cross-entropy exclusively on the verified passing <code>def build(c)</code> completion.
-                <strong>(b)</strong> Verifier-reward GRPO samples <em>G</em> = 4 candidate trajectories per task, grades each compiled GDS deterministically, and reinforces winning repair reasoning and floorplans via group-relative advantages.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End method -->
-
-
-  <!-- Results -->
-  <section class="hero is-small is-light section-white">
-    <div class="hero-body">
-      <div class="container">
-        <div class="columns is-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">SKY130 Benchmark Results</h2>
-
-            <div class="content has-text-justified">
-              <p>
-                Across 164 held-out SKY130 leaf blocks (&lt;30 devices, zero family overlap), local <strong>TSUMIKI-27B</strong> solves <strong>155/164 (94.5%)</strong> within four verifier-guided runs (paired exact McNemar <em>p</em> = 1.00 vs. <code>gpt-6.1-terra</code> at 154/164; <em>p</em> = 0.77 vs. <code>gpt-6.1-sol</code> at 157/164), leads on first-shot synthesis (40.0% Easy, 43.1% Medium), and adds ~61 percentage points over non-LLM placers using the exact same compiler and router (54&ndash;55/164).
-                Frontier cloud models retain a 2&ndash;24 percentage-point advantage on single-run iterative repair.
-              </p>
-            </div>
-
-            <div class="figure-block">
-              <img src="static/images/fig_hero_scorecard.png" alt="TSUMIKI headline scorecard and honest boundaries" class="paper-figure" loading="lazy">
-              <p class="figure-caption">
-                <strong>Headline leaf-block comparison and honest boundaries.</strong>
+                <strong>Headline leaf-block comparison and honest boundaries (Paper Fig. 6).</strong>
                 <strong>(a)</strong> Pooled best-of-4 FULL pass count across 164 unseen SKY130 leaf blocks.
-                <strong>(b)</strong> Where the local model leads (first-shot synthesis) vs. trails (single-run repair), and how hierarchical subcircuit composition breaks the 58&ndash;110-device scaling cliff.
+                <strong>(b)</strong> Where the local model leads (first-shot synthesis) vs. trails (single-run repair), and how hierarchical subcircuit composition recovers 75% local / 63% <code>terra</code> / 94% <code>sol</code> past the 58-device flat cliff.
               </p>
             </div>
 
@@ -385,68 +344,72 @@
               <div class="table-container">
                 <table class="table is-bordered is-striped is-hoverable is-fullwidth fwltable__table">
                   <caption class="fwltable__caption">
-                    <strong>Held-out SKY130 benchmark across 180 unseen tasks</strong> (4 runs &times; up to 5 rounds; Hard-16 uses hierarchical subcircuit assembly graded by the unmodified flat verifier). <strong>Bold</strong> indicates best per column.
+                    <strong>Held-out SKY130 benchmark across 180 primary unseen tasks</strong> (4 runs &times; up to 5 rounds; Hard-16 uses hierarchical M3&ndash;M5 subcircuit composition graded by the unmodified flat verifier). <strong>Bold</strong> indicates best per column.
                   </caption>
                   <thead>
                     <tr>
-                      <th>Model</th>
-                      <th>Easy (108)<br>best-of-4</th>
-                      <th>Medium (36)<br>best-of-4</th>
-                      <th>RC-PEX (20)<br>best-of-4</th>
-                      <th>Pooled (164)<br>Leaf Blocks</th>
-                      <th>Hard (16)<br>Hierarchical</th>
+                      <th scope="col">Model</th>
+                      <th scope="col">Easy (108)<br>best-of-4</th>
+                      <th scope="col">Medium (36)<br>best-of-4</th>
+                      <th scope="col">RC-PEX (20)<br>best-of-4</th>
+                      <th scope="col">Pooled (164)<br>Leaf Blocks</th>
+                      <th scope="col">Hard (16)<br>Hierarchical</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr><td>Random-Legal / Greedy-Row (Same Router)</td><td>34.3% / 35.2%</td><td>33.3% / 27.8%</td><td>30.0% / 30.0%</td><td>55 / 54 of 164</td><td>&ndash; / 0/16</td></tr>
                     <tr><td>Qwen3.8-27B Base (0-shot, Think OFF / ON)</td><td>24.1% / 50.9%</td><td>30.6% / 55.6%</td><td>25.0% / 60.0%</td><td>42 / 87 of 164</td><td>&ndash;</td></tr>
-                    <tr class="fwltable__divider"><td colspan="6"></td></tr>
+                    <tr class="fwltable__divider" aria-hidden="true"><td colspan="6"></td></tr>
                     <tr><td><code>claude-haiku</code> (Cloud API)</td><td>69.4%</td><td>69.4%</td><td>70.0%</td><td>114/164 (69.5%)</td><td>&ndash;</td></tr>
                     <tr><td><code>gpt-6.1-terra</code> (Cloud API, med)</td><td>93.5%</td><td>94.4%</td><td><strong>95.0%</strong></td><td>154/164 (93.9%)</td><td>10/16 (62.5%)</td></tr>
                     <tr><td><code>gpt-6.1-sol</code> (Cloud API, med)</td><td><strong>95.4%</strong></td><td>97.2%</td><td><strong>95.0%</strong></td><td><strong>157/164 (95.7%)</strong></td><td><strong>15/16 (93.8%)</strong></td></tr>
-                    <tr class="fwltable__divider"><td colspan="6"></td></tr>
+                    <tr class="fwltable__divider" aria-hidden="true"><td colspan="6"></td></tr>
                     <tr><td>TSUMIKI-9B (1 Consumer GPU, Local)</td><td>72.2%</td><td>61.1%</td><td>65.0%</td><td>113/164 (68.9%)</td><td>&ndash;</td></tr>
-                    <tr class="is-ours"><td><strong>TSUMIKI-27B (2 Consumer GPUs, Local)</strong></td><td>93.5% (101/108)</td><td><strong>100.0% (36/36)</strong></td><td>90.0% (18/20)</td><td><strong>155/164 (94.5%)</strong></td><td>12/16 (75.0%)<sup>*</sup></td></tr>
+                    <tr class="is-ours"><td><strong>TSUMIKI-27B (-RL10, 2 GPUs, Local)</strong></td><td>93.5% (101/108)</td><td><strong>100.0% (36/36)</strong></td><td>90.0% (18/20)<sup>&dagger;</sup></td><td>155/164 (94.5%)<sup>&ddagger;</sup></td><td>12/16 (75.0%)<sup>*</sup></td></tr>
                   </tbody>
                 </table>
               </div>
-              <p class="is-size-7 has-text-grey"><sup>*</sup>13/16 DRC+LVS clean on Hard-16 (385 leaf LLM calls vs. 462 for <code>terra</code>); additionally achieves <strong>6/6 (100%) FULL</strong> (27/27 leaves, 143 calls) vs. 0/6 for Greedy-Row on six brand-new unseen 70&ndash;90-device subsystems under the frozen assembler.</p>
+              <p class="is-size-7 has-text-grey">
+                <sup>&ddagger;</sup>95% Wilson CI [89.9%, 97.1%]; paired exact McNemar vs. <code>terra</code>: +0.6 pp (CI [&minus;3.7, +4.9] pp, <em>p</em> = 1.00); vs. <code>sol</code>: &minus;1.2 pp (CI [&minus;5.4, +2.9] pp, <em>p</em> = 0.77); vs. TSUMIKI-9B: <em>p</em> = 1.3&times;10<sup>&minus;10</sup>.
+                <sup>&dagger;</sup>Repair-Only Thinking SFT parent passes <strong>20/20 (100%)</strong> RC-PEX and <code>-RL1</code> passes 19/20; <code>-RL10</code> lifts RC-PEX single-run pass rate to 66.3% (+12.5 pp vs. <code>-RL1</code>) while omitting ngspice from its RL reward.
+                <sup>*</sup>12/16 FULL (95% Wilson CI [50.5%, 89.8%]) and 13/16 DRC+LVS clean on Hard-16 (leaf LLM calls: 246 <code>sol</code>, 385 TSUMIKI-27B, 462 <code>terra</code>; flat monolithic scores 4/16 for <code>sol</code> and 0/16 for all other models). On six additional unseen 70&ndash;90-device subsystems under the completely frozen assembler, TSUMIKI-27B solves <strong>6/6 (100%, CI [61.0%, 100%])</strong> (27/27 leaves, 143 calls) vs. 0/6 for Greedy-Row.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <!-- End results -->
 
 
-  <!-- Real Silicon Mask Gallery -->
-  <section class="hero is-small is-light">
+  <!-- Generated Mask Gallery & Compiler Hardening (Paper Figs. 7 & 8) -->
+  <section class="hero is-small is-light" id="masks">
     <div class="hero-body">
       <div class="container">
         <div class="columns is-centered">
           <div class="column is-four-fifths">
             <h2 class="title is-3">Generated Mask Gallery &amp; Compiler Hardening</h2>
-            <div class="content has-text-justified">
+            <div class="content">
               <p>
                 Because TSUMIKI separates analog intent from low-level polygon emission, layout-quality defaults&mdash;wide M3/M4 power rails, multi-point 0.60 &micro;m guard rings, automatic <code>VSS</code> differential shields, and auto-scaled wide-FET contact columns&mdash;live inside the compiler and upgrade frozen model outputs directly from identical Python code.
+                Across all 164 leaf tasks without retraining (evaluated on <code>-RL1</code>), the shipped <code>TSUMIKI API v1.0</code> compiler retains <strong>144/164 (87.8%) Magic-only FULL</strong> with <strong>139/144 (96.5%)</strong> wide-power compliance (141/164 [86.0%] under dual Magic+KLayout DRC)&mdash;a 4.9 pp Magic-only pooled drop (&minus;11.1 pp on Medium) vs. the same <code>-RL1</code> checkpoint on the baseline compiler (152/164) due to tighter routing congestion under thicker default rails and guard rings.
               </p>
             </div>
 
             <div class="figure-block">
-              <img src="static/images/fig_gds_gallery.png" alt="Matched-scale SKY130 mask comparison across terra, sol, and TSUMIKI-27B" class="paper-figure" loading="lazy">
+              <img src="static/images/fig_gds_gallery.png" alt="Paper Fig. 7: Matched-scale SKY130 mask comparison across terra, sol, and TSUMIKI-27B" class="paper-figure js-zoomable" loading="lazy" tabindex="0" role="button">
               <p class="figure-caption">
-                <strong>Matched-scale SKY130 mask comparison</strong> across <code>gpt-6.1-terra</code> (left), <code>gpt-6.1-sol</code> (center), and local <strong>TSUMIKI-27B</strong> (right, teal border) on identical unseen specifications (all Magic DRC = 0, Netgen LVS clean; scale bars have identical physical length across each row).
-                Top: RC-PEX-verified Folded-Cascode OTA (local layout compiled under shipped API v1.0 with wide power rails and bilateral mirror symmetry).
-                Bottom: Hard-16 110-device ADPLL subsystem via hierarchical subcircuit compilation (M5 top-level overlay in yellow).
+                <strong>Matched-scale SKY130 mask comparison (Paper Fig. 7)</strong> across <code>gpt-6.1-terra</code> (left), <code>gpt-6.1-sol</code> (center), and local <strong>TSUMIKI-27B</strong> (right, teal border) on identical unseen specifications (all Magic DRC=0, Netgen LVS clean; scale bars have identical physical length across each row).
+                <strong>Top (a&ndash;c):</strong> RC-PEX-verified Folded-Cascode OTA comparing baseline-compiled cloud layouts against the shipped API v1.0 local layout (so the thicker M3/M4 power rails and vertical drops reflect API v1.0 compiler defaults alongside bilateral mirror symmetry, at 12&ndash;23% area overhead vs. cloud and 11% vs. local baseline).
+                <strong>Bottom (d&ndash;f):</strong> Hard-16 110-device ADPLL subsystem via hierarchical subcircuit compilation (M5 top-level overlay in yellow).
               </p>
             </div>
 
             <div class="figure-block figure-narrow">
-              <img src="static/images/fig_compiler_hardening.png" alt="Compiler hardening under a frozen model" class="paper-figure" loading="lazy">
+              <img src="static/images/fig_compiler_hardening.png" alt="Paper Fig. 8: Upgrading the compiler under a frozen model from baseline compiler to TSUMIKI API v1.0" class="paper-figure js-zoomable" loading="lazy" tabindex="0" role="button">
               <p class="figure-caption">
-                <strong>Upgrading the compiler under a frozen model.</strong>
-                Recompiling unmodified Round-1 TSUMIKI-27B programs under <code>TSUMIKI API v1.0</code> increases guard-ring tap density by 6&times;, widens median signal spacing by +49&ndash;62%, and adds automatic <code>VSS</code> differential shields and multi-column wide-FET contacts from identical Python intent.
+                <strong>Upgrading the compiler under a frozen model (Paper Fig. 8).</strong>
+                On three representative unmodified Round-1 TSUMIKI-27B programs, recompiling under <code>TSUMIKI API v1.0</code> increases guard-ring tap density by 6&times;, widens signal spacing by +49&ndash;62%, and adds automatic <code>VSS</code> differential shields and multi-column wide-FET contacts from identical Python intent. Across 14 unmodified passing Round-1 27B programs without any repair round, 12/14 stay DRC+LVS-clean and 11/14 pass FULL+wide-power (14/14 on 9B).
               </p>
             </div>
           </div>
@@ -454,27 +417,150 @@
       </div>
     </div>
   </section>
-  <!-- End gallery -->
 
 
-  <!-- Commercial PDK Transfer -->
-  <section class="hero is-small is-light section-white">
+  <!-- Intent-Level API Paradigm (Paper Fig. 2 + Open Listing 1) -->
+  <section class="hero is-small is-light section-white" id="api">
     <div class="hero-body">
       <div class="container">
         <div class="columns is-centered">
           <div class="column is-four-fifths">
-            <h2 class="title is-3">Behind the Foundry Firewall: Commercial 65-nm &amp; 16-nm FinFET Transfer</h2>
-            <div class="content has-text-justified">
+            <h2 class="title is-3">Intent-Level Analog Layout API &amp; GDS-Only Verifier</h2>
+            <div class="content">
               <p>
-                Evaluating an unmodified SKY130-trained checkpoint behind our foundry firewall on confidential commercial <strong>65-nm planar CMOS</strong> and <strong>16-nm FinFET</strong> PDKs (64 circuit&ndash;process test cases, 32 identical topologies per node under Calibre DRC/LVS) reveals both transfer strengths and concrete physical bottlenecks:
+                Direct raw-GDS polygon scripting fails for an out-of-the-box 27B model (0/20 on RC-PEX-20) across polygon/DRC explosion, netlist transcription errors, and loss of analog semantics.
+                <code>TSUMIKI API v1.0</code> operates at the abstraction level of constraint-driven custom layout tools (e.g., Virtuoso Layout XL with ModGen): the <strong>LLM decides</strong> row grouping, ABBA common-centroid ordering, floorplan coordinates, guard rings, power rails, and multi-round debugging in 25&ndash;60 lines of Python, while the <strong>deterministic compiler</strong> locks read-only SPICE netlist sizing and executes PCells, contact-column scaling, gridded Manhattan A<sup>*</sup> routing, multi-cut vias, and matched differential shields.
+              </p>
+            </div>
+
+            <div class="figure-block figure-narrow">
+              <img src="static/images/fig_api_vs_gds.png" alt="Paper Fig. 2: Direct raw GDS scripting vs TSUMIKI high-level analog layout API" class="paper-figure js-zoomable" loading="lazy" tabindex="0" role="button">
+              <p class="figure-caption">
+                <strong>Representation boundary (Paper Fig. 2).</strong>
+                Separating analog intent from polygon generation locks exact SPICE <em>W</em>, <em>L</em>, <em>n</em><sub>f</sub>, <em>m</em>, and connectivity automatically before deterministic compilation and GDS-only verification.
+              </p>
+            </div>
+
+            <details class="code-example-box" open>
+              <summary><i class="fas fa-code" aria-hidden="true"></i> Representative 15-line TSUMIKI Python Program (Listing 1: symmetric differential stage)</summary>
+<pre style="margin-top: 0.75rem;"><code>def build(c):
+    # Symmetric ABBA input pair in shared NMOS guard ring
+    r_in = c.row(['M1[0]', 'M2[0]', 'M2[1]', 'M1[1]'], 0, 0,
+                 guard=False, anchor='ll', start_net='TAIL')
+    r_t  = c.place('MT', 0, c.snap(r_in.bbox[1] - 2.2),
+                   guard=False, anchor='ll', sd_con_col=2)
+    gn   = c.shared_guard('nfet', 'VSS', [r_in, r_t], margin=0.5)
+    # Align PMOS load cleanly above NMOS guard ring
+    px, py = c.align_block([gn], side='top', gap=2.6, align='center')
+    r_ld = c.row(['M3', 'M4'], px, py, guard=False, anchor='ll')
+    gp   = c.shared_guard('pfet', 'VDD', [r_ld], margin=0.5)
+    # Analog power, matching, and shielding intent
+    c.power_ring('VDD', 'VSS', width=1.2, margin=0.9, via_size=1.0)
+    c.diff_pair('INP', 'INN')
+    c.shield_net('VBIAS', shield='VSS', width=0.6)</code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Family-Separated Corpus & Benchmark (Paper Figs. 3 & 4) -->
+  <section class="hero is-small is-light" id="dataset">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Family-Separated Corpus &amp; Benchmark (195 Tasks)</h2>
+            <div class="content">
+              <p>
+                Random parameter splits leak exact circuit templates between training and testing.
+                TSUMIKI partitions strictly by <strong>circuit family</strong> (263 training families vs. 90 unseen evaluation families, with <strong>0 exact bipartite graph isomorphisms</strong> across splits, though canonical analog archetypes recur with distinct topologies and constraints).
+                Every training example was built in-house on open SKY130 1.8V (zero closed-model outputs): 2,295 single-shot layouts and 1,133 real verifier-guided repairs.
+                The public SKY130 benchmark ships <strong>195 tasks</strong>: 180 primary tasks (108 Easy, 36 Medium, 20 RC-PEX, 16 Hard) plus 9 excluded strict min-width Medium macros and 6 frozen-assembler subsystems.
+              </p>
+            </div>
+
+            <div class="figure-block figure-compact">
+              <img src="static/images/fig_dataset_split.png" alt="Paper Fig. 3: Circuit-family separation between 263 training families and 90 disjoint evaluation families" class="paper-figure js-zoomable" loading="lazy" tabindex="0" role="button">
+              <p class="figure-caption">
+                <strong>Programmatic topology separation (Paper Fig. 3).</strong>
+                Train Families &cap; Test Families = &empty; across 263 training families (3,428 verified trajectories, 1&ndash;32 devices) and 90 disjoint evaluation families (0 exact graph isomorphism).
+              </p>
+            </div>
+
+            <div class="figure-block">
+              <img src="static/images/fig_data_breakdown.png" alt="Paper Fig. 4: Breakdown of 3,428 verified trajectories across categories, repair failure causes, and API primitives" class="paper-figure js-zoomable" loading="lazy" tabindex="0" role="button">
+              <p class="figure-caption">
+                <strong>Corpus composition across 3,428 verified SKY130 trajectories (Paper Fig. 4).</strong>
+                <strong>(a)</strong> Circuit taxonomy across 263 SKY130 families.
+                <strong>(b)</strong> Failure modes across the 1,133 repair trajectories: because the API eliminates most low-level polygon errors up front, only <strong>2.5%</strong> concern DRC, while 97.5% teach placement exceptions, analog constraints, LVS debugging, and area/density fixes.
+                <strong>(c)</strong> High-level API primitive adoption in verified programs.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Method (Paper Fig. 5) -->
+  <section class="hero is-small is-light section-white" id="method">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Method: Completion-Only Repair SFT &amp; Verifier-Reward GRPO</h2>
+            <div class="content">
+              <p>
+                We fine-tune dense open-weight models (<code>Qwen3.5-9B</code> BF16 LoRA on 1&times;32-GB GPU; <code>Qwen3.8-27B</code> NF4 QLoRA on 2&times;32-GB GPUs) using <strong>strict completion-only loss masking</strong> at 12,288 tokens with zero truncation.
+                On 9B controlled ablations, truncating at 8k silently drops 297 trajectories (mostly long multi-block repairs) and costs 20 pp on Easy, while dropping the 1,133 repair trajectories costs 27 pp on Easy best-of-4 and collapses first-shot accuracy from 26.9% to 7.2% (though no-repair 9B slightly edges full 9B on RC-PEX best-of-4 at 14/20 vs. 13/20 while losing 11.2 pp on RC-PEX single-run).
+                For 27B only, we add repair-only diagnostic thinking SFT and a fixed 10-iteration deterministic GDS-verifier GRPO schedule (<code>-RL10</code>, run on 1&times;96-GB GPU at 34 GB peak), delivering a nominally significant +9-task gain over base 27B SFT (155 vs. 146/164, 13 vs. 4 discordant, exact McNemar <em>p</em> = 0.049).
+              </p>
+            </div>
+
+            <div class="figure-block">
+              <img src="static/images/fig_ft_mechanics_v2.png" alt="Paper Fig. 5: Completion-only SFT and Verifier-Reward GRPO training pipeline on a 5T differential OTA" class="paper-figure js-zoomable" loading="lazy" tabindex="0" role="button">
+              <p class="figure-caption">
+                <strong>Training pipeline on a 5T differential OTA (Paper Fig. 5).</strong>
+                <strong>(a)</strong> Supervised fine-tuning masks the task spec, broken draft, and verifier JSON (<code>labels = -100</code>), optimizing cross-entropy exclusively on the verified passing <code>def build(c)</code> completion.
+                <strong>(b)</strong> Verifier-reward GRPO samples <em>G</em> = 4 candidate trajectories per task, grades each compiled GDS deterministically, and reinforces winning <code>&lt;think&gt;</code> diagnostics and floorplans via group-relative advantages.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Commercial PDK Transfer -->
+  <section class="hero is-small is-light" id="commercial">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Behind the Foundry Firewall: Preliminary 65-nm &amp; 16-nm FinFET Pilot</h2>
+            <div class="content">
+              <p>
+                As a preliminary architectural feasibility and failure-mode diagnostic, we run an unmodified SKY130-trained checkpoint (<code>-RL7</code>) behind our foundry firewall on confidential commercial <strong>65-nm planar CMOS</strong> (&rho; &ge; 0.18) and <strong>16-nm FinFET</strong> (&rho; &ge; 0.08) PDKs across 64 circuit&ndash;process test cases (32 identical topologies per node under Calibre DRC/LVS) by swapping only the compiler backend:
               </p>
               <ul>
-                <li><strong>65-nm Planar (Zero Retraining):</strong> First-shot success rises 10&times; over Base 27B (10/32 vs. 1/32 any-of-4; 19/128 vs. 1/128 per run) and pre-cleanup structural LVS doubles (10/16 vs. 5/16), while Base 27B catches up over 5 repair rounds with cleanup enabled (19/32 vs. 18/32 FULL).</li>
-                <li><strong>16-nm FinFET Spacing Inertia &amp; Pitch Rescaling:</strong> Pre-cleanup LVS jumps 7&times; (7/16 vs. 1/16), but absolute-&micro;m spacing literals learned at 130 nm cause compactness failures (2/32 FULL). Scaling spacing literals by 0.35&times; inside the compiler lifts 16-nm FULL <strong>5.5&times; from 2/32 to 11/32</strong> with zero retraining or extra LLM calls (surpassing Base 27B at 7/32, below Greedy-Row at 14/32).</li>
-                <li><strong>On-Premise 16-nm Calibre-Reward RL:</strong> 3-iteration on-premise GRPO trained strictly on the initial 16 circuits recovers held-out performance on the disjoint second 16 circuits from <strong>0/16 to 4/16 FULL</strong> (matching Base 27B) and doubles Calibre LVS clean rate from <strong>6/16 (37.5%) to 12/16 (75.0%)</strong> with zero cloud exposure.</li>
+                <li><strong>65-nm Planar (Zero-Retrain):</strong> Compiles and verifies end-to-end under Calibre, achieving <strong>18/32 (56%) FULL</strong> (22/32 DRC-clean, 28/32 LVS-clean, 10/32 first-shot any-of-4) and maintaining <strong>10/16 (63%)</strong> LVS-clean layouts even with backend DRC cleanup disabled.</li>
+                <li><strong>16-nm FinFET spacing inertia:</strong> Unmodified zero-retraining transfer maintains 14/32 LVS and 7/16 (44%) pre-cleanup LVS, but 130-nm absolute-&micro;m spacing literals fail FinFET compactness gates (&le;1.35&times; area), dropping FULL to <strong>2/32 (6%)</strong>.</li>
+                <li><strong>0.35&times; compiler intervention replay:</strong> Re-grading the 128 saved <code>-RL7</code> 16-nm runs after scaling spacing/width literals by 0.35&times; and dropping <code>inter_sd_l</code> inside the compiler (zero retraining, zero extra LLM calls) lifts FULL 5.5&times; from <strong>2/32 (6.3%) to 11/32 (34.4%)</strong> (14/32 compile cleanly without an LLM repair round, of which 11/14 pass FULL).</li>
+                <li><strong>Scope for v2:</strong> This pilot evaluates zero-retraining transfer on prototype commercial backends as a feasibility and bottleneck diagnostic; dedicated on-premise commercial-PDK fine-tuning (SFT/GRPO with pitch-normalized API v2 coordinates) and full controlled baseline comparisons are planned for v2.</li>
               </ul>
-              <p class="is-size-7 has-text-grey">
-                <strong>Clean-Room Provenance:</strong> Commercial PDK backends, design rules, and proprietary layouts remain strictly on-premise and are never distributed. All open-source code, benchmarks, and model weights were trained and verified exclusively on open SkyWater SKY130 1.8V.
+            </div>
+
+            <div class="figure-block">
+              <img src="static/images/fig_firewall_transfer.png" alt="Behind-the-firewall preliminary zero-retraining pilot on commercial 65-nm planar and 16-nm FinFET PDKs" class="paper-figure js-zoomable" loading="lazy" tabindex="0" role="button">
+              <p class="figure-caption">
+                <strong>Behind-the-firewall preliminary pilot (0 bytes to cloud).</strong>
+                SKY130 LoRA weights ship once behind the foundry firewall and swap only the process compiler backend.
+                Comparing 65-nm zero-retrain (18/32) against 16-nm zero-retrain (2/32) and 0.35&times; compiler pitch rescaling (11/32) isolates absolute-&micro;m coordinates as the primary cross-node barrier, motivating pitch-normalized API v2 and on-premise commercial fine-tuning in v2.
               </p>
             </div>
 
@@ -482,66 +568,101 @@
               <div class="table-container">
                 <table class="table is-bordered is-striped is-hoverable is-fullwidth fwltable__table">
                   <caption class="fwltable__caption">
-                    <strong>On-premise transfer to commercial 65-nm planar and 16-nm FinFET PDKs</strong> (Calibre DRC + LVS + Density, 4 runs &times; 5 rounds).
+                    <strong>Preliminary on-premise zero-retraining feasibility and pitch-scaling diagnostic of TSUMIKI-27B (<code>-RL7</code>)</strong> on commercial 65-nm planar and 16-nm FinFET PDKs (same 32 topologies/node, Calibre DRC + LVS + Density, 4 runs &times; 5 rounds).
                   </caption>
                   <thead>
                     <tr>
-                      <th>Node</th><th>Model</th><th>1st-shot</th><th>DRC</th><th>LVS</th><th>FULL</th><th>Pre-Cleanup LVS</th>
+                      <th scope="col">Node</th>
+                      <th scope="col">Configuration</th>
+                      <th scope="col">1st-shot<sup>&dagger;</sup></th>
+                      <th scope="col">DRC</th>
+                      <th scope="col">LVS</th>
+                      <th scope="col">FULL</th>
+                      <th scope="col">Pre-Cleanup LVS<sup>&starf;</sup></th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td>65-nm (32)</td><td>Greedy-Row</td><td><strong>13/32</strong></td><td>16/32</td><td>17/32</td><td>13/32 (41%)</td><td>8/16 (50%)</td></tr>
-                    <tr><td>65-nm (32)</td><td>Base 27B</td><td>1/32</td><td>21/32</td><td><strong>31/32</strong></td><td><strong>19/32 (59%)</strong></td><td>5/16 (31%)</td></tr>
-                    <tr class="is-ours"><td>65-nm (32)</td><td><strong>TSUMIKI-27B (0-retrain)</strong></td><td>10/32</td><td><strong>22/32</strong></td><td>28/32</td><td>18/32 (56%)</td><td><strong>10/16 (63%)</strong></td></tr>
-                    <tr class="fwltable__divider"><td colspan="7"></td></tr>
-                    <tr><td>16-nm (32)</td><td>Greedy-Row</td><td><strong>14/32</strong></td><td><strong>19/32</strong></td><td><strong>19/32</strong></td><td><strong>14/32 (44%)</strong></td><td><strong>8/16 (50%)</strong></td></tr>
-                    <tr><td>16-nm (32)</td><td>Base 27B</td><td>0/32</td><td>10/32</td><td>17/32</td><td>7/32 (22%)</td><td>1/16 (6%)</td></tr>
-                    <tr><td>16-nm (32)</td><td>TSUMIKI-27B (0-retrain)</td><td>2/32</td><td>11/32</td><td>14/32</td><td>2/32 (6%)</td><td>7/16 (44%)</td></tr>
-                    <tr class="is-ours"><td>16-nm (32)</td><td><strong>&nbsp;&nbsp;+ 0.35&times; Compiler Pitch Rescale</strong></td><td>&ndash;</td><td>12/32</td><td>14/32</td><td>11/32 (34%)</td><td>&ndash;</td></tr>
-                    <tr class="fwltable__divider"><td colspan="7"></td></tr>
-                    <tr><td>16-nm Held-Out (16)</td><td>Greedy-Row</td><td><strong>10/16</strong></td><td><strong>11/16</strong></td><td>11/16</td><td><strong>10/16 (63%)</strong></td><td>&ndash;</td></tr>
-                    <tr><td>16-nm Held-Out (16)</td><td>Base 27B (0-shot)</td><td>0/16</td><td>4/16</td><td>11/16</td><td>4/16 (25%)</td><td>&ndash;</td></tr>
-                    <tr><td>16-nm Held-Out (16)</td><td>TSUMIKI-27B (0-retrain)</td><td>0/16</td><td>4/16</td><td>6/16</td><td>0/16 (0%)</td><td>&ndash;</td></tr>
-                    <tr class="is-ours"><td>16-nm Held-Out (16)</td><td><strong>&nbsp;&nbsp;+ On-Premise 16-nm GRPO (3 iters)</strong></td><td>0/16</td><td>6/16</td><td><strong>12/16</strong></td><td>4/16 (25%)</td><td>&ndash;</td></tr>
+                    <tr class="is-ours"><td>65-nm Planar (&rho; &ge; 0.18)</td><td><strong>TSUMIKI-27B (-RL7)</strong></td><td>10/32</td><td>22/32</td><td>28/32</td><td><strong>18/32 (56%)</strong></td><td>10/16 (63%)</td></tr>
+                    <tr class="fwltable__divider" aria-hidden="true"><td colspan="7"></td></tr>
+                    <tr><td>16-nm FinFET (&rho; &ge; 0.08)</td><td>TSUMIKI-27B (-RL7)</td><td>2/32</td><td>11/32</td><td>14/32</td><td>2/32 (6%)</td><td>7/16 (44%)</td></tr>
+                    <tr class="is-ours"><td>16-nm FinFET (&rho; &ge; 0.08)</td><td><strong>&nbsp;&nbsp;+ 0.35&times; Pitch Rescale<sup>&ddagger;</sup></strong></td><td>&ndash;</td><td>12/32</td><td>14/32</td><td><strong>11/32 (34%)</strong></td><td>&ndash;</td></tr>
                   </tbody>
                 </table>
               </div>
+              <p class="is-size-7 has-text-grey">
+                <sup>&dagger;</sup>First-shot pass in any of 4 runs.
+                <sup>&starf;</sup>LVS-clean rate on a 16-circuit ablation subset (first 16 topologies) with backend DRC cleanup disabled.
+                <sup>&ddagger;</sup>Zero-LLM intervention replay: re-grading the final program from each of the 128 saved <code>-RL7</code> 16-nm runs after scaling spacing/width literals by 0.35&times; and dropping <code>inter_sd_l</code> inside the compiler (14/32 circuits compile cleanly without an LLM repair round, of which 11/14 pass FULL).
+                <strong>Clean-Room Provenance:</strong> Commercial PDK backends, design rules, and layouts remain strictly on-premise and are never distributed.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <!-- End commercial PDK transfer -->
+
+
+  <!-- Dedicated Honest Boundaries & Limitations Section -->
+  <section class="hero is-small is-light section-white" id="limitations">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Limitations &amp; API v2 Roadmap</h2>
+            <div class="boundaries-box">
+              <ul style="margin-top: 0; margin-bottom: 0; margin-left: 1.25rem; font-size: 0.93rem; color: #334155;">
+                <li><strong>Prompt sensitivity:</strong> Removing optional <code>power_ring</code>/<code>diff_pair</code>/<code>shield_net</code> hints on the 58-task AMS/multi-block split of Easy-108 yields identical 98.3% (57/58) DRC+LVS+constraint pass rates for TSUMIKI-27B (<code>-RL1</code>) and <code>terra</code>, while <code>terra</code> leads FULL by 10 pp (96.6% vs. 86.2%) due to area/ALW compactness misses.</li>
+                <li><strong>Checkpoint &amp; compiler alignment:</strong> Headline SKY130 tables evaluate <code>-RL10</code> on the baseline compiler; full 164-task API v1.0 re-evaluation used <code>-RL1</code> (144/164 Magic-only; 141/164 dual-DRC), and commercial runs used <code>-RL7</code> (not separately released). <strong>The exact shipped pair (<code>-RL10</code> + API v1.0) and closed baselines under API v1.0 have not yet been evaluated</strong>; reproducing 155/164 requires the baseline compiler defaults.</li>
+                <li><strong>Hierarchical assembler scope:</strong> The Hard-16 top-level M3&ndash;M5 assembler was developed using local TSUMIKI leaves and uses M5 above the flat API's M4 ceiling without a flat-plus-M5 control (though the frozen stack passes 6/6 unseen 70&ndash;90-device subsystems vs. 0/6 for Greedy-Row; closed-model frozen-6 controls remain future work).</li>
+                <li><strong>Verification &amp; commercial-pilot scope:</strong> RC-PEX gates check typical-corner functional bounds rather than schematic-to-post-layout deltas or full PVT/Monte-Carlo/EM-IR signoff, and commercial-node results are a preliminary zero-retraining feasibility pilot covering block-level Calibre DRC/LVS/density (dedicated on-premise commercial fine-tuning and controlled baseline comparisons are planned for v2).</li>
+                <li><strong>Variance &amp; reproducibility:</strong> SFT and RL used a single training seed (RL ran on 1&times;96-GB GPU, 34 GB peak), the 3,428 lab training trajectories remain private, and commercial-PDK Calibre evaluations cannot be reproduced externally due to foundry NDAs.</li>
+                <li><strong>API v2 roadmap:</strong> FinFET pitch-normalized coordinates, native 2-D matching arrays, explicit dummy primitives, electrically aware wire sizing, and first-class hierarchical <code>define_block</code>/<code>place_block</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
 
   <!-- Quickstart -->
-  <section class="hero is-small is-light">
+  <section class="hero is-small is-light" id="quickstart">
     <div class="hero-body">
       <div class="container">
         <div class="columns is-centered">
           <div class="column is-four-fifths">
             <h2 class="title is-3">Open-Source Release &amp; Quick Start</h2>
-            <div class="content has-text-justified">
+            <div class="content">
               <p>
-                The <code>TSUMIKI API v1.0</code> compiler, fail-closed sandbox, GDS-only verifier, 195-task SKY130 benchmark suite (Easy-108, Medium-45, Hard-16, Frozen-6, RC-PEX-20), and trained 9B/27B LoRA adapters are released under Apache-2.0.
+                The <code>TSUMIKI API v1.0</code> compiler, fail-closed sandbox, GDS-only verifier, 195-task open SKY130 benchmark suite (<a href="https://huggingface.co/datasets/keio-csg/tsumiki-sky130-bench" target="_blank" rel="noopener noreferrer"><code>keio-csg/tsumiki-sky130-bench</code></a>: 180 primary + 9 excluded min-width macros + 6 frozen-assembler subsystems), and trained 9B/27B LoRA adapters (<a href="https://huggingface.co/keio-csg/tsumiki-27b-lora" target="_blank" rel="noopener noreferrer"><code>keio-csg/tsumiki-27b-lora</code></a> = flagship <code>-RL10</code>, <a href="https://huggingface.co/keio-csg/tsumiki-9b-lora" target="_blank" rel="noopener noreferrer"><code>keio-csg/tsumiki-9b-lora</code></a>) are released under Apache-2.0.
+                The 3,428 lab training trajectories and commercial-PDK backends remain private and on-premise.
+              </p>
+              <p class="is-size-7 has-text-grey">
+                <strong>Verifier prerequisites:</strong> Open-source SKY130 PDK (<code>sky130A</code>), Magic VLSI, Netgen, ngspice, KLayout, and Bubblewrap (<code>bwrap</code>) are required for local GDS verification. Note that serving <code>-RL10</code> with <code>TSUMIKI API v1.0</code> uses hardened compiler defaults (see Limitations above).
               </p>
 <pre><code># 1. Install TSUMIKI API v1.0 &amp; GDS-only verifier
 git clone https://github.com/Keio-CSG/tsumiki.git
 cd tsumiki &amp;&amp; pip install -e .
 
-# 2. Serve TSUMIKI-27B locally via vLLM (2x consumer GPUs, zero cloud traffic)
+# 2. Load the 195-task open SKY130 evaluation benchmark from Hugging Face
+python -c "from datasets import load_dataset; ds = load_dataset('keio-csg/tsumiki-sky130-bench'); print(ds)"
+
+# 3. Serve TSUMIKI-27B (-RL10) locally via vLLM (2x consumer GPUs, 16k window, zero cloud traffic)
 vllm serve Qwen/Qwen3.8-27B-FP8 \
-  --tensor-parallel-size 2 \
+  --tensor-parallel-size 2 --max-model-len 16384 \
   --enable-lora --max-lora-rank 32 \
-  --lora-modules tsumiki-27b=keio-csg/tsumiki-27b-lora</code></pre>
+  --lora-modules tsumiki-27b=keio-csg/tsumiki-27b-lora
+
+# 4. Run end-to-end verification on a benchmark task (requires Magic/Netgen/ngspice + SKY130 PDK)
+python -m tsumiki.eval.eval_v2 --model tsumiki-27b --benchmark benchmarks/rc_pex_20.json --limit 1</code></pre>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <!-- End quickstart -->
 
 
   <!-- Acknowledgements -->
@@ -551,7 +672,7 @@ vllm serve Qwen/Qwen3.8-27B-FP8 \
         <div class="columns is-centered">
           <div class="column is-four-fifths">
             <h2 class="title is-3">Acknowledgements</h2>
-            <div class="content has-text-justified">
+            <div class="content">
               <p>
                 This work was supported in part by JST Next-generation Edge AI Semiconductor Grant Number JPMJES2515.
               </p>
@@ -561,7 +682,6 @@ vllm serve Qwen/Qwen3.8-27B-FP8 \
       </div>
     </div>
   </section>
-  <!-- End acknowledgements -->
 
 
   <!-- BibTeX citation -->
@@ -570,44 +690,19 @@ vllm serve Qwen/Qwen3.8-27B-FP8 \
       <div class="bibtex-header">
         <h2 class="title">BibTeX</h2>
         <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
+          <i class="fas fa-copy" aria-hidden="true"></i>
           <span class="copy-text">Copy</span>
         </button>
       </div>
-<pre id="bibtex-code"><code>@article{yoshioka2026tsumiki,
-    author  = {Yoshioka, Kentaro},
-    title   = {TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall},
-    journal = {arXiv preprint arXiv:2612.XXXXX},
-    year    = {2026},
-    url     = {https://keio-csg.github.io/tsumiki/}
+<pre id="bibtex-code"><code>@misc{yoshioka2026tsumiki,
+    author = {Yoshioka, Kentaro},
+    title  = {TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall},
+    year   = {2026},
+    note   = {Preprint},
+    url    = {https://keio-csg.github.io/tsumiki/}
 }</code></pre>
     </div>
   </section>
-  <!-- End BibTeX citation -->
-
-  <!-- Related projects -->
-  <section class="section" id="related">
-    <div class="container is-max-desktop content">
-      <h2 class="title">Related Projects</h2>
-      <div class="columns">
-          <div class="column">
-            <a href="https://arxiv.org/abs/2610.15240" class="box" style="height: 100%; display: block;" target="_blank">
-              <p class="has-text-weight-bold">VibeTapeout <span class="tag is-light">arXiv 2026</span></p>
-              <p class="has-text-grey-dark">End-to-end agentic analog IC design and tapeout analysis motivating local open-weight models behind the foundry firewall.</p>
-              <p class="is-size-7 has-text-grey">The Era of Vibe Tapeout: Dark Age or Golden Age for Analog Circuit Design?</p>
-            </a>
-          </div>
-          <div class="column">
-            <a href="https://keio-csg.github.io/FWL-ToPM/" class="box" style="height: 100%; display: block;" target="_blank">
-              <p class="has-text-weight-bold">FWL-ToPM <span class="tag is-light">NeurIPS 2026</span></p>
-              <p class="has-text-grey-dark">First real-time Full-Waveform LiDAR Transformer (53.2 FPS, 8&times; speedup, +9 pt F1) via intensity-guided token reduction.</p>
-              <p class="is-size-7 has-text-grey">Towards Real-Time Full-Waveform LiDAR Transformers via Intensity-Guided Token Reduction and Physics-Aware Augmentation</p>
-            </a>
-          </div>
-      </div>
-    </div>
-  </section>
-  <!-- End related projects -->
   </main>
 
 
@@ -617,9 +712,8 @@ vllm serve Qwen/Qwen3.8-27B-FP8 \
         <div class="column is-8">
           <div class="content">
             <p>
-              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-              Commons Attribution-ShareAlike 4.0 International License</a>.
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a> adopted from <a href="https://nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a>.
+              Licensed under a <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
             </p>
           </div>
         </div>
@@ -627,5 +721,46 @@ vllm serve Qwen/Qwen3.8-27B-FP8 \
     </div>
   </footer>
 
+  <script>
+    (function() {
+      var overlay = document.getElementById('figLightbox');
+      var target = document.getElementById('figLightboxImg');
+      var closeBtn = document.getElementById('figLightboxClose');
+      var lastFocused = null;
+      if (!overlay || !target) return;
+
+      function openLightbox(imgEl) {
+        lastFocused = document.activeElement;
+        target.src = imgEl.src;
+        target.alt = imgEl.alt || 'Enlarged paper figure';
+        overlay.classList.add('is-active');
+        document.body.style.overflow = 'hidden';
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        overlay.classList.remove('is-active');
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      document.querySelectorAll('.js-zoomable').forEach(function(fig) {
+        fig.addEventListener('click', function() { openLightbox(fig); });
+        fig.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(fig);
+          }
+        });
+      });
+
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay || e.target === target || e.target === closeBtn) closeLightbox();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && overlay.classList.contains('is-active')) closeLightbox();
+      });
+    })();
+  </script>
 </body>
 </html>
