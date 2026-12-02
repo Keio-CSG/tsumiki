@@ -287,15 +287,13 @@
             <h2 class="title is-3">Abstract</h2>
             <div class="content">
               <p>
-                Foundry PDKs are confidential, so LLM-driven analog layout must run on local open-weight models.
-                Out of the box these fail: a 27B open model scripting raw mask polygons passes 0 of 20 SKY130 circuits.
-                In <strong>TSUMIKI</strong> (Japanese for <em>wooden building blocks</em>), the LLM never draws polygons.
-                It writes a short Python program of layout intent; a deterministic compiler and router produce the GDS, and an independent verifier grades only that GDS (DRC, LVS, analog constraints, post-layout simulation).
+                Foundry PDKs are confidential, so LLM-driven analog layout must run on local open-weight models&mdash;yet a 27B open model scripting raw mask polygons passes 0 of 20 SKY130 circuits.
+                In <strong>TSUMIKI</strong> (Japanese for <em>wooden building blocks</em>), the LLM never draws polygons: it writes a short Python program of layout intent, a deterministic compiler and router emit the GDS, and an independent verifier grades only that GDS (DRC, LVS, analog constraints, post-layout simulation).
               </p>
               <p>
-                Fine-tuned on 3,428 verified SKY130 layouts and repairs, one 27B model running inference on two consumer GPUs solves 155 of 164 held-out leaf blocks within four verifier-guided runs (66&ndash;76% within one run), including 36/36 Medium macros, against 157 and 154 for two frontier closed models, 114 for <code>claude-haiku</code>, and 54&ndash;55 for non-LLM placers.
-                On 58&ndash;110-device subsystems, flat synthesis collapses for every model (0&ndash;4 of 16), but composing verified subcircuits recovers 12 of 16 locally (13/16 DRC+LVS; closed models: 15 and 10) and 6 of 6 on six additional unseen subsystems under the frozen assembler.
-                Behind the foundry firewall, swapping only the compiler backend transfers the SKY130-trained model with zero retraining to confidential commercial 65-nm planar CMOS (18/32 [56%] Calibre DRC+LVS+density pass; 28/32 LVS) and 16-nm FinFET (11/32 [34%] pass with 0.35&times; compiler pitch rescaling), demonstrating end-to-end analog layout generation across multiple commercial technology nodes without a single byte leaving the firewall.
+                Fine-tuned on 3,428 verified SKY130 layouts and repairs, a 27B model on two consumer GPUs solves 155 of 164 held-out leaf blocks within four verifier-guided runs (66&ndash;76% in one run), statistically indistinguishable from two frontier closed models (157, 154) and far ahead of non-LLM placers (54&ndash;55).
+                On 58&ndash;110-device subsystems, where flat synthesis fails for every model (&le;4 of 16), composing verified subcircuits recovers 12 of 16 locally (closed models: 15 and 10) and 6 of 6 on unseen holdouts.
+                Behind the foundry firewall, swapping only the compiler backend transfers a SKY130-trained checkpoint with zero retraining to confidential commercial 65-nm planar CMOS (18/32 [56%] Calibre DRC+LVS+density pass; 28/32 LVS) and 16-nm FinFET (11/32 [34%] pass with 0.35&times; compiler pitch rescaling), demonstrating end-to-end analog layout generation across commercial nodes entirely on-premise.
               </p>
             </div>
           </div>
