@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R6BS853MB3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-R6BS853MB3');
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall</title>
+  <meta name="description" content="TSUMIKI enables local 27B open-weight LLMs to synthesize DRC-, LVS-, and post-layout RC-PEX-verified analog IC layouts behind the foundry firewall.">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --teal: #0f766e;
+      --teal-dark: #065f46;
+      --teal-soft: #f0fdfa;
+      --accent: #0d9488;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    header.hero {
+      padding: 54px 0 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.18;
+      margin: 0 auto 14px;
+      max-width: 860px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .authors {
+      font-size: 17px;
+      margin: 8px 0 4px;
+    }
+    .authors a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .affil {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 22px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+      margin: 34px 0 12px;
+    }
+    .metric-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: left;
+    }
+    .metric-card.hl {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+    }
+    .metric-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.15;
+    }
+    .metric-lbl {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      letter-spacing: -0.015em;
+    }
+    p { margin: 0 0 14px; color: #1e293b; }
+    figure {
+      margin: 22px 0 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    figcaption {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.55;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 16px 0;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    thead th {
+      background: var(--bg-alt);
+      font-weight: 700;
+      color: var(--ink);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1.5px solid #94a3b8;
+    }
+    tr.hl-row {
+      background: var(--teal-soft);
+      font-weight: 700;
+    }
+    .table-wrap { overflow-x: auto; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .note-box {
+      background: var(--bg-alt);
+      border-left: 4px solid var(--teal);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      color: #334155;
+      margin: 16px 0;
+    }
+    footer {
+      padding: 30px 0 46px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Keio University &middot; Computing &amp; Sensing Group</div>
+    <h1>TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall</h1>
+    <div class="authors">
+      <a href="https://keio-csg.github.io/" target="_blank" rel="noopener">Kentaro Yoshioka</a>
+    </div>
+    <div class="affil">Department of Electronics and Electrical Engineering, Keio University, Yokohama, Japan</div>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#bibtex" id="arxiv-link">&#128196; arXiv Paper</a>
+      <a class="btn btn-teal" href="https://github.com/Keio-CSG/tsumiki" target="_blank" rel="noopener">&#128187; GitHub (API v1.0 &amp; Benchmark)</a>
+      <a class="btn btn-outline" href="https://huggingface.co/arutema47/tsumiki-27b-lora" target="_blank" rel="noopener">&#129303; TSUMIKI-27B LoRA</a>
+      <a class="btn btn-outline" href="https://huggingface.co/arutema47/tsumiki-9b-lora" target="_blank" rel="noopener">&#129303; TSUMIKI-9B LoRA</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-card hl">
+        <div class="metric-val">155 / 164</div>
+        <div class="metric-lbl"><strong>94.5%</strong> held-out SKY130 leaf blocks on 2 consumer GPUs (vs. 154 &amp; 157 cloud frontier, 54–55 non-LLM)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">36 / 36 (100%)</div>
+        <div class="metric-lbl">Unseen multi-block analog macros solved locally (45/45 on full Medium set)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val" id="hard-metric-val">12 / 16 (75%)</div>
+        <div class="metric-lbl">58–110-device Hard subsystems via hierarchical subcircuits (13/16 DRC+LVS; plus <strong>6/6</strong> on unseen frozen-assembler suite)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">0 Bytes to Cloud</div>
+        <div class="metric-lbl">Transfers behind the firewall to commercial 65-nm planar &amp; 16-nm FinFET PDKs under Calibre DRC/LVS</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="overview">
+    <h2>Abstract &amp; Core Idea</h2>
+    <p>
+      Foundry process design kits (PDKs) are confidential, so LLM-driven analog IC layout in industry must run on local open-weight models.
+      Out of the box these fail badly: a 27B open model scripting raw mask polygons passes <strong>0 of 20</strong> SKY130 circuits.
+    </p>
+    <p>
+      In <strong>TSUMIKI</strong> (Japanese for <em>wooden building blocks</em>), the LLM never draws polygons.
+      Instead, it writes a short Python program of analog layout intent (placement, common-centroid rows, shared guard rings, power rails, and matched/shielded nets);
+      a deterministic compiler and Manhattan constraint router produce the GDS, and an independent verifier grades <em>only the flattened GDS</em>
+      (Magic DRC, Netgen LVS, analog geometric constraints, density/morphology, and ngspice RC-PEX simulation).
+    </p>
+
+    <figure>
+      <img src="assets/fig_hero_split.png" alt="Raw GDS scripting vs TSUMIKI analog intent program">
+      <figcaption>
+        <strong>Figure 1.</strong> Same 27B base architecture and 5-transistor differential OTA specification.
+        (a) Scripting raw <code>gdstk</code> polygons yields 299 lines of brittle coordinates and 126 fragmented rectangles that fail DRC, LVS, and RC-PEX (0/20 passed).
+        (b) In TSUMIKI, a local fine-tuned 27B model writes 30 lines of analog layout intent; the deterministic compiler expands them into 2,582 verified SKY130 polygons passing DRC, LVS, KLayout, and ngspice RC-PEX on Round 1.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="results">
+    <h2>Benchmark Results (180+ Held-Out SKY130 Tasks, Zero Family Overlap)</h2>
+    <p>
+      Fine-tuned strictly on 3,428 in-house verified SKY130 trajectories across 263 circuit families (no closed-model outputs used, zero proprietary PDK data, zero graph-isomorphic overlap with evaluation),
+      <strong>TSUMIKI-27B</strong> matches frontier closed models on best-of-4 leaf-block synthesis (<strong>155/164, 94.5%</strong> vs. 154/164 <code>gpt-6.1-terra</code> and 157/164 <code>gpt-6.1-sol</code>; paired exact McNemar <em>p</em> = 0.77 vs. <code>sol</code>),
+      while single-GPU <strong>TSUMIKI-9B</strong> solves <strong>113/164</strong> (matching <code>claude-haiku</code> at 114/164).
+    </p>
+
+    <figure>
+      <img src="assets/fig_hero_scorecard.png" alt="TSUMIKI headline scorecard and honest boundaries">
+      <figcaption>
+        <strong>Figure 2.</strong> (a) Pooled best-of-4 FULL pass count across 164 held-out SKY130 leaf blocks (&lt;30 devices).
+        (b) Where the local model leads vs. trails: strong first-shot synthesis, a remaining single-run repair gap versus closed frontier models, and recovery of 58–110-device subsystems via hierarchical subcircuit compilation.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Easy (108)<br>best-of-4</th>
+            <th>Medium (36)<br>best-of-4</th>
+            <th>RC-PEX (20)<br>best-of-4</th>
+            <th>Pooled (164)<br>Leaf Blocks</th>
+            <th>Hard (16)<br>Hierarchical</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Greedy-Row / Random-Legal (Same Router)</td>
+            <td>35.2% / 34.3%</td>
+            <td>27.8% / 33.3%</td>
+            <td>30.0% / 30.0%</td>
+            <td>54–55 / 164 (33%)</td>
+            <td>0 / 16 (0.0%)</td>
+          </tr>
+          <tr>
+            <td>Qwen3.8-27B Base (0-shot, Think OFF / ON)</td>
+            <td>24.1% / 50.9%</td>
+            <td>30.6% / 55.6%</td>
+            <td>25.0% / 60.0%</td>
+            <td>42 / 87 of 164</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>claude-haiku</code> (Cloud API)</td>
+            <td>69.4%</td>
+            <td>69.4%</td>
+            <td>70.0%</td>
+            <td>114 / 164 (69.5%)</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.1-terra</code> (Cloud API, med)</td>
+            <td>93.5%</td>
+            <td>94.4%</td>
+            <td><strong>95.0%</strong></td>
+            <td>154 / 164 (93.9%)</td>
+            <td>10 / 16 (62.5%)</td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.1-sol</code> (Cloud API, med)</td>
+            <td><strong>95.4%</strong></td>
+            <td>97.2%</td>
+            <td><strong>95.0%</strong></td>
+            <td><strong>157 / 164 (95.7%)</strong></td>
+            <td><strong>15 / 16 (93.8%)</strong></td>
+          </tr>
+          <tr>
+            <td>TSUMIKI-9B (1 Consumer GPU, Local)</td>
+            <td>72.2%</td>
+            <td>61.1%</td>
+            <td>65.0%</td>
+            <td>113 / 164 (68.9%)</td>
+            <td>—</td>
+          </tr>
+          <tr class="hl-row">
+            <td>TSUMIKI-27B (2 Consumer GPUs, Local)</td>
+            <td>93.5% (101/108)</td>
+            <td><strong>100.0% (36/36)</strong></td>
+            <td>90.0% (18/20)</td>
+            <td>155 / 164 (94.5%)</td>
+            <td id="hard-table-val">12 / 16 (75.0%)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Real Silicon Mask Gallery &amp; Compiler Hardening</h2>
+    <figure>
+      <img src="assets/fig_gds_gallery.png" alt="Side-by-side GDS mask comparison at matched physical scale">
+      <figcaption>
+        <strong>Figure 3.</strong> Side-by-side SKY130 masks generated by <code>gpt-6.1-terra</code>, <code>gpt-6.1-sol</code>, and local <strong>TSUMIKI-27B</strong> on identical unseen specifications at <strong>matched physical scale</strong>.
+        Top: Post-layout ngspice RC-PEX-verified Folded-Cascode OTA, where TSUMIKI-27B delivers wide M3/M4 power rails, thick side power drops, 0.60 &micro;m guard rings, and bilateral mirror symmetry.
+        Bottom: 110-device ADPLL subsystem assembled via hierarchical subcircuit compilation (M5 overlay in yellow).
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/fig_compiler_hardening.png" alt="Upgrading compiler defaults under a frozen model">
+      <figcaption>
+        <strong>Figure 4.</strong> Because TSUMIKI separates analog intent from low-level geometry, upgrading the compiler under a frozen model increases guard-ring tap density by 6&times;, widens signal spacing by up to 62%, and adds automatic <code>VSS</code> differential shields and multi-column wide-FET contacts from identical Python code.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="crossnode">
+    <h2>Behind the Foundry Firewall: Commercial 65-nm &amp; 16-nm FinFET Transfer</h2>
+    <p>
+      Because the TSUMIKI API is process-independent, the same SKY130-trained weights run unmodified behind a foundry firewall on confidential commercial <strong>65-nm planar CMOS</strong> and <strong>16-nm FinFET</strong> PDKs under foundry Calibre DRC/LVS (64 circuit&ndash;process test cases across the same 32 topologies per node):
+    </p>
+    <ul>
+      <li><strong>65-nm Planar (Zero Retraining):</strong> First-shot pass rate jumps 10&times; over Base 27B (19/128 vs. 1/128 per run; 10/32 vs. 1/32 any-of-4), and pre-cleanup structural LVS rises 2&times; (10/16 vs. 5/16).</li>
+      <li><strong>16-nm FinFET Causal Diagnosis:</strong> Pre-cleanup LVS rises 7&times; (7/16 vs. 1/16), but absolute-&micro;m spacing literals learned at 130 nm limit unscaled FULL pass to 2/32. Rescaling those literals by 0.35&times; inside the compiler jumps 16-nm FULL pass rate <strong>5.5&times; from 2/32 to 11/32</strong> with zero retraining or extra LLM calls.</li>
+      <li><strong>On-Premise 16-nm Calibre-Reward RL:</strong> Running 3 iterations of on-premise GRPO strictly on 16 training circuits (zero cloud exposure) lifts strictly held-out unseen 16-nm circuits from <strong>0/16 to 4/16 FULL</strong> and doubles LVS-clean rate from <strong>37.5% to 75.0%</strong>.</li>
+    </ul>
+    <div class="note-box">
+      <strong>Clean-Room Provenance:</strong> Commercial PDK backends, foundry rules, and proprietary layouts remain strictly on-premise and are never distributed. All open-source code, benchmarks, and model weights were trained and verified exclusively on open SkyWater SKY130 1.8V.
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <h2>Quick Start (Local Open-Weight Inference)</h2>
+<pre><code># 1. Install TSUMIKI API v1.0 &amp; GDS-only verifier
+git clone https://github.com/Keio-CSG/tsumiki.git
+cd tsumiki &amp;&amp; pip install -e .
+
+# 2. Serve TSUMIKI-27B locally via vLLM (2x consumer GPUs, zero cloud traffic)
+vllm serve Qwen/Qwen3.8-27B \
+  --tensor-parallel-size 2 \
+  --enable-lora --max-lora-rank 32 \
+  --lora-modules tsumiki-27b=arutema47/tsumiki-27b-lora</code></pre>
+  </section>
+
+  <section id="bibtex">
+    <h2>Citation &amp; Acknowledgments</h2>
+<pre><code>@article{yoshioka2026tsumiki,
+  title   = {TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall},
+  author  = {Yoshioka, Kentaro},
+  journal = {arXiv preprint arXiv:2612.XXXXX},
+  year    = {2026},
+  url     = {https://keio-csg.github.io/tsumiki/}
+}</code></pre>
+    <p style="font-size:14px; color:var(--muted); margin-top:12px;">
+      This work was supported in part by JST Next-generation Edge AI Semiconductor Grant Number JPMJES2515.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Computing &amp; Sensing Group (Keio-CSG), Keio University &middot;
+    <a href="https://github.com/Keio-CSG/tsumiki" style="color:var(--teal); text-decoration:none;">GitHub</a> &middot;
+    <a href="https://huggingface.co/arutema47/tsumiki-27b-lora" style="color:var(--teal); text-decoration:none;">Hugging Face</a>
+  </div>
+</footer>
+
+</body>
+</html>

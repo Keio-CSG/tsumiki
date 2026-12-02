@@ -1,12 +1,16 @@
 # TSUMIKI
 
-**Typed Symbolic Analog IC Layout API, GDS-Only Physical/Electrical Verifier, and 189-Task Open SKY130 Benchmark**
+**Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall**
 
+[![Project Page](https://img.shields.io/badge/Project_Page-keio--csg.github.io%2Ftsumiki-0f766e.svg)](https://keio-csg.github.io/tsumiki/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![PDK](https://img.shields.io/badge/PDK-Open_SKY130A-green.svg)](https://github.com/google/skywater-pdk)
 [![API](https://img.shields.io/badge/TSUMIKI_API-v1.0-orange.svg)](tsumiki/docs/API_DOC.md)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-TSUMIKI_LoRA-yellow.svg)](https://huggingface.co/arutema47/tsumiki-27b-lora)
 
-TSUMIKI is an open-source research platform for **automated analog and mixed-signal IC layout synthesis** with language models and placement algorithms. Rather than emitting fragile raw GDSII polygons or hiding layout decisions inside opaque circuit-specific generators, TSUMIKI exposes a **device-level, task-bound Python placement API (`TSUMIKI API v1.0`)** backed by unmodified open SKY130 PCells, paired with an **independent GDS-only physical & electrical signoff verifier** (Magic DRC, Netgen LVS, unmerged structural correspondence, physical constraints, canonical ALW density, and ngspice post-layout RC-PEX).
+> **Project Page:** https://keio-csg.github.io/tsumiki/
+
+TSUMIKI is an open-source research platform for **automated analog and mixed-signal IC layout synthesis** with local open-weight language models and placement algorithms. Rather than emitting fragile raw GDSII polygons or hiding layout decisions inside opaque circuit-specific generators, TSUMIKI exposes a **device-level, task-bound Python placement API (`TSUMIKI API v1.0`)** backed by unmodified open SKY130 PCells, paired with an **independent GDS-only physical & electrical signoff verifier** (Magic DRC, Netgen LVS, unmerged structural correspondence, physical constraints, canonical ALW density, and ngspice post-layout RC-PEX).
 
 ---
 
@@ -98,8 +102,9 @@ All 189 tasks live under [`benchmarks/`](benchmarks/README.md) (Apache-2.0, sani
 | **Easy** | `benchmarks/easy_108.json` | 108 | Single-block analog circuits (OTAs, comparators, current mirrors, switches, DACs, oscillators, references) | Magic DRC + Netgen LVS + Structure + Constraints + ALW |
 | **Medium** | `benchmarks/medium_45.json` | 45 | Multi-block analog macros (**36** unconstrained + **9** with explicit `min_width_um` power-rail constraints) | All Easy gates + multi-block power-rail checks |
 | **Hard** | `benchmarks/hard_16.json` | 16 | Complex 58–110 device mixed-signal & analog subsystems (3-opamp AFE, PMIC dual-LDO, SAR ADC, ADPLL, DSM, LVDS, pipeline MDAC) | All Medium gates at subsystem scale |
+| **Hard Frozen-6** | `benchmarks/hard_frozen_6.json` | 6 | Additional 70–90 device unseen subsystems held out from hierarchical assembler development | Unmodified flat verifier + frozen assembler |
 | **RC-PEX** | `benchmarks/rc_pex_20.json` | 20 | End-to-end post-layout signoff suite (`benchmarks/pex_testbenches/`) | All Physical gates + Magic native RC extraction + ngspice testbenches |
-| **Total** | | **189** | | |
+| **Total** | | **195** | | |
 
 ---
 
@@ -109,8 +114,8 @@ Open LoRA adapters trained for TSUMIKI API v1.0 are published on Hugging Face:
 
 | Adapter | Hugging Face Model Card | Base Architecture | Role |
 | :--- | :--- | :--- | :--- |
-| **TSUMIKI-27B-LoRA** | [`Keio-CSG/tsumiki-27b-lora`](https://huggingface.co/Keio-CSG/tsumiki-27b-lora) | 27B dense model (PEFT LoRA) | Primary high-accuracy analog layout generator & multi-round repairer |
-| **TSUMIKI-9B-LoRA** | [`Keio-CSG/tsumiki-9b-lora`](https://huggingface.co/Keio-CSG/tsumiki-9b-lora) | 9B dense model (PEFT LoRA) | Compact single-GPU analog layout generator |
+| **TSUMIKI-27B-LoRA** | [`arutema47/tsumiki-27b-lora`](https://huggingface.co/arutema47/tsumiki-27b-lora) | 27B dense model (PEFT LoRA) | Primary high-accuracy analog layout generator & multi-round repairer |
+| **TSUMIKI-9B-LoRA** | [`arutema47/tsumiki-9b-lora`](https://huggingface.co/arutema47/tsumiki-9b-lora) | 9B dense model (PEFT LoRA) | Compact single-GPU analog layout generator |
 
 ### Serving with vLLM + LoRA
 
@@ -118,7 +123,7 @@ Open LoRA adapters trained for TSUMIKI API v1.0 are published on Hugging Face:
 vllm serve <BASE_MODEL_ID> \
   --enable-lora \
   --max-lora-rank 64 \
-  --lora-modules tsumiki-27b=Keio-CSG/tsumiki-27b-lora \
+  --lora-modules tsumiki-27b=arutema47/tsumiki-27b-lora \
   --port 8000
 ```
 
@@ -129,7 +134,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
 base_model = AutoModelForCausalLM.from_pretrained("<BASE_MODEL_ID>", device_map="auto")
-model = PeftModel.from_pretrained(base_model, "Keio-CSG/tsumiki-27b-lora")
+model = PeftModel.from_pretrained(base_model, "arutema47/tsumiki-27b-lora")
 tokenizer = AutoTokenizer.from_pretrained("<BASE_MODEL_ID>")
 ```
 
@@ -188,11 +193,12 @@ tsumiki/
 If you use TSUMIKI in your research, please cite:
 
 ```bibtex
-@misc{keio_csg_tsumiki_2026,
-  title        = {TSUMIKI: Typed Symbolic Analog IC Layout Synthesis with GDS-Only Physical and Post-Layout Verification},
-  author       = {Keio University Circuits and Systems Group (Keio-CSG)},
-  year         = {2026},
-  howpublished = {\url{https://github.com/Keio-CSG/tsumiki}}
+@article{yoshioka2026tsumiki,
+  title   = {TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall},
+  author  = {Yoshioka, Kentaro},
+  journal = {arXiv preprint arXiv:2612.XXXXX},
+  year    = {2026},
+  url     = {https://keio-csg.github.io/tsumiki/}
 }
 ```
 
