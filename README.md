@@ -16,6 +16,16 @@ TSUMIKI is an open-source research platform for **automated analog and mixed-sig
 
 ---
 
+## Live Demo Video (Local TSUMIKI-27B on SKY130A)
+
+[![Watch TSUMIKI Live Local 27B Demo](static/images/tsumiki_pr_poster_play.png)](https://keio-csg.github.io/tsumiki/#overview-video)
+
+> **Watch on the Project Page:** [https://keio-csg.github.io/tsumiki/#overview-video](https://keio-csg.github.io/tsumiki/#overview-video) · **Direct MP4 (5.2 MB):** [`static/videos/tsumiki_pr_1min.mp4`](https://github.com/Keio-CSG/tsumiki/raw/main/static/videos/tsumiki_pr_1min.mp4)
+>
+> Live end-to-end synthesis, natural-language layout editing, and fail-closed signoff (Magic DRC=0, KLayout DRC=0, Netgen LVS=MATCH, and ngspice post-layout RC-PEX) on a **2-Stage Miller OTA** (6/6 RC-PEX specs) and an **18-Device 3-Bit R-2R DAC** (4/4 RC-PEX specs with outer VDD/VSS power ring and VSS shielding) inside `TSUMIKI-GUI` on local GPUs.
+
+---
+
 ## Architecture: Three Pillars
 
 ```

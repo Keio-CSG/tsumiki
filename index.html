@@ -231,6 +231,7 @@
               </div>
 
               <nav class="page-nav" aria-label="Page sections">
+                <a href="#overview-video">Demo Video</a>
                 <a href="#abstract">Abstract</a>
                 <a href="#results">SKY130 Results</a>
                 <a href="#masks">Mask Gallery</a>
@@ -244,6 +245,31 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Live Demo Video -->
+  <section class="hero teaser" id="overview-video" style="padding-bottom: 0.25rem;">
+    <div class="container is-max-desktop">
+      <div class="hero-body" style="padding-top: 0.5rem; padding-bottom: 1.25rem;">
+        <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); border: 1px solid rgba(15, 118, 110, 0.22); background: #0b1120;">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="static/images/tsumiki_pr_poster.png"
+            style="display: block; width: 100%; height: auto;"
+            aria-label="TSUMIKI live local 27B synthesis and interactive edit demo on SKY130A">
+            <source src="static/videos/tsumiki_pr_1min.mp4" type="video/mp4">
+            Your browser does not support HTML5 video. <a href="static/videos/tsumiki_pr_1min.mp4">Download the demo video (MP4, 5.2 MB)</a>.
+          </video>
+        </div>
+        <p class="figure-caption">
+          <strong>Live Demo Video (1:11, Local TSUMIKI-27B on SKY130A).</strong>
+          End-to-end synthesis, natural-language layout editing, and fail-closed verification (Magic DRC=0, KLayout DRC=0, Netgen LVS=MATCH, and ngspice post-layout RC-PEX) on a <strong>2-Stage Miller OTA</strong> (6/6 RC-PEX specs) and an <strong>18-Device 3-Bit R-2R DAC</strong> (4/4 RC-PEX specs with outer VDD/VSS power ring and VSS shielding) inside <code>TSUMIKI-GUI</code>, running entirely on local GPUs.
+        </p>
       </div>
     </div>
   </section>
