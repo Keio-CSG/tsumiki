@@ -2,6 +2,7 @@
 
 **Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall**
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.03056-b31b1b.svg)](https://arxiv.org/abs/2612.03056)
 [![Project Page](https://img.shields.io/badge/Project_Page-keio--csg.github.io%2Ftsumiki-0f766e.svg)](https://keio-csg.github.io/tsumiki/)
 [![Interactive Demo](https://img.shields.io/badge/Interactive_Demo-HF_Space-14b8a6.svg)](https://huggingface.co/spaces/keio-csg/tsumiki-demo)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -9,7 +10,7 @@
 [![API](https://img.shields.io/badge/TSUMIKI_API-v1.0-orange.svg)](tsumiki/docs/API_DOC.md)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-TSUMIKI_LoRA-yellow.svg)](https://huggingface.co/keio-csg/tsumiki-27b-lora)
 
-> **Project Page:** https://keio-csg.github.io/tsumiki/ · **Interactive Demo (Pre-Compiled SKY130 Showcase):** https://huggingface.co/spaces/keio-csg/tsumiki-demo *(clone locally & run `bash scripts/run_gui.sh` for live LLM synthesis)*
+> **arXiv:** https://arxiv.org/abs/2612.03056 · **Project Page:** https://keio-csg.github.io/tsumiki/ · **Interactive Demo (Pre-Compiled SKY130 Showcase):** https://huggingface.co/spaces/keio-csg/tsumiki-demo *(clone locally & run `bash scripts/run_gui.sh` for live LLM synthesis)*
 
 TSUMIKI is an open-source research platform for **automated analog and mixed-signal IC layout synthesis** with local open-weight language models and placement algorithms. Rather than emitting fragile raw GDSII polygons or hiding layout decisions inside opaque circuit-specific generators, TSUMIKI exposes a **device-level, task-bound Python placement API (`TSUMIKI API v1.0`)** backed by unmodified open SKY130 PCells, paired with an **independent GDS-only physical & electrical signoff verifier** (Magic DRC, Netgen LVS, unmerged structural correspondence, physical constraints, canonical ALW density, and ngspice post-layout RC-PEX).
 
@@ -197,7 +198,7 @@ If you use TSUMIKI in your research, please cite:
 @article{yoshioka2026tsumiki,
   title   = {TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall},
   author  = {Yoshioka, Kentaro},
-  journal = {arXiv preprint arXiv:2612.XXXXX},
+  journal = {arXiv preprint arXiv:2612.03056},
   year    = {2026},
   url     = {https://keio-csg.github.io/tsumiki/}
 }

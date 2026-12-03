@@ -175,17 +175,18 @@
             <div class="is-size-5 publication-authors">
               <span class="author-block">
                 Department of Electronics and Electrical Engineering, Keio University<br>
-                Preprint (2026)
+                arXiv:2612.03056 (2026)
               </span>
             </div>
 
             <div class="column has-text-centered">
               <div class="publication-links">
-                <span class="link-block link-block-pending">
-                  <span class="external-link button is-normal is-rounded is-dark is-link-pending" aria-disabled="true">
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2612.03056" target="_blank" rel="noopener noreferrer"
+                  class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="ai ai-arxiv" aria-hidden="true"></i></span>
-                    <span>arXiv (Coming Soon)</span>
-                  </span>
+                    <span>arXiv</span>
+                  </a>
                 </span>
 
                 <span class="link-block">
@@ -557,7 +558,7 @@
               <ul>
                 <li><strong>65-nm Planar (Zero-Retrain):</strong> Solves <strong>18/32 (56%) FULL</strong> under Calibre DRC+LVS+density (22/32 DRC-clean, 28/32 LVS-clean, 10/32 first-shot any-of-4) and retains <strong>10/16 (63%)</strong> LVS-clean layouts even with backend DRC cleanup disabled.</li>
                 <li><strong>16-nm FinFET (0.35&times; BEOL Pitch Rescaling):</strong> With the 16-nm compiler applying fixed a-priori 0.35&times; BEOL pitch scaling to 130-nm spacing literals (zero retraining, zero extra LLM calls), TSUMIKI-27B solves <strong>11/32 (34%) FULL</strong> under Calibre DRC+LVS+density (12/32 DRC, 14/32 LVS; <strong>11/14 [79%]</strong> of cleanly compiled layouts pass FULL).</li>
-                <li><strong>Why pitch scaling matters (ablation):</strong> Without 0.35&times; scaling, unmodified 130-nm spacing literals still achieve 14/32 LVS (7/16 pre-cleanup LVS) but fail FinFET area/density gates (2/32 FULL); 0.35&times; compiler pitch scaling lifts 16-nm FULL <strong>5.5&times;</strong>, motivating native pitch-normalized coordinates (API v2) plus dedicated on-premise commercial fine-tuning in v2.</li>
+                <li><strong>Why pitch scaling matters (ablation):</strong> Without 0.35&times; scaling, unmodified 130-nm spacing literals still achieve 14/32 LVS (7/16 pre-cleanup LVS) but fail FinFET area/density gates (2/32 FULL); 0.35&times; compiler pitch scaling lifts 16-nm FULL <strong>5.5&times;</strong>, highlighting the value of pitch-normalized coordinates before dedicated on-premise commercial fine-tuning.</li>
               </ul>
             </div>
 
@@ -614,15 +615,14 @@
       <div class="container">
         <div class="columns is-centered">
           <div class="column is-four-fifths">
-            <h2 class="title is-3">Limitations &amp; API v2 Roadmap</h2>
+            <h2 class="title is-3">Limitations</h2>
             <div class="boundaries-box">
               <ul style="margin-top: 0; margin-bottom: 0; margin-left: 1.25rem; font-size: 0.93rem; color: #334155;">
                 <li><strong>Prompt sensitivity:</strong> Removing optional <code>power_ring</code>/<code>diff_pair</code>/<code>shield_net</code> hints on the 58-task AMS/multi-block split of Easy-108 yields identical 98.3% (57/58) DRC+LVS+constraint pass rates for TSUMIKI-27B (<code>-RL1</code>) and <code>terra</code>, while <code>terra</code> leads FULL by 10 pp (96.6% vs. 86.2%) due to area/ALW compactness misses.</li>
                 <li><strong>Checkpoint &amp; compiler alignment:</strong> Headline SKY130 tables evaluate <code>-RL10</code> on the baseline compiler; full 164-task API v1.0 re-evaluation used <code>-RL1</code> (144/164 Magic-only; 141/164 dual-DRC), and commercial runs used <code>-RL7</code> (not separately released). <strong>The exact shipped pair (<code>-RL10</code> + API v1.0) and closed baselines under API v1.0 have not yet been evaluated</strong>; reproducing 155/164 requires the baseline compiler defaults.</li>
                 <li><strong>Hierarchical assembler scope:</strong> The Hard-16 top-level M3&ndash;M5 assembler was developed using local TSUMIKI leaves and uses M5 above the flat API's M4 ceiling without a flat-plus-M5 control (though the frozen stack passes 6/6 unseen 70&ndash;90-device subsystems vs. 0/6 for Greedy-Row; closed-model frozen-6 controls remain future work).</li>
-                <li><strong>Verification &amp; commercial-pilot scope:</strong> RC-PEX gates check typical-corner functional bounds rather than schematic-to-post-layout deltas or full PVT/Monte-Carlo/EM-IR signoff, and commercial-node results are a preliminary zero-retraining feasibility pilot covering block-level Calibre DRC/LVS/density (dedicated on-premise commercial fine-tuning and controlled baseline comparisons are planned for v2).</li>
+                <li><strong>Verification &amp; commercial-pilot scope:</strong> RC-PEX gates check typical-corner functional bounds rather than schematic-to-post-layout deltas or full PVT/Monte-Carlo/EM-IR signoff, and commercial-node results are a preliminary zero-retraining feasibility pilot covering block-level Calibre DRC/LVS/density (dedicated on-premise commercial fine-tuning and controlled baseline comparisons remain future work).</li>
                 <li><strong>Variance &amp; reproducibility:</strong> SFT and RL used a single training seed (RL ran on 1&times;96-GB GPU, 34 GB peak), the 3,428 lab training trajectories remain private, and commercial-PDK Calibre evaluations cannot be reproduced externally due to foundry NDAs.</li>
-                <li><strong>API v2 roadmap:</strong> FinFET pitch-normalized coordinates, native 2-D matching arrays, explicit dummy primitives, electrically aware wire sizing, and first-class hierarchical <code>define_block</code>/<code>place_block</code>.</li>
               </ul>
             </div>
           </div>
@@ -700,11 +700,12 @@ python -m tsumiki.eval.eval_v2 --model tsumiki-27b --benchmark benchmarks/rc_pex
         </button>
       </div>
 <pre id="bibtex-code"><code>@misc{yoshioka2026tsumiki,
-    author = {Yoshioka, Kentaro},
-    title  = {TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall},
-    year   = {2026},
-    note   = {Preprint},
-    url    = {https://keio-csg.github.io/tsumiki/}
+    author        = {Yoshioka, Kentaro},
+    title         = {TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall},
+    year          = {2026},
+    eprint        = {2612.03056},
+    archivePrefix = {arXiv},
+    url           = {https://arxiv.org/abs/2612.03056}
 }</code></pre>
     </div>
   </section>
