@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall"
+message: "If you use TSUMIKI in your research, please cite the paper below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-02"
+authors:
+  - family-names: Yoshioka
+    given-names: Kentaro
+    affiliation: "Department of Electronics and Electrical Engineering, Keio University"
+repository-code: "https://github.com/Keio-CSG/tsumiki"
+url: "https://keio-csg.github.io/tsumiki/"
+license: Apache-2.0
+identifiers:
+  - type: doi
+    value: "10.48550/arXiv.2612.03056"
+    description: "arXiv preprint DOI"
+preferred-citation:
+  type: unpublished
+  title: "TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall"
+  authors:
+    - family-names: Yoshioka
+      given-names: Kentaro
+      affiliation: "Department of Electronics and Electrical Engineering, Keio University"
+  year: 2026
+  doi: "10.48550/arXiv.2612.03056"
+  url: "https://arxiv.org/abs/2612.03056"

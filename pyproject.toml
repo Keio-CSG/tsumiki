@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tsumiki"
 version = "1.0.0"
-description = "TSUMIKI: Typed Symbolic Analog IC Layout API, GDS-only Verifier, and 189-Task Open SKY130 Benchmark"
+description = "TSUMIKI: Intent-Level Netlist-Bound Analog IC Layout API, GDS-Only Verifier, and 195-Task Open SKY130 Benchmark"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"

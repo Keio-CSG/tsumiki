@@ -46,23 +46,74 @@
 /* ---- Sticky / Compact Section Nav ---- */
 .page-nav {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   justify-content: center;
   gap: 0.4rem 0.9rem;
-  margin-top: 1.15rem;
-  padding-top: 0.85rem;
+  margin-top: 1.0rem;
+  padding: 0.75rem 0.5rem 0.25rem;
   border-top: 1px solid #e5e7eb;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 768px) {
+  .page-nav {
+    justify-content: flex-start;
+  }
 }
 
 .page-nav a {
   color: #0f766e;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .page-nav a:hover {
   text-decoration: underline;
+}
+
+/* ---- Hero Subtitle & TL;DR ---- */
+.publication-subtitle {
+  margin-top: 0.35rem !important;
+  margin-bottom: 0.75rem !important;
+  color: #1e293b;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.hero-tldr {
+  max-width: 760px;
+  margin: 0.65rem auto 0.85rem;
+  padding: 0.6rem 1rem;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 8px;
+  font-size: 0.94rem;
+  color: #134e4a;
+  line-height: 1.45;
+}
+
+/* ---- Update Badge ---- */
+.update-badge {
+  display: inline-block;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+
+.pct {
+  color: #64748b;
+  font-size: 0.84em;
 }
 
 /* ---- Lightbox Zoom Modal ---- */
@@ -121,7 +172,7 @@
   color: #0f172a;
 }
 
-/* ---- Honest boundaries callout ---- */
+/* ---- Limitations callout ---- */
 .boundaries-box {
   background: #f8fafc;
   border-left: 4px solid #0f766e;
@@ -209,7 +260,24 @@
 .fwltable__table th:first-child,
 .fwltable__table td:first-child {
   white-space: normal;
-  min-width: 150px;
+  min-width: 170px;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #ffffff;
+}
+
+.fwltable__table thead th:first-child {
+  z-index: 3;
+  background: #ffffff;
+}
+
+.fwltable__table.is-striped tbody tr:not(.is-selected):nth-child(even) td:first-child {
+  background: #fafafa;
+}
+
+.fwltable__table tr.is-ours td:first-child {
+  background: #eff6ff !important;
 }
 
 .section-white {
