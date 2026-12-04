@@ -182,7 +182,7 @@
             </div>
 
             <p class="hero-tldr">
-              <strong>TL;DR:</strong> A local open-weight LLM writes ~30 lines of analog layout intent&mdash;not raw mask polygons&mdash;solving <strong>155/164 SKY130 blocks</strong> on two consumer GPUs (<strong>0 bytes sent to the cloud</strong>), and even transfers out-of-the-box to commercial 65-nm and 16-nm FinFET PDKs.
+              <strong>TL;DR:</strong> A local open-weight LLM writes ~30 lines of analog layout intent&mdash;not raw mask polygons&mdash;solving <strong>155/164 SKY130 blocks</strong> on two consumer GPUs (<strong>0 bytes sent to the cloud</strong>), and even transfers to commercial 65-nm and 16-nm FinFET PDKs.
             </p>
 
             <div class="column has-text-centered" style="padding-top: 0.25rem;">
@@ -245,7 +245,6 @@
                 <a href="#dataset">Dataset</a>
                 <a href="#method">Method</a>
                 <a href="#commercial">Commercial PDKs</a>
-                <a href="#limitations">Limitations</a>
                 <a href="#quickstart">Quick Start</a>
               </nav>
             </div>
@@ -690,31 +689,8 @@
   </section>
 
 
-  <!-- Limitations -->
-  <section class="hero is-small is-light section-white" id="limitations">
-    <div class="hero-body">
-      <div class="container">
-        <div class="columns is-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Limitations</h2>
-            <div class="boundaries-box">
-              <ul style="margin-top: 0; margin-bottom: 0; margin-left: 1.25rem; font-size: 0.93rem; color: #334155;">
-                <li><strong>Prompt sensitivity:</strong> Removing optional <code>power_ring</code>/<code>diff_pair</code>/<code>shield_net</code> hints on the 58-task AMS split of Easy-108 yields identical 98.3% (57/58) DRC+LVS+constraint pass rates for TSUMIKI-27B (<code>-RL1</code>) and <code>terra</code>, while <code>terra</code> leads FULL by 10 pp (96.6% vs. 86.2%) due to area/ALW compactness misses.</li>
-                <li><strong>Checkpoint &amp; compiler alignment:</strong> Headline SKY130 tables evaluate <code>-RL10</code> on the baseline compiler; full 164-task API v1.0 re-evaluation used <code>-RL1</code> (144/164 Magic-only; 141/164 dual-DRC), and paper commercial zero-retrain runs used <code>-RL7</code> (not separately released). <strong>The exact shipped pair (<code>-RL10</code> + API v1.0) and closed baselines under API v1.0 have not yet been evaluated</strong>; reproducing 155/164 requires the paper's baseline compiler defaults.</li>
-                <li><strong>Hierarchical assembler scope:</strong> The Hard-16 top-level M3&ndash;M5 assembler was developed using local TSUMIKI leaves and uses M5 above the flat API's M4 ceiling without a flat-plus-M5 control (though the frozen stack passes 6/6 unseen 70&ndash;90-device subsystems vs. 0/6 for Greedy-Row; closed-model frozen-6 controls remain future work, and the hierarchical assembler is not bundled in the flat API v1.0 package).</li>
-                <li><strong>Verification &amp; commercial scope:</strong> RC-PEX gates check typical-corner functional bounds rather than schematic-to-post-layout deltas or full PVT/Monte-Carlo/EM-IR signoff. The paper reports a zero-retraining commercial pilot across 65-nm/16-nm; the post-paper update above extends 65-nm via on-premise fine-tuning, while 16-nm FinFET fine-tuning has not yet been performed and external commercial reproduction remains NDA-gated.</li>
-                <li><strong>Variance &amp; reproducibility:</strong> SFT and GRPO used a single training seed (see Method for training vs. consumer-GPU inference hardware), the 3,428 lab training trajectories remain private, and commercial-PDK Calibre evaluations cannot be reproduced externally due to foundry NDAs.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
   <!-- Quickstart -->
-  <section class="hero is-small is-light" id="quickstart">
+  <section class="hero is-small is-light section-white" id="quickstart">
     <div class="hero-body">
       <div class="container">
         <div class="columns is-centered">
@@ -771,7 +747,7 @@ python eval/eval_vllm.py \
 
 
   <!-- Acknowledgements -->
-  <section class="hero is-small is-light section-white">
+  <section class="hero is-small is-light">
     <div class="hero-body">
       <div class="container">
         <div class="columns is-centered">
