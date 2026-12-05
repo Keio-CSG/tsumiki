@@ -29,7 +29,7 @@ All models receive the identical unified API prompt, API documentation, task JSO
 | `claude-haiku` (Cloud) | 75/108 (69.4%) | 25/36 (69.4%) | 14/20 (70.0%) | 347/656 (52.9%) | 114/164 (69.5%) | 3/16 (18.8%) |
 | `gpt-6.1-terra` (Cloud, med) | 101/108 (93.5%) | 34/36 (94.4%) | **19/20 (95.0%)** | 519/656 (79.1%) | 154/164 (93.9%) | 10/16 (62.5%) |
 | `gpt-6.1-sol` (Cloud, med) | **103/108 (95.4%)** | 35/36 (97.2%) | **19/20 (95.0%)** | **583/656 (88.9%)** | **157/164 (95.7%)** | **15/16 (93.8%)** |
-| TSUMIKI-9B (Local, 1 GPU) | 78/108 (72.2%) | 22/36 (61.1%) | 13/20 (65.0%) | 258/656 (39.3%) | 113/164 (68.9%) | – |
+| TSUMIKI-9B (v2, Local, 1 GPU) | 75/108 (69.4%) | 28/36 (77.8%) | 15/20 (75.0%) | 341/656 (52.0%) | 118/164 (72.0%) | – |
 | **TSUMIKI-27B (`-RL10`, Local, 2 GPUs)** | 101/108 (93.5%) | **36/36 (100.0%)** | 18/20 (90.0%) | 469/656 (71.5%) | 155/164 (94.5%) | 12/16 (75.0%) |
 
 - **No significant difference vs. frontier closed models on leaf blocks:** paired exact McNemar vs. `gpt-6.1-sol` (*p* = 0.77) and `gpt-6.1-terra` (*p* = 1.00); all 155/155 solutions also pass KLayout DRC=0. On six additional unseen 70–90-device subsystems (`hard_frozen_6.json`), the frozen hierarchical stack solves **6/6 (100%)** locally vs. 0/6 for Greedy-Row.
@@ -243,7 +243,7 @@ python eval/eval_raw_gds.py \
 
 - **Baseline compiler vs. shipped `TSUMIKI API v1.0`:** Headline paper Table 1 (`155/164`) evaluated `-RL10` on the paper's baseline compiler defaults. The shipped `TSUMIKI API v1.0` enables hardened layout-quality defaults (wider M3/M4 power rails, 6× denser guard-ring taps, automatic `VSS` differential shields), achieving 144/164 Magic-only FULL on `-RL1` (vs. 152/164 on baseline defaults; see Paper Section V / Limitations).
 - **Primary `Medium-36` subset:** `benchmarks/medium_45.json` contains all 45 Medium macros. The 36 primary tasks evaluated in Table 1 are those without `min_width_um` power-rail constraints in their task JSON (the 9 constrained tasks are included for completeness).
-- **Thinking mode:** Pass `--thinking-mode repair_only` for TSUMIKI-27B (`-RL10`, matching training: direct code on Round 1, `<think>` diagnostics on Rounds 2–5), `--thinking-mode off` for TSUMIKI-9B and base Think-OFF, and `--thinking-mode all` for base Think-ON.
+- **Thinking mode:** Pass `--thinking-mode repair_only` for TSUMIKI-27B (`-RL10`) and TSUMIKI-9B (`v2`, matching training: direct code on Round 1, `<think>` diagnostics on Rounds 2–5), `--thinking-mode off` for legacy TSUMIKI-9B (`v1.0`) and base Think-OFF, and `--thinking-mode all` for base Think-ON.
 - **Hierarchical Hard-16 / Frozen-6:** All 22 subsystem specifications (`hard_16.json`, `hard_frozen_6.json`) and the flat GDS-only verifier are included in this repository; the paper's M3–M5 hierarchical top-level assembler is not bundled in this flat API v1.0 package.
 - **Local interactive GUI (`TSUMIKI-GUI`):** Installed with `pip install -e ".[dev]"` (uses the standard dependencies in `pyproject.toml` plus a running vLLM endpoint). Launch with `bash scripts/run_gui.sh`.
 
