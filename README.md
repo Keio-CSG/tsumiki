@@ -29,7 +29,7 @@ All models receive the identical unified API prompt, API documentation, task JSO
 | `claude-haiku` (Cloud) | 75/108 (69.4%) | 25/36 (69.4%) | 14/20 (70.0%) | 347/656 (52.9%) | 114/164 (69.5%) | 3/16 (18.8%) |
 | `gpt-6.1-terra` (Cloud, med) | 101/108 (93.5%) | 34/36 (94.4%) | **19/20 (95.0%)** | 519/656 (79.1%) | 154/164 (93.9%) | 10/16 (62.5%) |
 | `gpt-6.1-sol` (Cloud, med) | **103/108 (95.4%)** | 35/36 (97.2%) | **19/20 (95.0%)** | **583/656 (88.9%)** | **157/164 (95.7%)** | **15/16 (93.8%)** |
-| TSUMIKI-9B (v2, Local, 1 GPU) | 75/108 (69.4%) | 28/36 (77.8%) | 15/20 (75.0%) | 341/656 (52.0%) | 118/164 (72.0%) | – |
+| TSUMIKI-9B (v2, Local, 1 GPU) | 75/108 (69.4%) | 28/36 (77.8%) | 15/20 (75.0%) | 341/656 (52.0%) | 118/164 (72.0%) | 11/16 (68.8%) |
 | **TSUMIKI-27B (`v2`, Local, 1–2 GPUs)** | **103/108 (95.4%)** | 34/36 (94.4%) | 18/20 (90.0%) | 473/656 (72.1%) | 155/164 (94.5%) | 13/16 (81.3%) |
 
 - **No significant difference vs. frontier closed models on leaf blocks:** paired exact McNemar vs. `gpt-6.1-sol` (*p* = 0.77) and `gpt-6.1-terra` (*p* = 1.00); all 155/155 solutions also pass KLayout DRC=0. On six additional unseen 70–90-device subsystems (`hard_frozen_6.json`), the frozen hierarchical stack solves **6/6 (100%)** locally vs. 0/6 for Greedy-Row.
@@ -159,7 +159,7 @@ Open LoRA adapters (`r = 32`, `alpha = 64`) trained for TSUMIKI are published un
 | :--- | :--- | :--- | :--- | :--- |
 | **TSUMIKI-27B-FP8 (`v2`, Standalone)** | [`keio-csg/tsumiki-27b-fp8`](https://huggingface.co/keio-csg/tsumiki-27b-fp8) | Merged 128×128 Block-FP8 (`27.6 GiB` weights, no `--enable-lora` needed) | 1× 48-GB or 2× 24–32-GB GPUs | Drop-in standalone flagship (`34.8 tok/s` 1-req, `102.8 tok/s` 4-req on RTX PRO 6000) |
 | **TSUMIKI-27B-LoRA (`v2`; `v1.0` tagged)** | [`keio-csg/tsumiki-27b-lora`](https://huggingface.co/keio-csg/tsumiki-27b-lora) | `Qwen/Qwen3.8-27B` or `Qwen/Qwen3.8-27B-FP8` + `r=32` LoRA (`638 MB`) | 1× 48–96-GB or 2× 32-GB GPUs | Flagship LoRA adapter (`155/164` Leaf, `13/16` Hard-16, `62.5%` NL-Edit) |
-| **TSUMIKI-9B-LoRA (`v2`; `v1.0` tagged)** | [`keio-csg/tsumiki-9b-lora`](https://huggingface.co/keio-csg/tsumiki-9b-lora) | `Qwen/Qwen3.5-9B` (trained & served BF16 LoRA) | 1× 24–32-GB GPU | Compact single-GPU generator (`118/164 = 72.0%`, beats `claude-haiku`) |
+| **TSUMIKI-9B-LoRA (`v2`; `v1.0` tagged)** | [`keio-csg/tsumiki-9b-lora`](https://huggingface.co/keio-csg/tsumiki-9b-lora) | `Qwen/Qwen3.5-9B` (trained & served BF16 LoRA) | 1× 24–32-GB GPU | Compact single-GPU generator (`118/164 = 72.0%` Leaf, `11/16 = 68.8%` Hard-16 Hier, beats `claude-haiku` & `gpt-6.1-terra` on Hard-16) |
 
 ### Serving Locally with vLLM + LoRA (Zero Cloud Inference)
 
