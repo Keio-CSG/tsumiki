@@ -354,6 +354,14 @@ def gds_to_viewer_json(gds_path: str | Path) -> dict[str, Any]:
                         round(b.right * scale, 4),
                         round(b.top * scale, 4),
                     ])
+                elif poly.holes() > 0:
+                    hull = [[round(pt.x * scale, 4), round(pt.y * scale, 4)] for pt in poly.each_point_hull()]
+                    holes = [
+                        [[round(pt.x * scale, 4), round(pt.y * scale, 4)] for pt in poly.each_point_hole(hi)]
+                        for hi in range(poly.holes())
+                    ]
+                    if hull:
+                        polys.append({"hull": hull, "holes": [h for h in holes if h]})
                 else:
                     pts = [[round(pt.x * scale, 4), round(pt.y * scale, 4)] for pt in poly.each_point_hull()]
                     if pts:

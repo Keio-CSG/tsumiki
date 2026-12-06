@@ -1292,15 +1292,24 @@ function drawLayout() {
         ctx.stroke();
       }
     }
-    for (const poly of l.polys) {
-      ctx.beginPath();
-      poly.forEach((pt, idx) => {
+    const traceRing = (pts) => {
+      pts.forEach((pt, idx) => {
         const [sx, sy] = worldToScreen(pt[0], pt[1], cw, ch);
         if (idx === 0) ctx.moveTo(sx, sy);
         else ctx.lineTo(sx, sy);
       });
       ctx.closePath();
-      ctx.fill();
+    };
+    for (const poly of l.polys) {
+      ctx.beginPath();
+      if (Array.isArray(poly)) {
+        traceRing(poly);
+        ctx.fill();
+      } else if (poly && poly.hull) {
+        traceRing(poly.hull);
+        for (const hole of poly.holes || []) traceRing(hole);
+        ctx.fill("evenodd");
+      }
       if (pxPerUm > 7) ctx.stroke();
     }
   }
