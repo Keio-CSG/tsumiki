@@ -1,0 +1,26 @@
+Bootstrap sine tracking
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 12u
+VI VIN 0 SIN(.45 .2 1Meg)
+VCK CLK 0 PULSE(0 1.8 20n .5n .5n 79n 160n)
+CL OUT VSS 100f
+XDUT VIN CLK IBIAS HOLD OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran .2n 2u
+meas tran hv find v(HOLD) at=880n
+meas tran iv find v(VIN) at=880n
+let sine_error_V = abs(hv-iv)
+meas tran oh max v(OUT) from=500n to=2u
+meas tran ol min v(OUT) from=500n to=2u
+let sine_swing_V = oh-ol
+echo RESULT sine_error_V = $&sine_error_V
+echo RESULT sine_swing_V = $&sine_swing_V
+quit
+.endc
+.end

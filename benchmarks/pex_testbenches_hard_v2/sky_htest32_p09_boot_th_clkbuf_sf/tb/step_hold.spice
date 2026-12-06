@@ -1,0 +1,35 @@
+Bootstrap step tracking and hold isolation
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 12u
+VI VIN 0 PWL(0 .25 100n .25 101n .65 300n .65 301n .35 600n .35)
+VCK CLK 0 PULSE(0 1.8 20n .5n .5n 79n 160n)
+CL OUT VSS 100f
+XDUT VIN CLK IBIAS HOLD OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran .2n 600n
+meas tran hlo find v(HOLD) at=80n
+meas tran hhi find v(HOLD) at=240n
+meas tran hh1 find v(HOLD) at=275n
+meas tran hh2 find v(HOLD) at=330n
+meas tran olo find v(OUT) at=80n
+meas tran ohi find v(OUT) at=240n
+let track_error_V = max(abs(hlo-.25),abs(hhi-.65))
+let droop_V = abs(hh2-hh1)
+let swing_V = ohi-olo
+let buffer_gain = swing_V/(hhi-hlo)
+meas tran idd_raw avg i(VA) from=180n to=500n
+let idd_A = abs(idd_raw)
+echo RESULT track_error_V = $&track_error_V
+echo RESULT droop_V = $&droop_V
+echo RESULT swing_V = $&swing_V
+echo RESULT buffer_gain = $&buffer_gain
+echo RESULT idd_A = $&idd_A
+quit
+.endc
+.end

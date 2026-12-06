@@ -1,0 +1,28 @@
+Active chopping and synchronous differential demodulation
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 16u
+VIP INP 0 SIN(.95 .01 50k)
+VIM INM 0 SIN(.95 -.01 50k)
+VCK CLK 0 PULSE(0 1.8 0 .5n .5n 49.5n 100n)
+XDUT INP INM CLK IBIAS OUTP OUTM VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 2n 80u
+let vd = v(OUTP)-v(OUTM)
+meas tran dpos avg vd from=44u to=46u
+meas tran dneg avg vd from=54u to=56u
+let swing_V = dpos-dneg
+let demod_gain = swing_V/.0393453
+meas tran idd_raw avg i(VA) from=40u to=80u
+let idd_A = abs(idd_raw)
+echo RESULT swing_V = $&swing_V
+echo RESULT demod_gain = $&demod_gain
+echo RESULT idd_A = $&idd_A
+quit
+.endc
+.end

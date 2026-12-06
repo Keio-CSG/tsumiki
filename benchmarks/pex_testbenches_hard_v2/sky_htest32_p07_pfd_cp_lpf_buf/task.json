@@ -1,0 +1,621 @@
+{
+  "id": "sky_htest32_p07_pfd_cp_lpf_buf",
+  "tier": "T5",
+  "family": "htest32_p07_pfd_cp_lpf_buf",
+  "variant": 0,
+  "seed": 63681,
+  "generator_version": "sky130_hard_test_32_v1",
+  "subckt": "TOP",
+  "ports": [
+    "REF",
+    "FB",
+    "IBIAS",
+    "VCTRL",
+    "VLF",
+    "VBUF",
+    "UP",
+    "DN",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_umc",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "UMP",
+        "REF",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_umr",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "UM",
+        "RESET",
+        "UMP",
+        "VDD"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_urst",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "UM",
+        "RESET",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_usp",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "UPB",
+        "UM",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_usn",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "UPB",
+        "UM",
+        "US",
+        "VSS"
+      ],
+      "w": 1.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_usc",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "US",
+        "REF",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_uqp",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "UP",
+        "UPB",
+        "VDD",
+        "VDD"
+      ],
+      "w": 3.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_uqn",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "UP",
+        "UPB",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.5,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_dmc",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "DMP",
+        "FB",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_dmr",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "DM",
+        "RESET",
+        "DMP",
+        "VDD"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_drst",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "DM",
+        "RESET",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_dsp",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "DNB",
+        "DM",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_dsn",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "DNB",
+        "DM",
+        "DS",
+        "VSS"
+      ],
+      "w": 1.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_dsc",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "DS",
+        "FB",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_dqp",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "DN",
+        "DNB",
+        "VDD",
+        "VDD"
+      ],
+      "w": 3.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_dqn",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "DN",
+        "DNB",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.5,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_rp1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "RB",
+        "UP",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_rp2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "RB",
+        "DN",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_rn1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "RB",
+        "UP",
+        "RS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_rn2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "RS",
+        "DN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_rip",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "RESET",
+        "RB",
+        "VDD",
+        "VDD"
+      ],
+      "w": 3.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_rin",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "RESET",
+        "RB",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.5,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_bn",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IBIAS",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 1.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_bnp",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VBP",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 1.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_bp",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "VBP",
+        "VBP",
+        "VDD",
+        "VDD"
+      ],
+      "w": 5.0,
+      "l": 1.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_bpc",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "VNC",
+        "VBP",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.5,
+      "l": 1.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_bnc",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VNC",
+        "VNC",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.0,
+      "l": 1.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_pu",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "PU",
+        "VBP",
+        "VDD",
+        "VDD"
+      ],
+      "w": 2.0,
+      "l": 1.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_pc",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "PC",
+        "IBIAS",
+        "PU",
+        "VDD"
+      ],
+      "w": 5.0,
+      "l": 0.35,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_ps",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "VCTRL",
+        "UPB",
+        "PC",
+        "VDD"
+      ],
+      "w": 3.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_nd",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "ND",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.2,
+      "l": 1.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_nc",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "NC",
+        "VNC",
+        "ND",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.35,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_ns",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VCTRL",
+        "DN",
+        "NC",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_lf",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "VCTRL",
+        "VLF",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_lf",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VSS",
+        "VLF"
+      ],
+      "w": 14.0,
+      "l": 14.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_ripple",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VSS",
+        "VCTRL"
+      ],
+      "w": 8.0,
+      "l": 8.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_sf",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8_lvt",
+      "nets": [
+        "VDD",
+        "VCTRL",
+        "VBUF",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 0.35,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_sfi",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VBUF",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 0.6,
+      "l": 1.0,
+      "nf": 1,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP REF FB IBIAS VCTRL VLF VBUF UP DN VDD VSS\nXM_umc UMP REF VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXM_umr UM RESET UMP VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXM_urst UM RESET VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1\nXM_usp UPB UM VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXM_usn UPB UM US VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1\nXM_usc US REF VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1\nXM_uqp UP UPB VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1\nXM_uqn UP UPB VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1\nXM_dmc DMP FB VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXM_dmr DM RESET DMP VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXM_drst DM RESET VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1\nXM_dsp DNB DM VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXM_dsn DNB DM DS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1\nXM_dsc DS FB VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1\nXM_dqp DN DNB VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1\nXM_dqn DN DNB VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1\nXM_rp1 RB UP VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXM_rp2 RB DN VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXM_rn1 RB UP RS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXM_rn2 RS DN VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXM_rip RESET RB VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1\nXM_rin RESET RB VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1\nXM_bn IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1\nXM_bnp VBP IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1\nXM_bp VBP VBP VDD VDD sky130_fd_pr__pfet_01v8 w=5.0 l=1.0 nf=1 m=1\nXM_bpc VNC VBP VDD VDD sky130_fd_pr__pfet_01v8 w=2.5 l=1.0 nf=1 m=1\nXM_bnc VNC VNC VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=1.0 nf=1 m=1\nXM_pu PU VBP VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=1.0 nf=1 m=1\nXM_pc PC IBIAS PU VDD sky130_fd_pr__pfet_01v8 w=5.0 l=0.35 nf=1 m=1\nXM_ps VCTRL UPB PC VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1\nXM_nd ND IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=1.2 l=1.0 nf=1 m=1\nXM_nc NC VNC ND VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.35 nf=1 m=1\nXM_ns VCTRL DN NC VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.25 nf=1 m=1\nXR_lf VCTRL VLF VSS sky130_fd_pr__res_high_po_0p69 l=6.0\nXC_lf VSS VLF sky130_fd_pr__cap_mim_m3_1 w=14.0 l=14.0 m=1\nXC_ripple VSS VCTRL sky130_fd_pr__cap_mim_m3_1 w=8.0 l=8.0 m=1\nXM_sf VDD VCTRL VBUF VSS sky130_fd_pr__nfet_01v8_lvt w=12.0 l=0.35 nf=2 m=1\nXM_sfi VBUF IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=0.6 l=1.0 nf=1 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "net_classes": {},
+    "max_aspect_ratio": 4.0,
+    "dummies": [],
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "matching_groups": [],
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "REF",
+          "kind": "pfet"
+        },
+        "b": {
+          "gate": "FB",
+          "kind": "pfet"
+        },
+        "nets": [
+          [
+            "REF",
+            "FB"
+          ]
+        ],
+        "route_mirror": false
+      }
+    ]
+  },
+  "area_bound_um2": 6295.6,
+  "area_ratio_limit": 1.5,
+  "description": "Dual edge-triggered D=1 DFF PFD with common asynchronous reset, replica-biased up/down cascode pump, two-capacitor passive RC loop filter and LVT source follower.",
+  "split": "hard_test_rcpex"
+}

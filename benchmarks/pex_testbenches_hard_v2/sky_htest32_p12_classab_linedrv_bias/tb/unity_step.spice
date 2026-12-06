@@ -1,0 +1,27 @@
+Unity gain large step line drive into ten kiloohms and two picofarads
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 20u
+RL OUT VSS 10k
+CL OUT VSS 2p
+VIP INP 0 PULSE(.15 1.45 200n 10n 10n 390n 800n)
+XDUT INP OUT IBIAS OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+let quiescent_idd_A = abs(i(VA))
+echo RESULT quiescent_idd_A = $&quiescent_idd_A
+tran .5n 2u
+meas tran vlo avg v(OUT) from=900n to=950n
+meas tran vhi avg v(OUT) from=1250n to=1300n
+let swing_V = vhi-vlo
+let error_V = max(abs(vlo-.15),abs(vhi-1.45))
+echo RESULT swing_V = $&swing_V
+echo RESULT error_V = $&error_V
+quit
+.endc
+.end

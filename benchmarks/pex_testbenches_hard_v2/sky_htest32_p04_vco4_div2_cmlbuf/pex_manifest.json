@@ -1,0 +1,71 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_tuning_div2",
+      "tb": "tb/tran_tuning_div2.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "f_lo_Hz",
+          "unit": "Hz",
+          "min": 1000000.0,
+          "max": 2000000000.0
+        },
+        {
+          "name": "f_hi_Hz",
+          "unit": "Hz",
+          "min": 1000000.0,
+          "max": 2000000000.0
+        },
+        {
+          "name": "tuning_ratio",
+          "unit": "ratio",
+          "min": 1.1
+        },
+        {
+          "name": "div_lo_ratio",
+          "unit": "ratio",
+          "min": 0.46,
+          "max": 0.54
+        },
+        {
+          "name": "div_hi_ratio",
+          "unit": "ratio",
+          "min": 0.46,
+          "max": 0.54
+        },
+        {
+          "name": "swing_lo_V",
+          "unit": "V",
+          "min": 1.6
+        },
+        {
+          "name": "swing_hi_V",
+          "unit": "V",
+          "min": 1.6
+        },
+        {
+          "name": "div_swing_V",
+          "unit": "V",
+          "min": 1.6
+        },
+        {
+          "name": "low_window_end_s",
+          "unit": "s",
+          "min": 2e-07,
+          "max": 5.5e-07
+        },
+        {
+          "name": "high_window_end_s",
+          "unit": "s",
+          "min": 9e-07,
+          "max": 1.35e-06
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+CMOS reference capless LDO line regulation
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+ILOAD VOUT VSS 20u
+CL VOUT VSS 200f
+XDUT VOUT VREF FB VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+dc VA 1.6 2.0 0.025
+meas dc vout_V find v(VOUT) at=1.8
+meas dc vref_V find v(VREF) at=1.8
+meas dc fb_V find v(FB) at=1.8
+meas dc out_lo find v(VOUT) at=1.65
+meas dc out_hi find v(VOUT) at=1.95
+meas dc supply_i find i(VA) at=1.8
+let line_V_per_V = abs(out_hi-out_lo)/0.3
+let regulation_error_V = abs(fb_V-vref_V)
+let idd_A = abs(supply_i)
+echo RESULT vout_V = $&vout_V
+echo RESULT vref_V = $&vref_V
+echo RESULT line_V_per_V = $&line_V_per_V
+echo RESULT regulation_error_V = $&regulation_error_V
+echo RESULT idd_A = $&idd_A
+quit
+.endc
+.end

@@ -1,0 +1,40 @@
+.subckt TOP REF FB IBIAS VCTRL VLF VBUF UP DN VDD VSS
+XM_umc UMP REF VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XM_umr UM RESET UMP VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XM_urst UM RESET VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1
+XM_usp UPB UM VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XM_usn UPB UM US VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1
+XM_usc US REF VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1
+XM_uqp UP UPB VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_uqn UP UPB VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1
+XM_dmc DMP FB VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XM_dmr DM RESET DMP VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XM_drst DM RESET VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1
+XM_dsp DNB DM VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XM_dsn DNB DM DS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1
+XM_dsc DS FB VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1 m=1
+XM_dqp DN DNB VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_dqn DN DNB VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1
+XM_rp1 RB UP VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XM_rp2 RB DN VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XM_rn1 RB UP RS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XM_rn2 RS DN VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XM_rip RESET RB VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_rin RESET RB VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1
+XM_bn IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_bnp VBP IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_bp VBP VBP VDD VDD sky130_fd_pr__pfet_01v8 w=5.0 l=1.0 nf=1 m=1
+XM_bpc VNC VBP VDD VDD sky130_fd_pr__pfet_01v8 w=2.5 l=1.0 nf=1 m=1
+XM_bnc VNC VNC VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=1.0 nf=1 m=1
+XM_pu PU VBP VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_pc PC IBIAS PU VDD sky130_fd_pr__pfet_01v8 w=5.0 l=0.35 nf=1 m=1
+XM_ps VCTRL UPB PC VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_nd ND IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=1.2 l=1.0 nf=1 m=1
+XM_nc NC VNC ND VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.35 nf=1 m=1
+XM_ns VCTRL DN NC VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.25 nf=1 m=1
+XR_lf VCTRL VLF VSS sky130_fd_pr__res_high_po_0p69 l=6.0
+XC_lf VSS VLF sky130_fd_pr__cap_mim_m3_1 w=14.0 l=14.0 m=1
+XC_ripple VSS VCTRL sky130_fd_pr__cap_mim_m3_1 w=8.0 l=8.0 m=1
+XM_sf VDD VCTRL VBUF VSS sky130_fd_pr__nfet_01v8_lvt w=12.0 l=0.35 nf=2 m=1
+XM_sfi VBUF IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=0.6 l=1.0 nf=1 m=1
+.ends TOP

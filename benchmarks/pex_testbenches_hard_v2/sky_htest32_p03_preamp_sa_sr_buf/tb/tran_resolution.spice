@@ -1,0 +1,37 @@
+Resistive preamp StrongARM NAND memory resolution at +/-15 mV
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 20u
+VP INP 0 PWL(0 0.9075 39n 0.9075 40n 0.8925 100n 0.8925)
+VN INN 0 PWL(0 0.8925 39n 0.8925 40n 0.9075 100n 0.9075)
+VC CLK 0 PULSE(0 1.8 20n 200p 200p 15n 40n)
+CLP OUTP VSS 50f
+CLN OUTN VSS 50f
+XDUT INP INN CLK IBIAS OUTP OUTN VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 40p 95n
+meas tran ph find v(OUTP) at=32n
+meas tran nl find v(OUTN) at=32n
+meas tran pl find v(OUTP) at=72n
+meas tran nh find v(OUTN) at=72n
+meas tran holdp find v(OUTP) at=55n
+meas tran holdn find v(OUTN) at=55n
+meas tran delay_s trig v(CLK) val=0.9 rise=2 targ v(OUTN) val=0.9 rise=1 td=59n
+let delay_ns = delay_s*1e9
+let resolve_pos_V = ph-nl
+let resolve_neg_V = nh-pl
+let hold_V = holdp-holdn
+let swing_V = min(ph,nh)-max(pl,nl)
+echo RESULT resolve_pos_V = $&resolve_pos_V
+echo RESULT resolve_neg_V = $&resolve_neg_V
+echo RESULT hold_V = $&hold_V
+echo RESULT swing_V = $&swing_V
+echo RESULT delay_ns = $&delay_ns
+quit
+.endc
+.end

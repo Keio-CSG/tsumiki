@@ -1,0 +1,105 @@
+# One-command local TSUMIKI stack: standalone vLLM + SKY130 Verifier + TSUMIKI-GUI (http://localhost:7860)
+#
+# Usage:
+#   # Flagship TSUMIKI-27B (v2) standalone Block-FP8 (1x 48GB+ GPU or set TSUMIKI_TP_SIZE=2 for 2x 24-32GB GPUs):
+#   docker compose up
+#
+#   # Compact TSUMIKI-9B (v2) on 1x 16-24GB consumer GPU (4-bit NF4):
+#   docker compose --profile 9b up vllm-9b-4bit tsumiki-gui
+#
+# Air-gapped foundry deployment:
+#   Pre-download weights into ./hf_cache and set HF_HUB_OFFLINE=1.
+
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    profiles: ["", "27b"]
+    restart: unless-stopped
+    ports:
+      - "${TSUMIKI_27B_PORT:-8000}:8000"
+    environment:
+      - VLLM_NO_USAGE_STATS=1
+      - DO_NOT_TRACK=1
+      - HF_HUB_DISABLE_TELEMETRY=1
+      - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
+      - HF_TOKEN=${HF_TOKEN:-}
+    volumes:
+      - ${HF_CACHE_DIR:-~/.cache/huggingface}:/root/.cache/huggingface
+    command:
+      - --model
+      - ${TSUMIKI_27B_FP8_MODEL:-keio-csg/tsumiki-27b-fp8}
+      - --language-model-only
+      - --served-model-name
+      - tsumiki-27b
+      - --tensor-parallel-size
+      - "${TSUMIKI_TP_SIZE:-1}"
+      - --max-model-len
+      - "16384"
+      - --port
+      - "8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: ${TSUMIKI_TP_SIZE:-1}
+              capabilities: [gpu]
+
+  vllm-9b-4bit:
+    image: vllm/vllm-openai:latest
+    profiles: ["9b"]
+    restart: unless-stopped
+    ports:
+      - "${TSUMIKI_9B_PORT:-8000}:8000"
+    environment:
+      - VLLM_NO_USAGE_STATS=1
+      - DO_NOT_TRACK=1
+      - HF_HUB_DISABLE_TELEMETRY=1
+      - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
+      - HF_TOKEN=${HF_TOKEN:-}
+    volumes:
+      - ${HF_CACHE_DIR:-~/.cache/huggingface}:/root/.cache/huggingface
+    command:
+      - --model
+      - Qwen/Qwen3.5-9B
+      - --quantization
+      - bitsandbytes
+      - --load-format
+      - bitsandbytes
+      - --enable-lora
+      - --max-lora-rank
+      - "32"
+      - --lora-modules
+      - tsumiki-9b=keio-csg/tsumiki-9b-lora
+      - --max-model-len
+      - "16384"
+      - --port
+      - "8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  tsumiki-gui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${TSUMIKI_GUI_PORT:-7860}:7860"
+    environment:
+      - TSUMIKI_GUI_HOST=0.0.0.0
+      - TSUMIKI_GUI_PORT=7860
+      - TSUMIKI_27B_BASE_URL=http://vllm:8000/v1
+      - TSUMIKI_9B_BASE_URL=http://vllm-9b-4bit:8000/v1
+      - VLLM_NO_USAGE_STATS=1
+      - DO_NOT_TRACK=1
+      - HF_HUB_DISABLE_TELEMETRY=1
+    # Needed if running fail-closed bwrap sandbox inside Docker
+    security_opt:
+      - seccomp=unconfined
+    cap_add:
+      - SYS_ADMIN

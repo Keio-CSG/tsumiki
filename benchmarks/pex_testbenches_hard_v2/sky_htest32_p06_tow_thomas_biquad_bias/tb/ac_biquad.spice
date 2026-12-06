@@ -1,0 +1,29 @@
+Tow-Thomas two Miller amplifier biquad transfer
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VI VIN 0 dc 0.9 ac 1
+VC VCM 0 0.9
+IB VDD IBIAS 25u
+CLP LP_OUT VSS 50f
+CLB BP_OUT VSS 50f
+XDUT VIN VCM IBIAS BP_OUT LP_OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+ac dec 100 1k 2G
+let gd = db(v(LP_OUT))
+meas ac passband_dB find gd at=10k
+let target = passband_dB-3.0103
+meas ac fc_Hz when gd=target fall=1
+let fstop = 10*fc_Hz
+meas ac stop_gain find gd at=fstop
+let stop_at_10fc_dB = passband_dB-stop_gain
+echo RESULT passband_dB = $&passband_dB
+echo RESULT fc_Hz = $&fc_Hz
+echo RESULT stop_at_10fc_dB = $&stop_at_10fc_dB
+quit
+.endc
+.end

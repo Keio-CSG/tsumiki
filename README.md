@@ -159,7 +159,7 @@ Open LoRA adapters (`r = 32`, `alpha = 64`) trained for TSUMIKI are published un
 | :--- | :--- | :--- | :--- | :--- |
 | **TSUMIKI-27B-FP8 (`v2`, Standalone)** | [`keio-csg/tsumiki-27b-fp8`](https://huggingface.co/keio-csg/tsumiki-27b-fp8) | Merged 128×128 Block-FP8 (`27.6 GiB` weights, no `--enable-lora` needed) | 1× 48-GB or 2× 24–32-GB GPUs | Drop-in standalone flagship (`34.8 tok/s` 1-req, `102.8 tok/s` 4-req on RTX PRO 6000) |
 | **TSUMIKI-27B-LoRA (`v2`; `v1.0` tagged)** | [`keio-csg/tsumiki-27b-lora`](https://huggingface.co/keio-csg/tsumiki-27b-lora) | `Qwen/Qwen3.8-27B` or `Qwen/Qwen3.8-27B-FP8` + `r=32` LoRA (`638 MB`) | 1× 48–96-GB or 2× 32-GB GPUs | Flagship LoRA adapter (`155/164` Leaf, `13/16` Hard-16, `62.5%` NL-Edit) |
-| **TSUMIKI-9B-LoRA (`v2`; `v1.0` tagged)** | [`keio-csg/tsumiki-9b-lora`](https://huggingface.co/keio-csg/tsumiki-9b-lora) | `Qwen/Qwen3.5-9B` (trained & served BF16 LoRA) | 1× 24–32-GB GPU | Compact single-GPU generator (`118/164 = 72.0%` Leaf, `11/16 = 68.8%` Hard-16 Hier, beats `claude-haiku` & `gpt-6.1-terra` on Hard-16) |
+| **TSUMIKI-9B-LoRA (`v2`; `v1.0` tagged)** | [`keio-csg/tsumiki-9b-lora`](https://huggingface.co/keio-csg/tsumiki-9b-lora) | `Qwen/Qwen3.5-9B` (BF16 LoRA or 4-bit NF4 via `serve_tsumiki_9b_4bit.sh`) | 1× 12–32-GB GPU | Compact single-GPU generator (`118/164 = 72.0%` Leaf, `11/16 = 68.8%` Hard-16 Hier, substantially ahead of `claude-haiku` and comparable to `gpt-6.1-terra` on Hard-16) |
 
 ### Serving Locally with vLLM + LoRA (Zero Cloud Inference)
 
@@ -184,14 +184,13 @@ vllm serve Qwen/Qwen3.8-27B-FP8 \
   --lora-modules tsumiki-27b=keio-csg/tsumiki-27b-lora \
   --port 8000
 
-# Or TSUMIKI-9B on 1x consumer GPU (BF16 base + r=32 LoRA)
-vllm serve Qwen/Qwen3.5-9B \
-  --max-model-len 16384 \
-  --dtype bfloat16 \
-  --enable-lora \
-  --max-lora-rank 32 \
-  --lora-modules tsumiki-9b=keio-csg/tsumiki-9b-lora \
-  --port 8000
+# Option 3: TSUMIKI-9B on 1x consumer GPU (BF16 on 24-32 GB, or 4-bit NF4 on 12-24 GB)
+bash scripts/serve_tsumiki_9b.sh                        # BF16 LoRA (1x 24-32 GB GPU)
+# bash scripts/serve_tsumiki_9b_4bit.sh                 # 4-bit NF4 LoRA (~6.5 GiB, 1x 12-24 GB GPU)
+
+# Option 4: One-command Docker stack (vLLM + SKY130 Verifier + TSUMIKI-GUI at :7860)
+docker compose up                                       # Flagship TSUMIKI-27B-FP8
+# docker compose --profile 9b up vllm-9b-4bit tsumiki-gui  # 1x 16-24 GB GPU
 ```
 
 Or load directly with Hugging Face `transformers` + `peft`:
@@ -245,6 +244,14 @@ python eval/eval_raw_gds.py \
   --out-dir runs/ablation_raw_gds \
   --base-url http://127.0.0.1:8000 \
   --model-name tsumiki-27b
+
+# 5. Reproduce Hard-16 / Frozen-6 Hierarchical Subcircuit Assembly (experimental M3-M5 assembler)
+python eval/eval_hier_vllm.py \
+  --tasks-json benchmarks/hard_16.json \
+  --out-dir runs/eval_hard16_hier \
+  --base-url http://127.0.0.1:8000 \
+  --model-name tsumiki-27b \
+  --seeds 4 --rounds 5 --temperature 0.6 --thinking-mode repair_only
 ```
 
 ### Reproducing Paper Results
@@ -252,7 +259,8 @@ python eval/eval_raw_gds.py \
 - **Baseline compiler vs. shipped `TSUMIKI API v1.0`:** Headline paper Table 1 (`155/164`) evaluated `-RL10` on the paper's baseline compiler defaults. The shipped `TSUMIKI API v1.0` enables hardened layout-quality defaults (wider M3/M4 power rails, 6× denser guard-ring taps, automatic `VSS` differential shields), achieving 144/164 Magic-only FULL on `-RL1` (vs. 152/164 on baseline defaults; see Paper Section V / Limitations).
 - **Primary `Medium-36` subset:** `benchmarks/medium_45.json` contains all 45 Medium macros. The 36 primary tasks evaluated in Table 1 are those without `min_width_um` power-rail constraints in their task JSON (the 9 constrained tasks are included for completeness).
 - **Thinking mode:** Pass `--thinking-mode repair_only` for TSUMIKI-27B (`v2` / `-RL10`) and TSUMIKI-9B (`v2`, matching training: direct code on Round 1, `<think>` diagnostics on Rounds 2–5), `--thinking-mode off` for legacy TSUMIKI-9B (`v1.0`) and base Think-OFF, and `--thinking-mode all` for base Think-ON.
-- **Hierarchical Hard-16 / Frozen-6:** All 22 subsystem specifications (`hard_16.json`, `hard_frozen_6.json`) and the flat GDS-only verifier are included in this repository; the paper's M3–M5 hierarchical top-level assembler is not bundled in this flat API v1.0 package.
+- **Hierarchical Hard-16 / Frozen-6 (`experimental`):** All 22 subsystem specifications (`benchmarks/hard_16.json`, `benchmarks/hard_frozen_6.json`), the M3–M5 hierarchical partitioner & assembler (`tsumiki/experimental/hier/`), and the end-to-end repro harness (`eval/eval_hier_vllm.py`) are bundled.
+- **Frozen Hard-v2 32-Task Split:** Unseen harder SKY130 stress benchmarks (`benchmarks/hard_v2_rcpex_12.json` [28–38 devices, ngspice RC-PEX] and `benchmarks/hard_v2_macro_20.json` [44–72 devices, flat macros]) are also bundled for future headroom evaluation.
 - **Local interactive GUI (`TSUMIKI-GUI`):** Installed with `pip install -e ".[dev]"` (uses the standard dependencies in `pyproject.toml` plus a running vLLM endpoint). Launch with `bash scripts/run_gui.sh`.
 
 ---

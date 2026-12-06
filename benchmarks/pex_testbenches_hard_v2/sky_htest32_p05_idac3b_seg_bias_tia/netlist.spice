@@ -1,0 +1,32 @@
+.subckt TOP B0 B0B T1 T1B T2 T2B T3 T3B VREF IBIAS IMON VOUT VDD VSS
+XM_N_stack_hi IBIAS IBIAS BN VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.5 nf=1 m=1
+XM_N_stack_lo BN BN VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=1.0 nf=1 m=1
+XM_N_monitor IMON BN VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=1.0 nf=1 m=1
+XM_N_d0i S0 BN VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=1.0 nf=1 m=1
+XM_N_d0c C0 IBIAS S0 VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.5 nf=1 m=1
+XM_N_d0s SUM B0 C0 VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_N_d0d DUMP B0B C0 VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_N_d1i S1 BN VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_N_d1c C1 IBIAS S1 VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=1 m=1
+XM_N_d1s SUM T1 C1 VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_N_d1d DUMP T1B C1 VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_N_d2i S2 BN VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_N_d2c C2 IBIAS S2 VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=1 m=1
+XM_N_d2s SUM T2 C2 VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_N_d2d DUMP T2B C2 VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_N_d3i S3 BN VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_N_d3c C3 IBIAS S3 VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=1 m=1
+XM_N_d3s SUM T3 C3 VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_N_d3d DUMP T3B C3 VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_N_atail AT BN VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=1.0 nf=1 m=1
+XM_N_aip AA VREF AT VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1
+XM_N_ain AM SUM AT VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1
+XM_P_adi AM AM VDD VDD sky130_fd_pr__pfet_01v8 w=4.0 l=1.0 nf=1 m=1
+XM_P_ami AA AM VDD VDD sky130_fd_pr__pfet_01v8 w=4.0 l=1.0 nf=1 m=1
+XM_P_aout VOUT AA VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1
+XM_N_asink VOUT BN VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=1 m=1
+XC_acomp AA VOUT sky130_fd_pr__cap_mim_m3_1 w=10.0 l=10.0 m=1
+XR_feedback_a SUM RM VSS sky130_fd_pr__res_high_po_0p35 l=12.0
+XR_feedback_b RM VOUT VSS sky130_fd_pr__res_high_po_0p35 l=12.0
+XM_P_dump DUMP DUMP VDD VDD sky130_fd_pr__pfet_01v8 w=6.0 l=0.5 nf=1 m=1
+.ends TOP

@@ -1,0 +1,40 @@
+.subckt TOP INP INN VCM OUTP OUTN VDD VSS
+XR_start_a VDD RB1 VSS sky130_fd_pr__res_high_po_0p69 l=40.0
+XR_start_b RB1 RB2 VSS sky130_fd_pr__res_high_po_0p69 l=40.0
+XR_start_c RB2 BN VSS sky130_fd_pr__res_high_po_0p69 l=40.0
+XM_N_ref BN BN VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_N_p_ref_i BP BN VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_P_p_ref BP BP VDD VDD sky130_fd_pr__pfet_01v8 w=4.0 l=1.0 nf=1 m=1
+XM_P_nc_i BNC BP VDD VDD sky130_fd_pr__pfet_01v8 w=1.0 l=1.0 nf=1 m=1
+XM_N_nc_ref BNC BNC VSS VSS sky130_fd_pr__nfet_01v8 w=0.6 l=2.0 nf=1 m=1
+XM_N_pc_i BPC BN VSS VSS sky130_fd_pr__nfet_01v8 w=0.7 l=1.0 nf=1 m=1
+XM_P_pc_ref BPC BPC VDD VDD sky130_fd_pr__pfet_01v8 w=0.6 l=2.0 nf=1 m=1
+XM_P_itail PTAIL BP VDD VDD sky130_fd_pr__pfet_01v8 w=4.0 l=1.0 nf=1 m=1
+XM_P_ip FP INP PTAIL VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_P_in FN INN PTAIL VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_N_fold_sink_p FP BN VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=1.0 nf=1 m=1
+XM_N_fold_p OUTN GNP FP VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=1 m=1
+XM_P_load_p UP CMFB VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=1.0 nf=1 m=1
+XM_P_pc_p OUTN GPP UP VDD sky130_fd_pr__pfet_01v8_lvt w=32.0 l=0.35 nf=4 m=1
+XM_N_fold_sink_n FN BN VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=1.0 nf=1 m=1
+XM_N_fold_n OUTP GNN FN VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=1 m=1
+XM_P_load_n UN CMFB VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=1.0 nf=1 m=1
+XM_P_pc_n OUTP GPN UN VDD sky130_fd_pr__pfet_01v8_lvt w=32.0 l=0.35 nf=4 m=1
+XM_N_nb_P GNP FP VSS VSS sky130_fd_pr__nfet_01v8_lvt w=4.0 l=0.7 nf=1 m=1
+XM_P_nb_load_P GNP BPC VDD VDD sky130_fd_pr__pfet_01v8 w=0.42 l=5.0 nf=1 m=1
+XM_P_pb_P GPP UP VDD VDD sky130_fd_pr__pfet_01v8_lvt w=4.0 l=0.7 nf=1 m=1
+XM_N_pb_load_P GPP BNC VSS VSS sky130_fd_pr__nfet_01v8 w=0.42 l=6.0 nf=1 m=1
+XM_N_nb_N GNN FN VSS VSS sky130_fd_pr__nfet_01v8_lvt w=4.0 l=0.7 nf=1 m=1
+XM_P_nb_load_N GNN BPC VDD VDD sky130_fd_pr__pfet_01v8 w=0.42 l=5.0 nf=1 m=1
+XM_P_pb_N GPN UN VDD VDD sky130_fd_pr__pfet_01v8_lvt w=4.0 l=0.7 nf=1 m=1
+XM_N_pb_load_N GPN BNC VSS VSS sky130_fd_pr__nfet_01v8 w=0.42 l=6.0 nf=1 m=1
+XM_N_cm_tail_p CTP BN VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=1.0 nf=1 m=1
+XM_N_cm_sense_p CMSUM OUTP CTP VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.6 nf=1 m=1
+XM_N_cm_ref_p CMFB VCM CTP VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.6 nf=1 m=1
+XM_N_cm_tail_n CTN BN VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=1.0 nf=1 m=1
+XM_N_cm_sense_n CMSUM OUTN CTN VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.6 nf=1 m=1
+XM_N_cm_ref_n CMFB VCM CTN VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.6 nf=1 m=1
+XM_P_cm_diode CMSUM CMSUM VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=1.0 nf=1 m=1
+XM_P_cm_mirror CMFB CMSUM VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=1.0 nf=1 m=1
+XC_cm CMFB VDD sky130_fd_pr__cap_mim_m3_1 w=10.0 l=10.0 m=1
+.ends TOP

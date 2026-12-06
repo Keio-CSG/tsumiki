@@ -1,0 +1,30 @@
+Window truth table over complete input sweep
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 12u
+VI VIN 0 .9
+CL FLAG VSS 100f
+XDUT VIN IBIAS FLAG VLO VHI VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+dc VI .1 1.7 .005
+meas dc low_V find v(FLAG) at=.2
+meas dc inside_min_V min v(FLAG) from=.65 to=1.15
+meas dc high_V find v(FLAG) at=1.6
+meas dc vlo_V find v(VLO) at=.9
+meas dc vhi_V find v(VHI) at=.9
+meas dc idd_raw find i(VA) at=.9
+let idd_A = abs(idd_raw)
+echo RESULT low_V = $&low_V
+echo RESULT inside_min_V = $&inside_min_V
+echo RESULT high_V = $&high_V
+echo RESULT vlo_V = $&vlo_V
+echo RESULT vhi_V = $&vhi_V
+echo RESULT idd_A = $&idd_A
+quit
+.endc
+.end

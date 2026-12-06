@@ -1,0 +1,54 @@
+Four-stage differential ring and master/slave prescaler two control settings
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 PWL(0 0 2n 1.8)
+VC VCTRL 0 PWL(0 0 3n 0.95 600n 0.95 610n 1.35 1400n 1.35)
+CLP VCP VSS 30f
+CLN VCN VSS 30f
+CLCK CK VSS 30f
+CLD DIV VSS 50f
+.ic V(VCP)=0.1 V(VCN)=1.7 V(DIV)=0
+XDUT VCTRL VCP VCN CK DIV VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 50p 1400n uic
+meas tran tlo1 when v(CK)=0.9 rise=2 td=200n
+meas tran tlo2 when v(CK)=0.9 rise=8 td=200n
+meas tran thi1 when v(CK)=0.9 rise=2 td=900n
+meas tran thi2 when v(CK)=0.9 rise=8 td=900n
+meas tran dlo1 when v(DIV)=0.9 rise=1 td=200n
+meas tran dlo2 when v(DIV)=0.9 rise=4 td=200n
+meas tran dhi1 when v(DIV)=0.9 rise=1 td=900n
+meas tran dhi2 when v(DIV)=0.9 rise=4 td=900n
+meas tran clo_max max v(CK) from=200n to=550n
+meas tran clo_min min v(CK) from=200n to=550n
+meas tran chi_max max v(CK) from=900n to=1350n
+meas tran chi_min min v(CK) from=900n to=1350n
+meas tran divhi max v(DIV) from=900n to=1350n
+meas tran divlo min v(DIV) from=900n to=1350n
+let f_lo_Hz = 6/(tlo2-tlo1)
+let f_hi_Hz = 6/(thi2-thi1)
+let low_window_end_s = max(tlo2,dlo2)
+let high_window_end_s = max(thi2,dhi2)
+let tuning_ratio = f_hi_Hz/f_lo_Hz
+let div_lo_ratio = (3/(dlo2-dlo1))/f_lo_Hz
+let div_hi_ratio = (3/(dhi2-dhi1))/f_hi_Hz
+let swing_lo_V = clo_max-clo_min
+let swing_hi_V = chi_max-chi_min
+let div_swing_V = divhi-divlo
+echo RESULT f_lo_Hz = $&f_lo_Hz
+echo RESULT f_hi_Hz = $&f_hi_Hz
+echo RESULT tuning_ratio = $&tuning_ratio
+echo RESULT div_lo_ratio = $&div_lo_ratio
+echo RESULT div_hi_ratio = $&div_hi_ratio
+echo RESULT swing_lo_V = $&swing_lo_V
+echo RESULT swing_hi_V = $&swing_hi_V
+echo RESULT div_swing_V = $&div_swing_V
+echo RESULT low_window_end_s = $&low_window_end_s
+echo RESULT high_window_end_s = $&high_window_end_s
+quit
+.endc
+.end

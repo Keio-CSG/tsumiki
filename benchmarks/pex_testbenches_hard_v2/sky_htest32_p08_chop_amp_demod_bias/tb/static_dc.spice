@@ -1,0 +1,23 @@
+Static chopper phase DC differential transfer
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 16u
+VIP INP 0 dc .95 ac .5
+VIM INM 0 dc .95 ac -.5
+VCK CLK 0 1.8
+XDUT INP INM CLK IBIAS OUTP OUTM VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+dc VIP .945 .955 .001
+let vd = v(OUTP)-v(OUTM)
+meas dc pos find vd at=.955
+meas dc neg find vd at=.945
+let dc_gain = (pos-neg)/.01
+echo RESULT dc_gain = $&dc_gain
+quit
+.endc
+.end

@@ -1,0 +1,59 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "ac_biquad",
+      "tb": "tb/ac_biquad.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "passband_dB",
+          "unit": "dB",
+          "min": -1,
+          "max": 1
+        },
+        {
+          "name": "fc_Hz",
+          "unit": "Hz",
+          "min": 1000000.0,
+          "max": 40000000.0
+        },
+        {
+          "name": "stop_at_10fc_dB",
+          "unit": "dB",
+          "min": 24
+        }
+      ]
+    },
+    {
+      "id": "dc_op",
+      "tb": "tb/dc_op.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "lp_dc_V",
+          "unit": "V",
+          "min": 0.75,
+          "max": 1.05
+        },
+        {
+          "name": "bp_dc_V",
+          "unit": "V",
+          "min": 0.75,
+          "max": 1.05
+        },
+        {
+          "name": "idd_A",
+          "unit": "A",
+          "min": 5e-05,
+          "max": 0.001
+        }
+      ]
+    }
+  ]
+}

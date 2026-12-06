@@ -1,0 +1,36 @@
+.subckt TOP VIN IBIAS FLAG VLO VHI VDD VSS
+XM_bn IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=3.0 l=1.0 nf=1 m=1
+XM_bnp VBP IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=3.0 l=1.0 nf=1 m=1
+XM_bp VBP VBP VDD VDD sky130_fd_pr__pfet_01v8 w=5.0 l=1.0 nf=1 m=1
+XM_bpc VNC VBP VDD VDD sky130_fd_pr__pfet_01v8 w=2.5 l=1.0 nf=1 m=1
+XM_bnc VNC VNC VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=1.0 nf=1 m=1
+XM_lt LTB IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=3.0 l=1.0 nf=1 m=1
+XM_ltc LTAIL VNC LTB VSS sky130_fd_pr__nfet_01v8 w=6.0 l=0.35 nf=1 m=1
+XM_lip LMIR VIN LTAIL VSS sky130_fd_pr__nfet_01v8_lvt w=8.0 l=0.7 nf=2 m=1
+XM_lim LRAW VLO LTAIL VSS sky130_fd_pr__nfet_01v8_lvt w=8.0 l=0.7 nf=2 m=1
+XM_llp LMIR LMIR VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.7 nf=1 m=1
+XM_llm LRAW LMIR VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.7 nf=1 m=1
+XM_lbufp LERR LRAW VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_lbufn LERR LRAW VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1
+XM_ht HTB IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=3.0 l=1.0 nf=1 m=1
+XM_htc HTAIL VNC HTB VSS sky130_fd_pr__nfet_01v8 w=6.0 l=0.35 nf=1 m=1
+XM_hip HMIR VHI HTAIL VSS sky130_fd_pr__nfet_01v8_lvt w=8.0 l=0.7 nf=2 m=1
+XM_him HRAW VIN HTAIL VSS sky130_fd_pr__nfet_01v8_lvt w=8.0 l=0.7 nf=2 m=1
+XM_hlp HMIR HMIR VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.7 nf=1 m=1
+XM_hlm HRAW HMIR VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.7 nf=1 m=1
+XM_hbufp HERR HRAW VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_hbufn HERR HRAW VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1
+XR_dac0 VDD VHI VSS sky130_fd_pr__res_high_po_0p69 l=12.0
+XR_dac1 VHI VMID VSS sky130_fd_pr__res_high_po_0p69 l=12.0
+XR_dac2 VMID VLO VSS sky130_fd_pr__res_high_po_0p69 l=12.0
+XR_dac3 VLO VSS VSS sky130_fd_pr__res_high_po_0p69 l=12.0
+XM_wp1 WPS LERR VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_wp2 WIN HERR WPS VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_wn1 WIN LERR VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1
+XM_wn2 WIN HERR VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1
+XM_wbp WINB WIN VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_wbn WINB WIN VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1
+XM_wop FLAG WINB VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_won FLAG WINB VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1
+XC_dac VSS VMID sky130_fd_pr__cap_mim_m3_1 w=8.0 l=8.0 m=1
+.ends TOP

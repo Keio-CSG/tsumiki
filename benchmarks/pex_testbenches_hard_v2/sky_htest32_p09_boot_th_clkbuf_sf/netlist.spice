@@ -1,0 +1,32 @@
+.subckt TOP VIN CLK IBIAS HOLD OUT VDD VSS
+XM_cip CLKB CLK VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.25 nf=1 m=1
+XM_cin CLKB CLK VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.25 nf=1 m=1
+XM_tp1 TPS CLKB VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.35 nf=1 m=1
+XM_tp2 TCK HCK TPS VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.35 nf=1 m=1
+XM_tn1 TCK CLKB VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.35 nf=1 m=1
+XM_tn2 TCK HCK VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.35 nf=1 m=1
+XM_hp1 HPS CLK VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.35 nf=1 m=1
+XM_hp2 HCK TCK HPS VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.35 nf=1 m=1
+XM_hn1 HCK CLK VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.35 nf=1 m=1
+XM_hn2 HCK TCK VSS VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.35 nf=1 m=1
+XM_pre BST VDD VDD VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.5 nf=1 m=1
+XM_bottom0 BOT HCK VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.35 nf=1 m=1
+XM_bottomn BOT TCK VIN VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.35 nf=1 m=1
+XM_bottomp BOT HCK VIN VDD sky130_fd_pr__pfet_01v8 w=4.0 l=0.35 nf=1 m=1
+XM_connect GATE HCK BST VDD sky130_fd_pr__pfet_01v8 w=2.0 l=0.35 nf=1 m=1
+XM_off GATE HCK VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.35 nf=1 m=1
+XM_sample HOLD GATE VIN VSS sky130_fd_pr__nfet_01v8 w=3.0 l=0.35 nf=1 m=1
+XM_dummy HOLD HCK HOLD VSS sky130_fd_pr__nfet_01v8 w=1.5 l=0.35 nf=1 m=1
+XC_boost BST BOT sky130_fd_pr__cap_mim_m3_1 w=12.0 l=12.0 m=1
+XC_hold HOLD VSS sky130_fd_pr__cap_mim_m3_1 w=14.0 l=14.0 m=1
+XM_bn IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_bnp VBP IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_bp VBP VBP VDD VDD sky130_fd_pr__pfet_01v8 w=5.0 l=1.0 nf=1 m=1
+XM_ftail FTAIL VBP VDD VDD sky130_fd_pr__pfet_01v8 w=5.0 l=1.0 nf=1 m=1
+XM_fip FMIR HOLD FTAIL VDD sky130_fd_pr__pfet_01v8_lvt w=5.0 l=0.7 nf=1 m=1
+XM_fim LEVEL OUT FTAIL VDD sky130_fd_pr__pfet_01v8_lvt w=5.0 l=0.7 nf=1 m=1
+XM_flp FMIR FMIR VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.7 nf=1 m=1
+XM_flm LEVEL FMIR VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=0.7 nf=1 m=1
+XM_nsf VDD LEVEL OUT VSS sky130_fd_pr__nfet_01v8_lvt w=10.0 l=0.35 nf=2 m=1
+XM_nsink OUT IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+.ends TOP

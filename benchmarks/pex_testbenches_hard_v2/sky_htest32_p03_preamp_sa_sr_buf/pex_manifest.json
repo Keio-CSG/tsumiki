@@ -1,0 +1,41 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_resolution",
+      "tb": "tb/tran_resolution.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "resolve_pos_V",
+          "unit": "V",
+          "min": 1.6
+        },
+        {
+          "name": "resolve_neg_V",
+          "unit": "V",
+          "min": 1.6
+        },
+        {
+          "name": "hold_V",
+          "unit": "V",
+          "min": 1.6
+        },
+        {
+          "name": "swing_V",
+          "unit": "V",
+          "min": 1.6
+        },
+        {
+          "name": "delay_ns",
+          "unit": "ns",
+          "min": 0.01,
+          "max": 8
+        }
+      ]
+    }
+  ]
+}

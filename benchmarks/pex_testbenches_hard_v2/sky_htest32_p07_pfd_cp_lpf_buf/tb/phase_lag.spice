@@ -1,0 +1,46 @@
+Dual DFF PFD phase polarity
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VR REF 0 PULSE(0 1.8 90n .2n .2n 18n 40n)
+VF FB 0 PULSE(0 1.8 80n .2n .2n 18n 40n)
+IB VDD IBIAS 6u
+CL VBUF VSS 100f
+C_UP UP VSS 50f
+C_DN DN VSS 50f
+VPRE PRE 0 .95
+VINIT INIT 0 PWL(0 1.8 40n 1.8 40.2n 0)
+S_PRE VCTRL PRE INIT VSS PRECHARGE
+S_LF VLF PRE INIT VSS PRECHARGE
+.model PRECHARGE SW(Ron=10 Roff=1e12 Vt=.9 Vh=.05)
+XDUT REF FB IBIAS VCTRL VLF VBUF UP DN VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran .05n 200n uic
+meas tran vstart find v(VCTRL) at=70n
+meas tran vend find v(VCTRL) at=155n
+let delta_V = vend - vstart
+meas tran up_width integ v(UP) from=115n to=155n
+meas tran dn_width integ v(DN) from=115n to=155n
+let phase_area_Vs = up_width - dn_width
+meas tran up_hi_V max v(UP) from=115n to=155n
+meas tran dn_hi_V max v(DN) from=115n to=155n
+meas tran idle_up find v(UP) at=70n
+meas tran idle_dn find v(DN) at=70n
+let idle_V = max(abs(idle_up),abs(idle_dn))
+meas tran buffer_V find v(VBUF) at=155n
+meas tran idd_raw avg i(VA) from=115n to=155n
+let idd_A = abs(idd_raw)
+echo RESULT delta_V = $&delta_V
+echo RESULT phase_area_Vs = $&phase_area_Vs
+echo RESULT up_hi_V = $&up_hi_V
+echo RESULT dn_hi_V = $&dn_hi_V
+echo RESULT idle_V = $&idle_V
+echo RESULT buffer_V = $&buffer_V
+echo RESULT idd_A = $&idd_A
+quit
+.endc
+.end

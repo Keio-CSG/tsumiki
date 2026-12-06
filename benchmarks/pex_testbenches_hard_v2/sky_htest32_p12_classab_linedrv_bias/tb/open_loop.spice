@@ -1,0 +1,33 @@
+Complementary-input floating class AB open loop
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 20u
+RL OUT VSS 10k
+CL OUT VSS 2p
+VIP INP 0 dc .9 ac .5
+VIM IMS 0 dc .9 ac -.5
+LFB OUT INM 1G
+CISO IMS INM 1k
+XDUT INP INM IBIAS OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+let idd_A = abs(i(VA))
+echo RESULT idd_A = $&idd_A
+ac dec 80 10 2G
+let gd = db(v(OUT))
+let gain_dB = gd[0]
+meas ac ugbw_Hz when gd=0 fall=1
+let phase = 180/PI*cph(v(OUT))
+meas ac pu find phase at=ugbw_Hz
+let pm_deg = 180+pu
+echo RESULT gain_dB = $&gain_dB
+echo RESULT ugbw_Hz = $&ugbw_Hz
+echo RESULT pm_deg = $&pm_deg
+quit
+.endc
+.end

@@ -1,0 +1,85 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_line",
+      "tb": "tb/dc_line.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "vout_V",
+          "unit": "V",
+          "min": 0.8,
+          "max": 1.4
+        },
+        {
+          "name": "vref_V",
+          "unit": "V",
+          "min": 0.1,
+          "max": 0.35
+        },
+        {
+          "name": "line_V_per_V",
+          "unit": "V/V",
+          "max": 0.1
+        },
+        {
+          "name": "regulation_error_V",
+          "unit": "V",
+          "max": 0.04
+        },
+        {
+          "name": "idd_A",
+          "unit": "A",
+          "min": 2e-05,
+          "max": 0.001
+        }
+      ]
+    },
+    {
+      "id": "tran_load",
+      "tb": "tb/tran_load.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "initial_V",
+          "unit": "V",
+          "min": 0.8,
+          "max": 1.4
+        },
+        {
+          "name": "droop_V",
+          "unit": "V",
+          "min": 0,
+          "max": 0.25
+        },
+        {
+          "name": "load_error_V",
+          "unit": "V",
+          "max": 0.04
+        },
+        {
+          "name": "recovery_error_V",
+          "unit": "V",
+          "max": 0.03
+        },
+        {
+          "name": "settling_s",
+          "unit": "s",
+          "min": 0,
+          "max": 2e-06
+        },
+        {
+          "name": "ripple_V",
+          "unit": "V",
+          "max": 0.03
+        }
+      ]
+    }
+  ]
+}

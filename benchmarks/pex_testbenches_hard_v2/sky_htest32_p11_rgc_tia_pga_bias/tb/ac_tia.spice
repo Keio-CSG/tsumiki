@@ -1,0 +1,33 @@
+RGC current input and two resistive feedback gain stages
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VGAIN GAIN 0 0
+VGAINB GAINB 0 1.8
+IB VDD IBIAS 25u
+IS IIN VSS dc 0 ac 1
+CI IIN VSS 100f
+CL OUT VSS 100f
+XDUT IIN IBIAS GAIN GAINB OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+let output_dc_V = v(OUT)
+let input_dc_V = v(IIN)
+let idd_A = abs(i(VA))
+echo RESULT output_dc_V = $&output_dc_V
+echo RESULT input_dc_V = $&input_dc_V
+echo RESULT idd_A = $&idd_A
+ac dec 70 1k 2G
+let zdb = db(v(OUT))
+let zt_dBohm = zdb[0]
+let target = zt_dBohm-3
+meas ac bandwidth_Hz when zdb=target fall=1
+echo RESULT zt_dBohm = $&zt_dBohm
+echo RESULT bandwidth_Hz = $&bandwidth_Hz
+quit
+.endc
+.end

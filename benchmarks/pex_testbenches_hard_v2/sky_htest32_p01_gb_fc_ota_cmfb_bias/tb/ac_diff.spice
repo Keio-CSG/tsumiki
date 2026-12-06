@@ -1,0 +1,28 @@
+Gain-boosted folded fully differential OTA AC
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VP INP 0 dc 0.9 ac 0.5
+VN INN 0 dc 0.9 ac -0.5
+VC VCM 0 0.9
+CLP OUTP VSS 180f
+CLN OUTN VSS 180f
+XDUT INP INN VCM OUTP OUTN VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+ac dec 70 1 2G
+let gd = db(v(OUTP)-v(OUTN))
+let gain_dB = gd[0]
+meas ac ugbw_Hz when gd=0 fall=1
+let phase = 180/PI*cph(v(OUTP)-v(OUTN))
+meas ac phi find phase at=ugbw_Hz
+let pm_deg = 180+phi
+echo RESULT gain_dB = $&gain_dB
+echo RESULT ugbw_Hz = $&ugbw_Hz
+echo RESULT pm_deg = $&pm_deg
+quit
+.endc
+.end

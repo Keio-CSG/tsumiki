@@ -1,0 +1,36 @@
+.subckt TOP INP INN CLK IBIAS OUTP OUTN VDD VSS
+XM_N_bias IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=2.0 l=1.0 nf=1 m=1
+XM_P_cas_i NC VSS VDD VDD sky130_fd_pr__pfet_01v8 w=0.6 l=4.0 nf=1 m=1
+XM_N_cas_ref NC NC VSS VSS sky130_fd_pr__nfet_01v8 w=0.6 l=2.0 nf=1 m=1
+XM_N_ptail PT0 IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=1 m=1
+XM_N_ptcas PT NC PT0 VSS sky130_fd_pr__nfet_01v8 w=10.0 l=0.5 nf=1 m=1
+XM_N_inp PAN INP PT VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=2 m=1
+XM_N_inn PAP INN PT VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=2 m=1
+XR_pre_p VDD PAN VSS sky130_fd_pr__res_high_po_0p69 l=24.0
+XR_pre_n VDD PAP VSS sky130_fd_pr__res_high_po_0p69 l=24.0
+XC_pre_diff PAN PAP sky130_fd_pr__cap_mim_m3_1 w=4.0 l=4.0 m=1
+XM_N_eval LT CLK VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.2 nf=1 m=1
+XM_N_linp FN PAP LT VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.35 nf=1 m=1
+XM_N_linn FP PAN LT VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.35 nf=1 m=1
+XM_N_regn LATN LATP FN VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.2 nf=1 m=1
+XM_N_regp LATP LATN FP VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.2 nf=1 m=1
+XM_P_regn LATN LATP VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_P_regp LATP LATN VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_P_rst_n LATN CLK VDD VDD sky130_fd_pr__pfet_01v8 w=4.0 l=0.2 nf=1 m=1
+XM_P_rst_p LATP CLK VDD VDD sky130_fd_pr__pfet_01v8 w=4.0 l=0.2 nf=1 m=1
+XM_P_rst_fn FN CLK VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_P_rst_fp FP CLK VDD VDD sky130_fd_pr__pfet_01v8 w=3.0 l=0.2 nf=1 m=1
+XM_P_equalize LATN CLK LATP VDD sky130_fd_pr__pfet_01v8 w=0.6 l=0.2 nf=1 m=1
+XM_P_s1 QN LATN VDD VDD sky130_fd_pr__pfet_01v8 w=6.0 l=0.2 nf=1 m=1
+XM_P_s2 QN QP VDD VDD sky130_fd_pr__pfet_01v8 w=6.0 l=0.2 nf=1 m=1
+XM_N_s1 QN LATN SMID VSS sky130_fd_pr__nfet_01v8 w=6.0 l=0.2 nf=1 m=1
+XM_N_s2 SMID QP VSS VSS sky130_fd_pr__nfet_01v8 w=6.0 l=0.2 nf=1 m=1
+XM_P_r1 QP LATP VDD VDD sky130_fd_pr__pfet_01v8 w=6.0 l=0.2 nf=1 m=1
+XM_P_r2 QP QN VDD VDD sky130_fd_pr__pfet_01v8 w=6.0 l=0.2 nf=1 m=1
+XM_N_r1 QP LATP RMID VSS sky130_fd_pr__nfet_01v8 w=6.0 l=0.2 nf=1 m=1
+XM_N_r2 RMID QN VSS VSS sky130_fd_pr__nfet_01v8 w=6.0 l=0.2 nf=1 m=1
+XM_P_opp OUTP QP VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=0.2 nf=1 m=1
+XM_N_opn OUTP QP VSS VSS sky130_fd_pr__nfet_01v8 w=6.0 l=0.2 nf=1 m=1
+XM_P_onp OUTN QN VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=0.2 nf=1 m=1
+XM_N_onn OUTN QN VSS VSS sky130_fd_pr__nfet_01v8 w=6.0 l=0.2 nf=1 m=1
+.ends TOP

@@ -1,0 +1,37 @@
+.subckt TOP INP INM CLK IBIAS OUTP OUTM VDD VSS
+XM_ckp CLKB CLK VDD VDD sky130_fd_pr__pfet_01v8 w=0.84 l=0.25 nf=1 m=1
+XM_ckn CLKB CLK VSS VSS sky130_fd_pr__nfet_01v8 w=0.42 l=0.25 nf=1 m=1
+XM_ipn IP CLK INP VSS sky130_fd_pr__nfet_01v8 w=0.75 l=0.35 nf=1 m=1
+XM_ipp IP CLKB INP VDD sky130_fd_pr__pfet_01v8 w=1.0 l=0.35 nf=1 m=1
+XM_imn IM CLK INM VSS sky130_fd_pr__nfet_01v8 w=0.75 l=0.35 nf=1 m=1
+XM_imp IM CLKB INM VDD sky130_fd_pr__pfet_01v8 w=1.0 l=0.35 nf=1 m=1
+XM_ixn IM CLKB INP VSS sky130_fd_pr__nfet_01v8 w=0.75 l=0.35 nf=1 m=1
+XM_ixp IM CLK INP VDD sky130_fd_pr__pfet_01v8 w=1.0 l=0.35 nf=1 m=1
+XM_iyn IP CLKB INM VSS sky130_fd_pr__nfet_01v8 w=0.75 l=0.35 nf=1 m=1
+XM_iyp IP CLK INM VDD sky130_fd_pr__pfet_01v8 w=1.0 l=0.35 nf=1 m=1
+XM_tail TAIL IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=3.0 l=1.0 nf=1 m=1
+XM_inp A IP TAIL VSS sky130_fd_pr__nfet_01v8 w=6.0 l=0.7 nf=2 m=1
+XM_inm B IM TAIL VSS sky130_fd_pr__nfet_01v8 w=6.0 l=0.7 nf=2 m=1
+XM_la A A VDD VDD sky130_fd_pr__pfet_01v8 w=2.5 l=1.0 nf=1 m=1
+XM_lb B B VDD VDD sky130_fd_pr__pfet_01v8 w=2.5 l=1.0 nf=1 m=1
+XM_s2p OP A VDD VDD sky130_fd_pr__pfet_01v8 w=2.5 l=1.0 nf=1 m=1
+XM_s2m OM B VDD VDD sky130_fd_pr__pfet_01v8 w=2.5 l=1.0 nf=1 m=1
+XR_lp_a OP RSEG_XR_LP VSS sky130_fd_pr__res_high_po_0p35 l=21.73
+XR_lp_b RSEG_XR_LP VSS VSS sky130_fd_pr__res_high_po_0p35 l=21.73
+XR_lm_a OM RSEG_XR_LM VSS sky130_fd_pr__res_high_po_0p35 l=21.73
+XR_lm_b RSEG_XR_LM VSS VSS sky130_fd_pr__res_high_po_0p35 l=21.73
+XM_bn IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=3.0 l=1.0 nf=1 m=1
+XM_opn DP CLK OP VSS sky130_fd_pr__nfet_01v8 w=0.75 l=0.35 nf=1 m=1
+XM_opp DP CLKB OP VDD sky130_fd_pr__pfet_01v8 w=1.0 l=0.35 nf=1 m=1
+XM_omn DM CLK OM VSS sky130_fd_pr__nfet_01v8 w=0.75 l=0.35 nf=1 m=1
+XM_omp DM CLKB OM VDD sky130_fd_pr__pfet_01v8 w=1.0 l=0.35 nf=1 m=1
+XM_oxn DM CLKB OP VSS sky130_fd_pr__nfet_01v8 w=0.75 l=0.35 nf=1 m=1
+XM_oxp DM CLK OP VDD sky130_fd_pr__pfet_01v8 w=1.0 l=0.35 nf=1 m=1
+XM_oyn DP CLKB OM VSS sky130_fd_pr__nfet_01v8 w=0.75 l=0.35 nf=1 m=1
+XM_oyp DP CLK OM VDD sky130_fd_pr__pfet_01v8 w=1.0 l=0.35 nf=1 m=1
+XR_fp_a DP RSEG_XR_FP VSS sky130_fd_pr__res_high_po_0p35 l=15.1
+XR_fp_b RSEG_XR_FP OUTP VSS sky130_fd_pr__res_high_po_0p35 l=15.1
+XR_fm_a DM RSEG_XR_FM VSS sky130_fd_pr__res_high_po_0p35 l=15.1
+XR_fm_b RSEG_XR_FM OUTM VSS sky130_fd_pr__res_high_po_0p35 l=15.1
+XC_diff OUTP OUTM sky130_fd_pr__cap_mim_m3_1 w=14.0 l=14.0 m=1
+.ends TOP

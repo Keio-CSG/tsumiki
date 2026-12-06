@@ -1,0 +1,62 @@
+Segmented 3-bit 0-to-7 staircase with active resistive TIA
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VR VREF 0 0.9
+IB VDD IBIAS 3u
+VIM IMON 0 0.9
+CL VOUT VSS 50f
+VB0 B0 0 PWL(0 0.0 2u 0.0 2.01u 1.8 4u 1.8 4.01u 0.0 6u 0.0 6.01u 1.8 8u 1.8 8.01u 0.0 10u 0.0 10.01u 1.8 12u 1.8 12.01u 0.0 14u 0.0 14.01u 1.8 16u 1.8)
+VB0B B0B 0 PWL(0 1.8 2u 1.8 2.01u 0.0 4u 0.0 4.01u 1.8 6u 1.8 6.01u 0.0 8u 0.0 8.01u 1.8 10u 1.8 10.01u 0.0 12u 0.0 12.01u 1.8 14u 1.8 14.01u 0.0 16u 0.0)
+VT1 T1 0 PWL(0 0.0 2u 0.0 2.01u 0.0 4u 0.0 4.01u 1.8 6u 1.8 6.01u 1.8 8u 1.8 8.01u 1.8 10u 1.8 10.01u 1.8 12u 1.8 12.01u 1.8 14u 1.8 14.01u 1.8 16u 1.8)
+VT1B T1B 0 PWL(0 1.8 2u 1.8 2.01u 1.8 4u 1.8 4.01u 0.0 6u 0.0 6.01u 0.0 8u 0.0 8.01u 0.0 10u 0.0 10.01u 0.0 12u 0.0 12.01u 0.0 14u 0.0 14.01u 0.0 16u 0.0)
+VT2 T2 0 PWL(0 0.0 2u 0.0 2.01u 0.0 4u 0.0 4.01u 0.0 6u 0.0 6.01u 0.0 8u 0.0 8.01u 1.8 10u 1.8 10.01u 1.8 12u 1.8 12.01u 1.8 14u 1.8 14.01u 1.8 16u 1.8)
+VT2B T2B 0 PWL(0 1.8 2u 1.8 2.01u 1.8 4u 1.8 4.01u 1.8 6u 1.8 6.01u 1.8 8u 1.8 8.01u 0.0 10u 0.0 10.01u 0.0 12u 0.0 12.01u 0.0 14u 0.0 14.01u 0.0 16u 0.0)
+VT3 T3 0 PWL(0 0.0 2u 0.0 2.01u 0.0 4u 0.0 4.01u 0.0 6u 0.0 6.01u 0.0 8u 0.0 8.01u 0.0 10u 0.0 10.01u 0.0 12u 0.0 12.01u 1.8 14u 1.8 14.01u 1.8 16u 1.8)
+VT3B T3B 0 PWL(0 1.8 2u 1.8 2.01u 1.8 4u 1.8 4.01u 1.8 6u 1.8 6.01u 1.8 8u 1.8 8.01u 1.8 10u 1.8 10.01u 1.8 12u 1.8 12.01u 0.0 14u 0.0 14.01u 0.0 16u 0.0)
+
+XDUT B0 B0B T1 T1B T2 T2B T3 T3B VREF IBIAS IMON VOUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 2n 16u
+meas tran v0 avg v(VOUT) from=1u to=1.9u
+meas tran v1 avg v(VOUT) from=3u to=3.9u
+meas tran v2 avg v(VOUT) from=5u to=5.9u
+meas tran v3 avg v(VOUT) from=7u to=7.9u
+meas tran v4 avg v(VOUT) from=9u to=9.9u
+meas tran v5 avg v(VOUT) from=11u to=11.9u
+meas tran v6 avg v(VOUT) from=13u to=13.9u
+meas tran v7 avg v(VOUT) from=15u to=15.9u
+let min_step_V = v1-v0
+let min_step_V = min(min_step_V,v2-v1)
+let min_step_V = min(min_step_V,v3-v2)
+let min_step_V = min(min_step_V,v4-v3)
+let min_step_V = min(min_step_V,v5-v4)
+let min_step_V = min(min_step_V,v6-v5)
+let min_step_V = min(min_step_V,v7-v6)
+let full_scale_V = v7-v0
+let endpoint_low_V = v0
+let endpoint_high_V = v7
+meas tran bias_V avg v(IBIAS) from=1u to=15u
+meas tran monitor_i avg i(VIM) from=1u to=15u
+let bias_current_A = abs(monitor_i)
+echo RESULT v0 = $&v0
+echo RESULT v1 = $&v1
+echo RESULT v2 = $&v2
+echo RESULT v3 = $&v3
+echo RESULT v4 = $&v4
+echo RESULT v5 = $&v5
+echo RESULT v6 = $&v6
+echo RESULT v7 = $&v7
+echo RESULT min_step_V = $&min_step_V
+echo RESULT full_scale_V = $&full_scale_V
+echo RESULT endpoint_low_V = $&endpoint_low_V
+echo RESULT endpoint_high_V = $&endpoint_high_V
+echo RESULT bias_V = $&bias_V
+echo RESULT bias_current_A = $&bias_current_A
+quit
+.endc
+.end

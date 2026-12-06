@@ -1,0 +1,26 @@
+Static phase baseband differential gain
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 16u
+VIP INP 0 dc .95 ac .5
+VIM INM 0 dc .95 ac -.5
+VCK CLK 0 1.8
+XDUT INP INM CLK IBIAS OUTP OUTM VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+let idd_A = abs(i(VA))
+let cm_V = (v(OUTP)+v(OUTM))/2
+echo RESULT idd_A = $&idd_A
+echo RESULT cm_V = $&cm_V
+ac dec 40 10 100Meg
+let gd = db(v(OUTP)-v(OUTM))
+let gain_dB = gd[0]
+echo RESULT gain_dB = $&gain_dB
+quit
+.endc
+.end

@@ -1,0 +1,71 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "static_dc",
+      "tb": "tb/static_dc.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "dc_gain",
+          "unit": "1",
+          "min": 3.0
+        }
+      ]
+    },
+    {
+      "id": "static_ac",
+      "tb": "tb/static_ac.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "gain_dB",
+          "unit": "dB",
+          "min": 6.0
+        },
+        {
+          "name": "cm_V",
+          "unit": "V",
+          "min": 0.3,
+          "max": 1.4
+        },
+        {
+          "name": "idd_A",
+          "unit": "A",
+          "min": 1e-05,
+          "max": 0.0002
+        }
+      ]
+    },
+    {
+      "id": "chopped_tran",
+      "tb": "tb/chopped_tran.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "swing_V",
+          "unit": "V",
+          "min": 0.06
+        },
+        {
+          "name": "demod_gain",
+          "unit": "1",
+          "min": 2.0
+        },
+        {
+          "name": "idd_A",
+          "unit": "A",
+          "min": 1e-05,
+          "max": 0.00025
+        }
+      ]
+    }
+  ]
+}

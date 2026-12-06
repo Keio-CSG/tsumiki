@@ -1,0 +1,49 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_codes",
+      "tb": "tb/tran_codes.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "min_step_V",
+          "unit": "V",
+          "min": 0.025
+        },
+        {
+          "name": "full_scale_V",
+          "unit": "V",
+          "min": 0.3
+        },
+        {
+          "name": "endpoint_low_V",
+          "unit": "V",
+          "min": 0.82,
+          "max": 0.98
+        },
+        {
+          "name": "endpoint_high_V",
+          "unit": "V",
+          "min": 1.15,
+          "max": 1.72
+        },
+        {
+          "name": "bias_V",
+          "unit": "V",
+          "min": 0.9,
+          "max": 1.7
+        },
+        {
+          "name": "bias_current_A",
+          "unit": "A",
+          "min": 5e-07,
+          "max": 1e-05
+        }
+      ]
+    }
+  ]
+}

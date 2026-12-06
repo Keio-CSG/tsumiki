@@ -1,0 +1,61 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "step_hold",
+      "tb": "tb/step_hold.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "track_error_V",
+          "unit": "V",
+          "max": 0.04
+        },
+        {
+          "name": "droop_V",
+          "unit": "V",
+          "max": 0.025
+        },
+        {
+          "name": "swing_V",
+          "unit": "V",
+          "min": 0.2
+        },
+        {
+          "name": "buffer_gain",
+          "unit": "1",
+          "min": 0.55,
+          "max": 1.1
+        },
+        {
+          "name": "idd_A",
+          "unit": "A",
+          "min": 5e-06,
+          "max": 0.00025
+        }
+      ]
+    },
+    {
+      "id": "sine_track",
+      "tb": "tb/sine_track.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "sine_error_V",
+          "unit": "V",
+          "max": 0.04
+        },
+        {
+          "name": "sine_swing_V",
+          "unit": "V",
+          "min": 0.2
+        }
+      ]
+    }
+  ]
+}

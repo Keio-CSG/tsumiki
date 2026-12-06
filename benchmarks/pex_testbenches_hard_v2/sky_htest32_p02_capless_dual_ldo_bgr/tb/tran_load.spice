@@ -1,0 +1,34 @@
+Capless LDO local loop load-step response
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+ILOAD VOUT VSS PWL(0 20u 2u 20u 2.02u 80u 6u 80u 6.02u 20u 10u 20u)
+CL VOUT VSS 200f
+XDUT VOUT VREF FB VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 1n 10u
+meas tran initial_V avg v(VOUT) from=1u to=1.9u
+meas tran min_V min v(VOUT) from=2u to=6u
+meas tran settled_V avg v(VOUT) from=4u to=5.9u
+meas tran restored_V avg v(VOUT) from=8u to=9.9u
+let droop_V = initial_V-min_V
+let load_error_V = abs(settled_V-initial_V)
+let recovery_error_V = abs(restored_V-initial_V)
+let bad_time = (time-2.02u)*(time>2.02u)*(time<5.99u)*(abs(v(VOUT)-initial_V)>0.03)
+meas tran settling_s max bad_time from=2.02u to=5.99u
+meas tran late_min min v(VOUT) from=4u to=5.9u
+meas tran late_max max v(VOUT) from=4u to=5.9u
+let ripple_V = late_max-late_min
+echo RESULT initial_V = $&initial_V
+echo RESULT droop_V = $&droop_V
+echo RESULT load_error_V = $&load_error_V
+echo RESULT recovery_error_V = $&recovery_error_V
+echo RESULT settling_s = $&settling_s
+echo RESULT ripple_V = $&ripple_V
+quit
+.endc
+.end
