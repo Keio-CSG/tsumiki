@@ -96,7 +96,7 @@ const I18N = {
     serveHint:
       "Serve TSUMIKI locally with vLLM (Hugging Face Hub LoRA):\n" +
       "  bash scripts/serve_tsumiki_9b.sh   # 1x GPU (Qwen/Qwen3.5-9B + keio-csg/tsumiki-9b-lora)\n" +
-      "  bash scripts/serve_tsumiki_27b.sh  # 2x GPU (Qwen/Qwen3.8-27B + keio-csg/tsumiki-27b-lora)",
+      "  bash scripts/serve_tsumiki_27b.sh  # 1x 48GB+ or 2x GPU (keio-csg/tsumiki-27b-fp8)",
   },
   ja: {
     selectTaskTitle: "RC-PEX ベンチマーク回路を選択",
@@ -191,7 +191,7 @@ const I18N = {
     serveHint:
       "TSUMIKI をローカル GPU (vLLM) で起動する例:\n" +
       "  bash scripts/serve_tsumiki_9b.sh   # 1x GPU (Qwen/Qwen3.5-9B + keio-csg/tsumiki-9b-lora)\n" +
-      "  bash scripts/serve_tsumiki_27b.sh  # 2x GPU (Qwen/Qwen3.8-27B + keio-csg/tsumiki-27b-lora)",
+      "  bash scripts/serve_tsumiki_27b.sh  # 1x 48GB+ or 2x GPU (keio-csg/tsumiki-27b-fp8)",
   },
 };
 
@@ -373,7 +373,7 @@ function updateLlmBadge() {
         const hw = state.hfGpu.zero_gpu ? "ZeroGPU" : (state.hfGpu.gpu_name || "CUDA");
         dot.title = `ZeroGPU/CUDA Live (${hw}): ${currentModelLabel()}`;
       } else {
-        dot.title = `CPU Demo Mode (Instant SKY130 compiler + verified TSUMIKI-27B -RL10 showcase). Attach GPU or set endpoint in ⚙.`;
+        dot.title = `CPU Demo Mode (Instant SKY130 compiler + verified TSUMIKI-27B showcase). Attach GPU or set endpoint in ⚙.`;
       }
     } else {
       dot.title = state.llmReachable
@@ -672,7 +672,7 @@ async function autoLoadShowcaseLayout() {
   try {
     startActivity(
       "SKY130 Showcase Compile",
-      "Loading verified TSUMIKI-27B (-RL10) layout & compiling live SKY130 GDS...",
+      "Loading verified TSUMIKI-27B layout & compiling live SKY130 GDS...",
       4,
       30
     );
@@ -693,7 +693,7 @@ async function autoLoadShowcaseLayout() {
       if (data.message) appendChat("assistant", data.message);
       recordSnapshot("Showcase");
       setStatus(
-        "CPU Demo Mode: Instant SKY130 compiler + verified TSUMIKI-27B (-RL10) showcase. Attach ZeroGPU/GPU or set an endpoint in ⚙ for live LLM synthesis."
+        "CPU Demo Mode: Instant SKY130 compiler + verified TSUMIKI-27B showcase. Attach ZeroGPU/GPU or set an endpoint in ⚙ for live LLM synthesis."
       );
     }
   } catch (err) {
@@ -734,7 +734,7 @@ async function initTasks() {
       setStatus(`ZeroGPU/CUDA Live (${hw}) · Ready to synthesize with ${currentModelLabel()}.`);
     } else {
       setStatus(
-        "CPU Demo Mode: Instant SKY130 compiler + verified TSUMIKI-27B (-RL10) showcase. Attach ZeroGPU/GPU or set an endpoint in ⚙ for live LLM synthesis."
+        "CPU Demo Mode: Instant SKY130 compiler + verified TSUMIKI-27B showcase. Attach ZeroGPU/GPU or set an endpoint in ⚙ for live LLM synthesis."
       );
       await autoLoadShowcaseLayout();
     }

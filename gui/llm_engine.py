@@ -4,8 +4,8 @@ Supported providers:
   1. `hf_local`: Direct Hugging Face Hub (`Qwen/Qwen3.5-9B` + `keio-csg/tsumiki-9b-lora`,
      or `Qwen/Qwen3.8-27B` + `keio-csg/tsumiki-27b-lora`) via `transformers` + `peft`.
      Automatically uses Hugging Face ZeroGPU (`@spaces.GPU`) or local CUDA GPU when available,
-     and falls back gracefully to curated verified TSUMIKI-27B (-RL10) replays on CPU-only Spaces.
-  2. `tsumiki_27b` / `tsumiki_9b`: OpenAI-compatible vLLM endpoint serving the HF LoRA adapters.
+     and falls back gracefully to curated verified TSUMIKI-27B replays on CPU-only Spaces.
+  2. `tsumiki_27b` / `tsumiki_9b`: OpenAI-compatible vLLM endpoint serving standalone FP8 (`keio-csg/tsumiki-27b-fp8`) or HF LoRA adapters.
   3. `openai_compat` / `anthropic` / `gemini`: User-supplied endpoint (BYO API).
   4. `heuristic`: Always-available offline structured analog floorplanner.
 """

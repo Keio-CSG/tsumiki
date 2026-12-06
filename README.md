@@ -30,7 +30,7 @@ All models receive the identical unified API prompt, API documentation, task JSO
 | `gpt-6.1-terra` (Cloud, med) | 101/108 (93.5%) | 34/36 (94.4%) | **19/20 (95.0%)** | 519/656 (79.1%) | 154/164 (93.9%) | 10/16 (62.5%) |
 | `gpt-6.1-sol` (Cloud, med) | **103/108 (95.4%)** | 35/36 (97.2%) | **19/20 (95.0%)** | **583/656 (88.9%)** | **157/164 (95.7%)** | **15/16 (93.8%)** |
 | TSUMIKI-9B (v2, Local, 1 GPU) | 75/108 (69.4%) | 28/36 (77.8%) | 15/20 (75.0%) | 341/656 (52.0%) | 118/164 (72.0%) | – |
-| **TSUMIKI-27B (`-RL10`, Local, 2 GPUs)** | 101/108 (93.5%) | **36/36 (100.0%)** | 18/20 (90.0%) | 469/656 (71.5%) | 155/164 (94.5%) | 12/16 (75.0%) |
+| **TSUMIKI-27B (`v2`, Local, 1–2 GPUs)** | **103/108 (95.4%)** | 34/36 (94.4%) | 18/20 (90.0%) | 473/656 (72.1%) | 155/164 (94.5%) | 13/16 (81.3%) |
 
 - **No significant difference vs. frontier closed models on leaf blocks:** paired exact McNemar vs. `gpt-6.1-sol` (*p* = 0.77) and `gpt-6.1-terra` (*p* = 1.00); all 155/155 solutions also pass KLayout DRC=0. On six additional unseen 70–90-device subsystems (`hard_frozen_6.json`), the frozen hierarchical stack solves **6/6 (100%)** locally vs. 0/6 for Greedy-Row.
 - **Behind-the-firewall zero-retraining transfer (paper):** Swapping only the compiler backend transfers a SKY130 checkpoint (`-RL7`) with zero retraining to confidential commercial **65-nm planar CMOS** (**18/32 [56.3%]** Calibre DRC+LVS+density; 28/32 LVS) and **16-nm FinFET** (**11/32 [34.4%]** via post-hoc recompile with a-priori 0.35× BEOL pitch-ratio scaling).
@@ -157,8 +157,9 @@ Open LoRA adapters (`r = 32`, `alpha = 64`) trained for TSUMIKI are published un
 
 | Adapter | Hugging Face Model Card | Base Model & Serving Precision | Hardware | Role |
 | :--- | :--- | :--- | :--- | :--- |
-| **TSUMIKI-27B-LoRA (`-RL10`)** | [`keio-csg/tsumiki-27b-lora`](https://huggingface.co/keio-csg/tsumiki-27b-lora) | `Qwen/Qwen3.8-27B-FP8` (trained NF4 QLoRA, evaluated/served FP8) | 2× 32-GB GPUs | Flagship high-accuracy analog layout generator & multi-round repairer |
-| **TSUMIKI-9B-LoRA** | [`keio-csg/tsumiki-9b-lora`](https://huggingface.co/keio-csg/tsumiki-9b-lora) | `Qwen/Qwen3.5-9B` (trained & served BF16 LoRA) | 1× 24–32-GB GPU | Compact single-GPU analog layout generator |
+| **TSUMIKI-27B-FP8 (`v2`, Standalone)** | [`keio-csg/tsumiki-27b-fp8`](https://huggingface.co/keio-csg/tsumiki-27b-fp8) | Merged 128×128 Block-FP8 (`27.6 GiB` weights, no `--enable-lora` needed) | 1× 48-GB or 2× 24–32-GB GPUs | Drop-in standalone flagship (`34.8 tok/s` 1-req, `102.8 tok/s` 4-req on RTX PRO 6000) |
+| **TSUMIKI-27B-LoRA (`v2`; `v1.0` tagged)** | [`keio-csg/tsumiki-27b-lora`](https://huggingface.co/keio-csg/tsumiki-27b-lora) | `Qwen/Qwen3.8-27B` or `Qwen/Qwen3.8-27B-FP8` + `r=32` LoRA (`638 MB`) | 1× 48–96-GB or 2× 32-GB GPUs | Flagship LoRA adapter (`155/164` Leaf, `13/16` Hard-16, `62.5%` NL-Edit) |
+| **TSUMIKI-9B-LoRA (`v2`; `v1.0` tagged)** | [`keio-csg/tsumiki-9b-lora`](https://huggingface.co/keio-csg/tsumiki-9b-lora) | `Qwen/Qwen3.5-9B` (trained & served BF16 LoRA) | 1× 24–32-GB GPU | Compact single-GPU generator (`118/164 = 72.0%`, beats `claude-haiku`) |
 
 ### Serving Locally with vLLM + LoRA (Zero Cloud Inference)
 
@@ -167,7 +168,14 @@ Use the helper scripts (`bash scripts/serve_tsumiki_27b.sh` / `bash scripts/serv
 ```bash
 export VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 HF_HUB_DISABLE_TELEMETRY=1
 
-# TSUMIKI-27B (-RL10) on 2x consumer GPUs (FP8 base + r=32 LoRA)
+# Option 1: Standalone merged TSUMIKI-27B-FP8 (v2, 1x 48-GB+ or 2x 24-32 GB GPUs, no --enable-lora needed)
+vllm serve keio-csg/tsumiki-27b-fp8 \
+  --language-model-only \
+  --served-model-name tsumiki-27b \
+  --max-model-len 16384 \
+  --port 8000
+
+# Option 2: TSUMIKI-27B-LoRA (v2) on 2x consumer GPUs (FP8 base + r=32 LoRA)
 vllm serve Qwen/Qwen3.8-27B-FP8 \
   --tensor-parallel-size 2 \
   --max-model-len 16384 \
@@ -200,7 +208,7 @@ base_model = AutoModelForCausalLM.from_pretrained(
 model = PeftModel.from_pretrained(base_model, "keio-csg/tsumiki-9b-lora")
 tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-9B")
 
-# Option B: TSUMIKI-27B (-RL10, NF4 4-bit quantization via bitsandbytes)
+# Option B: TSUMIKI-27B (v2, NF4 4-bit quantization via bitsandbytes)
 # bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
 # base_27b = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.8-27B", quantization_config=bnb, device_map="auto")
 # model_27b = PeftModel.from_pretrained(base_27b, "keio-csg/tsumiki-27b-lora")
@@ -243,7 +251,7 @@ python eval/eval_raw_gds.py \
 
 - **Baseline compiler vs. shipped `TSUMIKI API v1.0`:** Headline paper Table 1 (`155/164`) evaluated `-RL10` on the paper's baseline compiler defaults. The shipped `TSUMIKI API v1.0` enables hardened layout-quality defaults (wider M3/M4 power rails, 6× denser guard-ring taps, automatic `VSS` differential shields), achieving 144/164 Magic-only FULL on `-RL1` (vs. 152/164 on baseline defaults; see Paper Section V / Limitations).
 - **Primary `Medium-36` subset:** `benchmarks/medium_45.json` contains all 45 Medium macros. The 36 primary tasks evaluated in Table 1 are those without `min_width_um` power-rail constraints in their task JSON (the 9 constrained tasks are included for completeness).
-- **Thinking mode:** Pass `--thinking-mode repair_only` for TSUMIKI-27B (`-RL10`) and TSUMIKI-9B (`v2`, matching training: direct code on Round 1, `<think>` diagnostics on Rounds 2–5), `--thinking-mode off` for legacy TSUMIKI-9B (`v1.0`) and base Think-OFF, and `--thinking-mode all` for base Think-ON.
+- **Thinking mode:** Pass `--thinking-mode repair_only` for TSUMIKI-27B (`v2` / `-RL10`) and TSUMIKI-9B (`v2`, matching training: direct code on Round 1, `<think>` diagnostics on Rounds 2–5), `--thinking-mode off` for legacy TSUMIKI-9B (`v1.0`) and base Think-OFF, and `--thinking-mode all` for base Think-ON.
 - **Hierarchical Hard-16 / Frozen-6:** All 22 subsystem specifications (`hard_16.json`, `hard_frozen_6.json`) and the flat GDS-only verifier are included in this repository; the paper's M3–M5 hierarchical top-level assembler is not bundled in this flat API v1.0 package.
 - **Local interactive GUI (`TSUMIKI-GUI`):** Installed with `pip install -e ".[dev]"` (uses the standard dependencies in `pyproject.toml` plus a running vLLM endpoint). Launch with `bash scripts/run_gui.sh`.
 

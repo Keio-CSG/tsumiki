@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Keio CSG (Computing &amp; Sensing Group) - Keio University">
   <meta property="og:title" content="TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall">
-  <meta property="og:description" content="Local 27B open-weight LLM solving 155/164 held-out SKY130 analog blocks (36/36 Medium macros) on two consumer GPUs, plus behind-the-firewall commercial 65-nm &amp; 16-nm deployment with 0 bytes sent to the cloud.">
+  <meta property="og:description" content="Local 27B open-weight LLM solving 155/164 held-out SKY130 analog blocks (13/16 Hard-16 subsystems) on 1&ndash;2 consumer GPUs, plus behind-the-firewall commercial 65-nm &amp; 16-nm deployment with 0 bytes sent to the cloud.">
   <meta property="og:url" content="https://keio-csg.github.io/tsumiki/">
   <meta property="og:image" content="https://keio-csg.github.io/tsumiki/static/images/og_tsumiki_card.png">
   <meta property="og:image:type" content="image/png">
@@ -212,6 +212,14 @@
                 </span>
 
                 <span class="link-block">
+                  <a href="https://huggingface.co/keio-csg/tsumiki-27b-fp8" target="_blank" rel="noopener noreferrer"
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon" aria-hidden="true">&#129303;</span>
+                    <span>27B FP8</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
                   <a href="https://huggingface.co/keio-csg/tsumiki-27b-lora" target="_blank" rel="noopener noreferrer"
                   class="external-link button is-normal is-rounded is-dark">
                     <span class="icon" aria-hidden="true">&#129303;</span>
@@ -300,15 +308,15 @@
         <div class="highlight-stats">
           <div class="highlight-stat">
             <span class="stat-value">155 / 164</span>
-            <span class="stat-label">94.5% held-out SKY130 leaf blocks (best-of-4; 71.5% single-run)</span>
+            <span class="stat-label">94.5% held-out SKY130 leaf blocks (best-of-4; 72.1% single-run on v2)</span>
           </div>
           <div class="highlight-stat">
-            <span class="stat-value">36 / 36</span>
-            <span class="stat-label">100% unseen Medium macros (best-of-4, 2 consumer GPUs)</span>
+            <span class="stat-value">103 / 108</span>
+            <span class="stat-label">95.4% unseen Easy blocks (ties <code>gpt-6.1-sol</code>; 9B v2 reaches 118/164)</span>
           </div>
           <div class="highlight-stat">
-            <span class="stat-value">12/16 &amp; 6/6</span>
-            <span class="stat-label">Hierarchical 58&ndash;110-dev Hard-16 &amp; unseen Frozen-6 subsystems</span>
+            <span class="stat-value">13/16 &amp; 6/6</span>
+            <span class="stat-label">Hierarchical 58&ndash;110-dev Hard-16 (81.3% on v2) &amp; unseen Frozen-6 subsystems</span>
           </div>
           <div class="highlight-stat">
             <span class="stat-value">18/32 &middot; 11/32</span>
@@ -368,9 +376,9 @@
 
             <div class="content">
               <p>
-                Across 164 held-out SKY130 leaf blocks (&lt;30 devices), local <strong>TSUMIKI-27B (<code>-RL10</code>)</strong> solves <strong>155/164 (94.5%)</strong> within four verifier-guided runs (all 155/155 also pass KLayout DRC=0), comparable to <code>gpt-6.1-terra</code> (154/164, paired McNemar <em>p</em> = 1.00) and showing no significant difference against <code>gpt-6.1-sol</code> (157/164, <em>p</em> = 0.77).
-                Single-GPU <strong>TSUMIKI-9B (v2)</strong> reaches <strong>118/164 (72.0%)</strong> (52.0% single-run), surpassing cloud <code>claude-haiku</code> (114/164, 69.5%), whereas non-LLM placers on the identical router solve only 54&ndash;55/164 (~33%).
-                TSUMIKI-27B leads on first-shot synthesis (40.0% Easy, 43.1% Medium), while frontier closed models retain a 2&ndash;24 pp single-run repair lead (71.5% pooled single-run for TSUMIKI-27B vs. 79.1% <code>terra</code> and 88.9% <code>sol</code>).
+                Across 164 held-out SKY130 leaf blocks (&lt;30 devices), local <strong>TSUMIKI-27B (<code>v2</code>)</strong> solves <strong>155/164 (94.5%)</strong> within four verifier-guided runs (all 155/155 also pass KLayout DRC=0; <strong>103/108 [95.4%] Easy</strong> tying <code>gpt-6.1-sol</code>, <strong>72.1%</strong> pooled single-run, and <strong>13/16 [81.3%]</strong> Hard-16 hierarchical subsystems; paper <code>-RL10</code> archived under HF tag <code>v1.0</code> at 155/164 and 12/16), comparable to <code>gpt-6.1-terra</code> (154/164, paired McNemar <em>p</em> = 1.00) and showing no significant difference against <code>gpt-6.1-sol</code> (157/164, <em>p</em> = 0.77).
+                Single-GPU <strong>TSUMIKI-9B (<code>v2</code>)</strong> reaches <strong>118/164 (72.0%)</strong> (52.0% single-run), surpassing cloud <code>claude-haiku</code> (114/164, 69.5%), whereas non-LLM placers on the identical router solve only 54&ndash;55/164 (~33%).
+                TSUMIKI-27B (<code>v2</code>) leads on first-shot synthesis (43.3% Easy, 41.7% Medium), while frontier closed models retain a 7&ndash;17 pp single-run repair lead (72.1% pooled single-run for TSUMIKI-27B <code>v2</code> vs. 79.1% <code>terra</code> and 88.9% <code>sol</code>).
               </p>
             </div>
 
@@ -411,15 +419,15 @@
                     <tr><td><code>gpt-6.1-sol</code> (Cloud, med)</td><td><strong>103/108 <span class="pct">(95.4%)</span></strong></td><td>35/36 <span class="pct">(97.2%)</span></td><td><strong>19/20 <span class="pct">(95.0%)</span></strong></td><td><strong>583/656 <span class="pct">(88.9%)</span></strong></td><td><strong>157/164 <span class="pct">(95.7%)</span></strong></td><td><strong>15/16 <span class="pct">(93.8%)</span></strong></td></tr>
                     <tr class="fwltable__divider" aria-hidden="true"><td colspan="7"></td></tr>
                     <tr><td>TSUMIKI-9B (v2, Local, 1 GPU)</td><td>75/108 <span class="pct">(69.4%)</span></td><td>28/36 <span class="pct">(77.8%)</span></td><td>15/20 <span class="pct">(75.0%)</span></td><td>341/656 <span class="pct">(52.0%)</span></td><td>118/164 <span class="pct">(72.0%)</span></td><td>&ndash;</td></tr>
-                    <tr class="is-ours"><td><strong>TSUMIKI-27B (-RL10, Local, 2 GPUs)</strong></td><td>101/108 <span class="pct">(93.5%)</span></td><td><strong>36/36 <span class="pct">(100.0%)</span></strong></td><td>18/20 <span class="pct">(90.0%)</span><sup>&dagger;</sup></td><td>469/656 <span class="pct">(71.5%)</span></td><td>155/164 <span class="pct">(94.5%)</span><sup>&ddagger;</sup></td><td>12/16 <span class="pct">(75.0%)</span><sup>*</sup></td></tr>
+                    <tr class="is-ours"><td><strong>TSUMIKI-27B (v2, Local, 1&ndash;2 GPUs)</strong></td><td><strong>103/108 <span class="pct">(95.4%)</span></strong></td><td>34/36 <span class="pct">(94.4%)</span></td><td>18/20 <span class="pct">(90.0%)</span><sup>&dagger;</sup></td><td>473/656 <span class="pct">(72.1%)</span></td><td>155/164 <span class="pct">(94.5%)</span><sup>&ddagger;</sup></td><td>13/16 <span class="pct">(81.3%)</span><sup>*</sup></td></tr>
                   </tbody>
                 </table>
               </div>
               <p class="is-size-7 has-text-grey">
-                <sup>&sect;</sup><strong>Evaluation protocol:</strong> Every local and closed model receives the identical unified API system prompt, API documentation, task JSON, and 4-run &times; &le;5-round budget. Closed baselines (accessed Nov.&ndash;Dec. 2026 via CLI with tools and repository access disabled): <code>gpt-6.1-sol</code> / <code>gpt-6.1-terra</code> via <code>codex-cli 0.162.1</code> with <code>reasoning="medium"</code> (<code>med</code>); <code>claude-haiku</code> via <code>Claude Code 2.1.333 --model haiku</code> alias (provider-resolved; snapshot ID unexposed by CLI). Pooled Single-Run is the micro-averaged 5-round pass rate across all 656 runs (4 seeds &times; 164 leaf tasks; per-track TSUMIKI-27B single-run: 70.8% Easy, 76.4% Medium, 66.3% RC-PEX).
+                <sup>&sect;</sup><strong>Evaluation protocol:</strong> Every local and closed model receives the identical unified API system prompt, API documentation, task JSON, and 4-run &times; &le;5-round budget. Closed baselines (accessed Nov.&ndash;Dec. 2026 via CLI with tools and repository access disabled): <code>gpt-6.1-sol</code> / <code>gpt-6.1-terra</code> via <code>codex-cli 0.162.1</code> with <code>reasoning="medium"</code> (<code>med</code>); <code>claude-haiku</code> via <code>Claude Code 2.1.333 --model haiku</code> alias (provider-resolved; snapshot ID unexposed by CLI). Pooled Single-Run is the micro-averaged 5-round pass rate across all 656 runs (4 seeds &times; 164 leaf tasks; per-track TSUMIKI-27B <code>v2</code> single-run: 73.4% Easy, 72.9% Medium, 63.8% RC-PEX; paper <code>-RL10</code>: 70.8% / 76.4% / 66.3%).
                 <sup>&ddagger;</sup>95% Wilson CI [89.9%, 97.1%]; paired exact McNemar vs. <code>terra</code>: +0.6 pp (CI [&minus;3.7, +4.9] pp, <em>p</em> = 1.00); vs. <code>sol</code>: &minus;1.2 pp (CI [&minus;5.4, +2.9] pp, <em>p</em> = 0.77, no significant difference); vs. TSUMIKI-9B (<code>v1.0</code> paper checkpoint, 113/164, archived under HF tag <code>v1.0</code>): <em>p</em> = 1.3&times;10<sup>&minus;10</sup> (post-paper TSUMIKI-9B <code>v2</code> improves to 118/164 [72.0% Bo4, 52.0% single-run] via Think-GRPO + LoRA weight souping). Nine additional <code>min_width_um</code>-constrained Medium macros in <code>medium_45.json</code> were excluded from primary scoring so zero-shot baselines are not penalized by an undocumented option (including them yields 45/45 TSUMIKI-27B vs. 35/45 <code>sol</code>, 34/45 <code>terra</code>).
                 <sup>&dagger;</sup>Repair-Only Thinking SFT parent passes <strong>20/20 (100%)</strong> RC-PEX and <code>-RL1</code> passes 19/20; <code>-RL10</code> lifts RC-PEX single-run pass rate to 66.3% (+12.5 pp vs. <code>-RL1</code>) while omitting ngspice from its RL reward.
-                <sup>*</sup>12/16 FULL (95% Wilson CI [50.5%, 89.8%]) and 13/16 DRC+LVS clean on Hard-16 (leaf LLM calls: 246 <code>sol</code>, 385 TSUMIKI-27B, 462 <code>terra</code>, 987 <code>claude-haiku</code>; flat monolithic scores 4/16 for <code>sol</code> and 0/16 for all other models). On six additional unseen 70&ndash;90-device subsystems under the completely frozen assembler, TSUMIKI-27B solves <strong>6/6 (100%, CI [61.0%, 100%])</strong> (27/27 leaves, 143 calls) vs. 0/6 for Greedy-Row.
+                <sup>*</sup>Post-paper TSUMIKI-27B <code>v2</code> reaches <strong>13/16 (81.3%) FULL</strong> on Hard-16 (76/80 leaves, 368 calls; paper <code>-RL10</code> archived under HF tag <code>v1.0</code>: 12/16 FULL, 13/16 DRC+LVS, 385 calls; leaf LLM calls: 246 <code>sol</code>, 462 <code>terra</code>, 987 <code>claude-haiku</code>; flat monolithic scores 4/16 for <code>sol</code> and 0/16 for all other models). On six additional unseen 70&ndash;90-device subsystems under the completely frozen assembler, TSUMIKI-27B solves <strong>6/6 (100%, CI [61.0%, 100%])</strong> (27/27 leaves, 143 calls) vs. 0/6 for Greedy-Row.
               </p>
             </div>
           </div>
@@ -698,7 +706,7 @@
             <h2 class="title is-3">Open-Source Release &amp; Quick Start</h2>
             <div class="content">
               <p>
-                The <code>TSUMIKI API v1.0</code> compiler, fail-closed Linux <code>bwrap</code> sandbox, GDS-only verifier, 195-task open SKY130 benchmark suite (in <code>benchmarks/</code> and mirrored at <a href="https://huggingface.co/datasets/keio-csg/tsumiki-sky130-bench" target="_blank" rel="noopener noreferrer"><code>keio-csg/tsumiki-sky130-bench</code></a>), and trained 9B/27B LoRA adapters (<a href="https://huggingface.co/keio-csg/tsumiki-27b-lora" target="_blank" rel="noopener noreferrer"><code>keio-csg/tsumiki-27b-lora</code></a> = flagship <code>-RL10</code>, <a href="https://huggingface.co/keio-csg/tsumiki-9b-lora" target="_blank" rel="noopener noreferrer"><code>keio-csg/tsumiki-9b-lora</code></a>; both rank <em>r</em> = 32, &alpha; = 64) are released under Apache-2.0.
+                The <code>TSUMIKI API v1.0</code> compiler, fail-closed Linux <code>bwrap</code> sandbox, GDS-only verifier, 195-task open SKY130 benchmark suite (in <code>benchmarks/</code> and mirrored at <a href="https://huggingface.co/datasets/keio-csg/tsumiki-sky130-bench" target="_blank" rel="noopener noreferrer"><code>keio-csg/tsumiki-sky130-bench</code></a>), standalone merged Block-FP8 weights (<a href="https://huggingface.co/keio-csg/tsumiki-27b-fp8" target="_blank" rel="noopener noreferrer"><code>keio-csg/tsumiki-27b-fp8</code></a>, 27.6 GiB), and trained 9B/27B LoRA adapters (<a href="https://huggingface.co/keio-csg/tsumiki-27b-lora" target="_blank" rel="noopener noreferrer"><code>keio-csg/tsumiki-27b-lora</code></a> = flagship <code>v2</code>, paper <code>-RL10</code> tagged <code>v1.0</code>; <a href="https://huggingface.co/keio-csg/tsumiki-9b-lora" target="_blank" rel="noopener noreferrer"><code>keio-csg/tsumiki-9b-lora</code></a> = <code>v2</code>, paper checkpoint tagged <code>v1.0</code>; both rank <em>r</em> = 32, &alpha; = 64) are released under Apache-2.0.
                 The 3,428 lab training trajectories and commercial-PDK backends remain private and on-premise.
               </p>
               <p class="is-size-7 has-text-grey">
@@ -711,14 +719,15 @@ cd tsumiki &amp;&amp; pip install -e ".[dev]"
 export PDK_ROOT=/path/to/volare/sky130/versions/&lt;pdk_hash&gt;
 export PDK=sky130A
 
-# 2. Serve TSUMIKI-27B (-RL10) locally via vLLM (2x consumer GPUs, zero cloud inference)
+# 2. Serve TSUMIKI-27B (v2) standalone Block-FP8 locally via vLLM (zero cloud inference)
 #    Disable telemetry (for air-gapped foundry servers, also set HF_HUB_OFFLINE=1 &amp; local paths)
 export VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 HF_HUB_DISABLE_TELEMETRY=1
-vllm serve Qwen/Qwen3.8-27B-FP8 \
-  --tensor-parallel-size 2 --max-model-len 16384 \
-  --enable-lora --max-lora-rank 32 \
-  --lora-modules tsumiki-27b=keio-csg/tsumiki-27b-lora \
-  --port 8000
+vllm serve keio-csg/tsumiki-27b-fp8 \
+  --language-model-only --served-model-name tsumiki-27b \
+  --max-model-len 16384 --port 8000
+# Or LoRA adapter on 2x 32-GB GPUs:
+# vllm serve Qwen/Qwen3.8-27B-FP8 --tensor-parallel-size 2 --max-model-len 16384 \
+#   --enable-lora --max-lora-rank 32 --lora-modules tsumiki-27b=keio-csg/tsumiki-27b-lora --port 8000
 
 # 3. Smoke-test multi-round verification on 1 RC-PEX task (drop --limit 1 for all 20)
 #    (HF mirror of all 195 tasks: datasets.load_dataset('keio-csg/tsumiki-sky130-bench'))
@@ -734,7 +743,7 @@ python eval/eval_vllm.py \
                 <ul style="margin-top: 0; margin-bottom: 0; margin-left: 1.25rem; font-size: 0.9rem; color: #334155;">
                   <li><strong>Compiler profile:</strong> Shipped <code>TSUMIKI API v1.0</code> enables hardened wide-power/guard-ring defaults (144/164 Magic-only FULL on <code>-RL1</code> vs. 152/164 on the paper's baseline compiler defaults; headline 155/164 used <code>-RL10</code> on baseline defaults).</li>
                   <li><strong>Primary Medium-36 subset:</strong> <code>benchmarks/medium_45.json</code> contains all 45 macros; the 36 primary tasks are those without <code>min_width_um</code> power-rail constraints in their task JSON.</li>
-                  <li><strong>Thinking mode:</strong> Pass <code>--thinking-mode repair_only</code> for TSUMIKI-27B (<code>-RL10</code>) and TSUMIKI-9B (<code>v2</code>: direct code on Round 1, <code>&lt;think&gt;</code> on Rounds 2&ndash;5), <code>--thinking-mode off</code> for legacy TSUMIKI-9B (<code>v1.0</code>) / base Think-OFF, and <code>--thinking-mode all</code> for base Think-ON.</li>
+                  <li><strong>Thinking mode:</strong> Pass <code>--thinking-mode repair_only</code> for TSUMIKI-27B (<code>v2</code> / <code>-RL10</code>) and TSUMIKI-9B (<code>v2</code>: direct code on Round 1, <code>&lt;think&gt;</code> on Rounds 2&ndash;5), <code>--thinking-mode off</code> for legacy TSUMIKI-9B (<code>v1.0</code>) / base Think-OFF, and <code>--thinking-mode all</code> for base Think-ON.</li>
                   <li><strong>Hard-16 &amp; Frozen-6:</strong> All 22 subsystem specs and the flat verifier are included in <code>benchmarks/</code>; the paper's M3&ndash;M5 hierarchical top-level assembler is not bundled in this flat API v1.0 release.</li>
                 </ul>
               </div>

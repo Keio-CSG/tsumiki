@@ -67,10 +67,10 @@
       <div class="model-switch-group">
         <span id="llmStatusDot" class="status-dot offline" title="LLM runtime status"></span>
         <select id="modelQuickSelect" title="Switch TSUMIKI model (Hugging Face Hub / Local vLLM / Offline)">
-          <option value="hf_9b" selected>★ TSUMIKI-9B (HF: keio-csg/tsumiki-9b-lora)</option>
-          <option value="hf_27b">TSUMIKI-27B -RL10 (HF: keio-csg/tsumiki-27b-lora)</option>
-          <option value="vllm_27b">Local vLLM · TSUMIKI-27B (:8000)</option>
-          <option value="vllm_9b">Local vLLM · TSUMIKI-9B (:8000)</option>
+          <option value="hf_9b" selected>★ TSUMIKI-9B v2 (HF: keio-csg/tsumiki-9b-lora)</option>
+          <option value="hf_27b">TSUMIKI-27B v2 (HF: keio-csg/tsumiki-27b-lora)</option>
+          <option value="vllm_27b">Local vLLM · TSUMIKI-27B v2 (:8000)</option>
+          <option value="vllm_9b">Local vLLM · TSUMIKI-9B v2 (:8000)</option>
           <option value="heuristic">Heuristic (Offline CPU)</option>
         </select>
         <button id="btnLlmConfig" class="btn btn-ghost btn-icon" data-i18n-title="llmConfigTitle">⚙</button>
@@ -300,8 +300,8 @@ XM4 OUT DP VDD VDD sky130_fd_pr__pfet_01v8 w=2 l=0.15 nf=2 m=1
         <label class="field-lbl"><span data-i18n="cfgProviderLbl">Provider / Model</span>
           <select id="cfgProvider">
             <option value="hf_local">Hugging Face Hub Direct (ZeroGPU / CUDA)</option>
-            <option value="tsumiki_27b">TSUMIKI-27B (-RL10) · Local vLLM</option>
-            <option value="tsumiki_9b">TSUMIKI-9B · Local vLLM</option>
+            <option value="tsumiki_27b">TSUMIKI-27B (v2) · Local vLLM</option>
+            <option value="tsumiki_9b">TSUMIKI-9B (v2) · Local vLLM</option>
             <option value="openai_compat">OpenAI-Compatible / vLLM / SGLang</option>
             <option value="anthropic">Anthropic Claude API</option>
             <option value="gemini">Google Gemini API</option>
