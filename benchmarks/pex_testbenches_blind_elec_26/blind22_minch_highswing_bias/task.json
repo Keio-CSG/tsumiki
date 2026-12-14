@@ -1,0 +1,197 @@
+{
+  "id": "blind22_minch_highswing_bias",
+  "tier": "T4",
+  "family": "blind_elec30_minch_highswing_bias",
+  "variant": 0,
+  "seed": 2026121322,
+  "generator_version": "blind_elec30_new18_v1",
+  "subckt": "TOP",
+  "ports": [
+    "IREF",
+    "IOUT1",
+    "IOUT2",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_p0",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "IREF",
+        "IREF",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_p1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_VG",
+        "IREF",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_p2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_VC",
+        "IREF",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_c0",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_VG",
+        "N_VC",
+        "N_S0",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_m0",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_S0",
+        "N_VG",
+        "VSS",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_cb",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_VC",
+        "N_VC",
+        "N_TR",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 2.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_tr",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_TR",
+        "N_VG",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_m1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_S1",
+        "N_VG",
+        "VSS",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_c1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IOUT1",
+        "N_VC",
+        "N_S1",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_m2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_S2",
+        "N_VG",
+        "VSS",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_c2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IOUT2",
+        "N_VC",
+        "N_S2",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP IREF IOUT1 IOUT2 VDD VSS\nXM_p0 IREF IREF VDD VDD sky130_fd_pr__pfet_01v8 w=24.0 l=1.5 nf=4 m=1\nXM_p1 N_VG IREF VDD VDD sky130_fd_pr__pfet_01v8 w=24.0 l=1.5 nf=4 m=1\nXM_p2 N_VC IREF VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.5 nf=2 m=1\nXM_c0 N_VG N_VC N_S0 VSS sky130_fd_pr__nfet_01v8 w=32.0 l=1.0 nf=4 m=1\nXM_m0 N_S0 N_VG VSS VSS sky130_fd_pr__nfet_01v8 w=32.0 l=1.5 nf=4 m=1\nXM_cb N_VC N_VC N_TR VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.5 nf=2 m=1\nXM_tr N_TR N_VG VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.5 nf=2 m=1\nXM_m1 N_S1 N_VG VSS VSS sky130_fd_pr__nfet_01v8 w=32.0 l=1.5 nf=4 m=1\nXM_c1 IOUT1 N_VC N_S1 VSS sky130_fd_pr__nfet_01v8 w=32.0 l=1.0 nf=4 m=1\nXM_m2 N_S2 N_VG VSS VSS sky130_fd_pr__nfet_01v8 w=32.0 l=1.5 nf=4 m=1\nXM_c2 IOUT2 N_VC N_S2 VSS sky130_fd_pr__nfet_01v8 w=32.0 l=1.0 nf=4 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 8954.0,
+  "area_ratio_limit": 1.5,
+  "description": "Minch high-swing self-biased cascode bias generator and dual-branch NMOS current sink achieving low output compliance voltage (<0.5 V) and high output resistance (>500 kOhm)."
+}

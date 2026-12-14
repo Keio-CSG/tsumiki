@@ -1,0 +1,214 @@
+{
+  "id": "blind27_multitanh_doublet_ota",
+  "tier": "T4",
+  "family": "blind_elec30_multitanh_doublet_ota",
+  "variant": 0,
+  "seed": 2026121327,
+  "generator_version": "blind_elec30_new18_v1",
+  "subckt": "TOP",
+  "ports": [
+    "INP",
+    "INN",
+    "OUTP",
+    "OUTN",
+    "IBIAS",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_b0",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IBIAS",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_t1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "TAIL1",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_t2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "TAIL2",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_1p",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "INP",
+        "TAIL1",
+        "VSS"
+      ],
+      "w": 10.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_1n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "INN",
+        "TAIL1",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_2p",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "INP",
+        "TAIL2",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_2n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "INN",
+        "TAIL2",
+        "VSS"
+      ],
+      "w": 10.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XR_lp",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "VDD",
+        "OUTP",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 14.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_ln",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "VDD",
+        "OUTN",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 14.0,
+      "nf": 1,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP INP INN OUTP OUTN IBIAS VDD VSS\nXM_b0 IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.5 nf=2 m=1\nXM_t1 TAIL1 IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=1.5 nf=4 m=1\nXM_t2 TAIL2 IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=1.5 nf=4 m=1\nXM_1p OUTN INP TAIL1 VSS sky130_fd_pr__nfet_01v8 w=40.0 l=1.0 nf=4 m=1\nXM_1n OUTP INN TAIL1 VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=4 m=1\nXM_2p OUTN INP TAIL2 VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=4 m=1\nXM_2n OUTP INN TAIL2 VSS sky130_fd_pr__nfet_01v8 w=40.0 l=1.0 nf=4 m=1\nXR_lp VDD OUTP VSS sky130_fd_pr__res_high_po_0p69 l=14.0\nXR_ln VDD OUTN VSS sky130_fd_pr__res_high_po_0p69 l=14.0\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [],
+    "matching_groups": [
+      {
+        "id": "multitanh_dual_tail_cc",
+        "members": [
+          {
+            "kind": "nfet",
+            "gate": "IBIAS",
+            "drain": "TAIL1",
+            "w_um": 6.0,
+            "l_um": 1.5
+          },
+          {
+            "kind": "nfet",
+            "gate": "IBIAS",
+            "drain": "TAIL2",
+            "w_um": 6.0,
+            "l_um": 1.5
+          }
+        ],
+        "common_centroid": true,
+        "centroid_tolerance_um": 0.005,
+        "same_orientation": true,
+        "check_second_moment": false
+      },
+      {
+        "id": "multitanh_large_input_cc",
+        "members": [
+          {
+            "kind": "nfet",
+            "gate": "INP",
+            "drain": "OUTN",
+            "w_um": 10.0,
+            "l_um": 1.0
+          },
+          {
+            "kind": "nfet",
+            "gate": "INN",
+            "drain": "OUTP",
+            "w_um": 10.0,
+            "l_um": 1.0
+          }
+        ],
+        "common_centroid": true,
+        "centroid_tolerance_um": 0.005,
+        "same_orientation": true,
+        "check_second_moment": false
+      }
+    ],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 5375.0,
+  "area_ratio_limit": 1.5,
+  "description": "Gilbert multi-tanh doublet linearized CMOS transconductor pairing opposite-polarity 4:1 asymmetric differential pairs with ABBA common-centroid matched tail sinks for flat Gm linearity."
+}

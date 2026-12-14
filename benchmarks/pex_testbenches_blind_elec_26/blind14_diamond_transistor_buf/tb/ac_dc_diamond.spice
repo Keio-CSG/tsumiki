@@ -1,0 +1,38 @@
+Diamond push-pull CMOS buffer gain, offset, BW, bidirectional load drive TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 40u
+VIN VIN 0 dc 0.90 ac 1.0
+CL VOUT VSS 1p
+IL VOUT VSS dc 0
+XDUT VIN VOUT IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+alter IL = 100u
+op
+alter IL = -100u
+op
+alter IL = 0
+ac dec 50 1k 2G
+let v_offset_V = abs(op1.v(VOUT) - 0.90)
+let idd_A = abs(op1.i(VA))
+let droop_sink_V = abs(op2.v(VOUT) - op1.v(VOUT))
+let droop_src_V = abs(op3.v(VOUT) - op1.v(VOUT))
+let gmag = mag(v(VOUT))
+let dc_gain_VV = gmag[0]
+let targ = dc_gain_VV * 0.7071
+meas ac bw_3db_Hz when gmag=targ fall=1
+echo RESULT v_offset_V = $&v_offset_V
+echo RESULT idd_A = $&idd_A
+echo RESULT dc_gain_VV = $&dc_gain_VV
+echo RESULT bw_3db_Hz = $&bw_3db_Hz
+echo RESULT droop_sink_V = $&droop_sink_V
+echo RESULT droop_src_V = $&droop_src_V
+quit
+.endc
+.end

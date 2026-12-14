@@ -1,0 +1,37 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_traff_step",
+      "tb": "tb/tran_traff.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "voh_V",
+          "unit": "V",
+          "min": 1.65
+        },
+        {
+          "name": "vol_V",
+          "unit": "V",
+          "max": 0.15
+        },
+        {
+          "name": "t_prop_hl_s",
+          "unit": "s",
+          "min": 5e-11,
+          "max": 1.2e-08
+        },
+        {
+          "name": "t_prop_lh_s",
+          "unit": "s",
+          "min": 5e-11,
+          "max": 1.2e-08
+        }
+      ]
+    }
+  ]
+}

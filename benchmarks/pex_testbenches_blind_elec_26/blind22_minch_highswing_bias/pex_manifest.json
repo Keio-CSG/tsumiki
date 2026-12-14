@@ -1,0 +1,35 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_minch",
+      "tb": "tb/dc_minch.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "ratio_err_pct",
+          "unit": "%",
+          "max": 8.0
+        },
+        {
+          "name": "branch_mismatch_pct",
+          "unit": "%",
+          "max": 2.0
+        },
+        {
+          "name": "compliance_ratio_045V",
+          "unit": "ratio",
+          "min": 0.85
+        },
+        {
+          "name": "rout_ohm",
+          "unit": "Ohm",
+          "min": 500000.0
+        }
+      ]
+    }
+  ]
+}

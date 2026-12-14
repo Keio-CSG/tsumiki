@@ -1,0 +1,12 @@
+.subckt TOP IIN VOUT VDD VSS
+XM_1n N1 IIN VSS VSS sky130_fd_pr__nfet_01v8 w=40.0 l=0.5 nf=4 m=1
+XM_1p N1 IIN VDD VDD sky130_fd_pr__pfet_01v8 w=96.0 l=0.5 nf=4 m=1
+XR_f1 IIN N_RFM VSS sky130_fd_pr__res_high_po_0p69 l=6.0
+XR_f2 N_RFM N1 VSS sky130_fd_pr__res_high_po_0p69 l=6.0
+XM_2n N2 N1 VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=0.5 nf=4 m=1
+XM_2p N2 N1 VDD VDD sky130_fd_pr__pfet_01v8 w=60.0 l=0.5 nf=4 m=1
+XR_2fb N1 N2 VSS sky130_fd_pr__res_high_po_0p69 l=16.0
+XM_3n VOUT N2 VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=0.5 nf=4 m=1
+XM_3p VOUT N2 VDD VDD sky130_fd_pr__pfet_01v8 w=60.0 l=0.5 nf=4 m=1
+XR_3fb N2 VOUT VSS sky130_fd_pr__res_high_po_0p69 l=14.0
+.ends TOP

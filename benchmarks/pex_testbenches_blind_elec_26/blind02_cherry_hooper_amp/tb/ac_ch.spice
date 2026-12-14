@@ -1,0 +1,33 @@
+Cherry-Hooper broadband differential amplifier AC gain and -3dB BW TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 120u
+VIP INP 0 dc 1.0 ac 0.5
+VIN INN 0 dc 1.0 ac -0.5
+CLP OUTP VSS 50f
+CLN OUTN VSS 50f
+XDUT INP INN OUTP OUTN IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+let vdiff_offset_V = abs(v(OUTP) - v(OUTN))
+let vcm_out_V = 0.5 * (v(OUTP) + v(OUTN))
+let idd_A = abs(i(VA))
+echo RESULT vdiff_offset_V = $&vdiff_offset_V
+echo RESULT vcm_out_V = $&vcm_out_V
+echo RESULT idd_A = $&idd_A
+ac dec 50 100k 5G
+let vdiff = v(OUTP) - v(OUTN)
+let gain_db = db(vdiff)
+let mid_gain_dB = gain_db[0]
+let targ = mid_gain_dB - 3.0
+meas ac bw_3db_Hz when gain_db=targ fall=1
+echo RESULT mid_gain_dB = $&mid_gain_dB
+echo RESULT bw_3db_Hz = $&bw_3db_Hz
+quit
+.endc
+.end

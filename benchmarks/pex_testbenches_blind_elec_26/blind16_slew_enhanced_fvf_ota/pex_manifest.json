@@ -1,0 +1,44 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "ac_fvfota",
+      "tb": "tb/ac_fvfota.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "dc_gain_dB",
+          "unit": "dB",
+          "min": 24.0
+        },
+        {
+          "name": "ugbw_Hz",
+          "unit": "Hz",
+          "min": 15000000.0
+        },
+        {
+          "name": "phase_margin_deg",
+          "unit": "deg",
+          "min": 55.0
+        }
+      ]
+    },
+    {
+      "id": "tran_fvfota",
+      "tb": "tb/tran_fvfota.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "step_err_V",
+          "unit": "V",
+          "max": 0.08
+        }
+      ]
+    }
+  ]
+}

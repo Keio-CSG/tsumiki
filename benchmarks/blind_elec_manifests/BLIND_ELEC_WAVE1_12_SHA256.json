@@ -1,0 +1,212 @@
+{
+  "schema": "tsumiki.blind_elec12.preregistered_freeze_manifest.v1",
+  "freeze_utc": "2026-12-12T04:48:15.999906+00:00",
+  "strictly_blind_protocol": "FROZEN BEFORE ANY MODEL OR BASELINE EVALUATION RUN. No circuit netlist, testbench, electrical spec, area bound, prompt template, compiler, verifier, SA-L3 script, or model checkpoint may be modified after freeze_utc.",
+  "benchmark_summary": {
+    "total_tasks": 12,
+    "classes": {
+      "amplifier_ota": 3,
+      "comparator": 2,
+      "bias_reference": 2,
+      "oscillator_timing": 2,
+      "matched_precision": 3
+    },
+    "schematic_prelayout_pass": "12/12",
+    "api_v23_binding_pass": "12/12",
+    "frozen_grader_parse_pass": "12/12",
+    "audited_existing_families": 410,
+    "audited_existing_task_ids": 997,
+    "family_overlaps": 0,
+    "task_id_overlaps": 0
+  },
+  "bundle_sha256": {
+    "BLIND_ELEC12_TASKS.json": "8c32d78e9873d1b16c810f1822a4b73b685b09dafbef7c434b5fe169c0adcd7e",
+    "SCHEMATIC_VERIFY_REPORT.json": "a58614cdb9c68bb5b083578048bfc798a18ab086f75e8b0825026e995033a46b"
+  },
+  "frozen_code_and_prompt_sha256": {
+    "grade_one_v23.py": "58f765492f8d3742a9f85f0e93909f3cc702dad4345e96adafe0ce6734e75a26",
+    "eval_v23_27b.py": "1cf9e9afdfc8e6947f7e7a88490a5d8e82abe6c6577c654d9b80d37589a76df0",
+    "v23_prompt.py": "6813b462db3fd1e36a361ccb0c47983e15b742793839b02fdcf7f69ef8e392c6",
+    "API_DOC.md": "73d7c4aa2b0d0c873e5bb352cde7e8311745402dbd0f2e54f3f80fd18a45033f",
+    "layout_api_v2.py": "069cdc5022f8448ec6fd3924cfe670b583711106d231d435eb873fdef31fd857",
+    "sky130_backend.py": "0a70a0a22360a0b4902aa2e90d27c449bfd8d160bde61bcd6119ab5321424e01",
+    "sky130_tech.json": "7c5866107f1b0523b558ac3996b05958beb84de80e5e8427ca6c7fc6c5edc4bf",
+    "pipeline.py": "be6323cc814714255aaca73281b306854fbedb07eb062f5d3962cd71641cdb49",
+    "electrical.py": "c8cb362501090ba654cc3de3ca29c72ae783e379f1501e0a6d708cc79827b185",
+    "sa_l3_optimizer.py": "ee1b41e046a7c1f60decb0afc624e871261f75f74e1d5fdd671ae638e7c933f0"
+  },
+  "frozen_checkpoint_sha256": {
+    "adapter_name": "zc_sft4_soup_a",
+    "adapter_dir": "zc_sft4_soup_a",
+    "dragon_adapter_dir": "/tmp/tsumiki_27b_v2/zero_cloud_selfplay/soups/zc_sft4_soup_a",
+    "dragon_base_model": "/tmp/tsumiki_27b_v2/models/Qwen3.8-27B",
+    "files": {
+      "SHA256SUMS.txt": "924e5f4ef913b6f814cfa880dd057f01716faf81679a042de34150fcf209b40b",
+      "SOUP_MANIFEST.json": "bb83f281ce11c6d83af3403abdde7f5713b47e8aca2ec51c275f5f4b39866512",
+      "adapter_config.json": "55ae693b44407c17cf7718620559f32f42ef987ee45965ba819ba5dede2584bc",
+      "adapter_model.safetensors": "73bd9e005fbf6484e7a23143765b13ff680a98c3f7a9a05a80173cd0868f0647",
+      "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+      "tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+      "tokenizer_config.json": "8bc4d89c4796269595cb30552eff58cc18880faa684b0b63757304fc78712811"
+    }
+  },
+  "packages": {
+    "blind01_nauta_diff_ota": {
+      "family": "blind_elec12_nauta_diff_ota",
+      "analog_class": "amplifier_ota",
+      "num_devices": 12,
+      "area_bound_um2": 3678.4,
+      "anti_overlap": "6-inverter complementary push-pull Nauta transconductor (Nauta, IEEE JSSC 1992) with diode-connected + cross-coupled inverter CM-stabilizing quad; zero tail current source, zero differential pair, zero cascode stack. Zero hits across all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "f182fa7602962a2706c3459d20fe0fd1cb45258c515520fe1fd89eb1bf1b58e6",
+        "pex_manifest.json": "8cfdefd14f48fc7dd9907d83b694bcb73a3b18537d4a78e79113e317c2c83910",
+        "task.json": "7b9f60529d350608621173b4db8ada500935e32d1553668307f4a68ed20f2667",
+        "tb/ac_nauta.spice": "175dbeaf0ca0ab34f6dd77620f0537a2868685554a3e7fbc02458762a2b91feb"
+      }
+    },
+    "blind02_cherry_hooper_amp": {
+      "family": "blind_elec12_cherry_hooper_amp",
+      "analog_class": "amplifier_ota",
+      "num_devices": 13,
+      "area_bound_um2": 3072.1,
+      "anti_overlap": "Differential Cherry-Hooper broadband amplifier: gm differential input stage cascaded into a shunt-shunt resistive-feedback differential TIA output stage (Cherry & Hooper 1963 / Razavi). Zero Cherry-Hooper topologies across all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "98e5f5fe8a108573537218838be03640cfd28d3364accfe60f67f8de75d62983",
+        "pex_manifest.json": "37b350fffc504a22417ae9a41a2832f2305695025db1e3731931a63d14702c8e",
+        "task.json": "c1efc481884c4350810f67c2a20ed92cce79318c17dbcefcbcbf454f7f5fa077",
+        "tb/ac_ch.spice": "dcb397dd11b09304f196e9d46ee952d70b79bf9d6589e3067afc46db70d52cde"
+      }
+    },
+    "blind03_feedforward_capless_ota": {
+      "family": "blind_elec12_feedforward_capless_ota",
+      "analog_class": "amplifier_ota",
+      "num_devices": 13,
+      "area_bound_um2": 3938.0,
+      "anti_overlap": "Capacitorless feedforward-compensated 2-stage OTA (Thandri & Silva-Martinez, IEEE JSSC 2003): parallel high-speed gm_ff stage creates a LHP zero to achieve >50 deg phase margin with ZERO Miller capacitor and ZERO nulling resistor. Zero hits across all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "26674f320998e715347a5c2ebc8413da2955a425481650bd5f53f9f6f8981344",
+        "pex_manifest.json": "2277d167fe6b567043871cffa921f1a9c901f5b2ea609cb489ddfb7ce810de6c",
+        "task.json": "3a09f1e05d2b50ede82614d445e0f3e01d8c53732e85e52415668bd374562c62",
+        "tb/ac_ol.spice": "fc6e2d93814ac311c43c720a28ed83d226f3574b0345ba73605e14d9028807fa",
+        "tb/dc_fol.spice": "a82d0f91f7ccda7e52c4f73a6b3477ffdd58fd774ecc43bb0a6c6b335d9db626"
+      }
+    },
+    "blind04_traff_current_comp": {
+      "family": "blind_elec12_traff_current_comp",
+      "analog_class": "comparator",
+      "num_devices": 12,
+      "area_bound_um2": 1870.0,
+      "anti_overlap": "Current-mode differential comparator using Traff's complementary source-follower low-impedance feedback input stage (H. Traff, Electronics Letters 1992) + differential current subtractor + inverter slicer. Zero current-mode comparators in all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "77cf41ba8791116c788a0f803aaf9181fdc9012363302464e3e9c6f19a9af0ba",
+        "pex_manifest.json": "53c1d417cbb17fa46ea2cdf1c69acce4aeaedc260ef6dc38ded4f449f729c98f",
+        "task.json": "dd10d67301b23d2677fe499f213acd364ea7ab8aab5cc10fc81ad3513c6bb13f",
+        "tb/tran_traff.spice": "434f2b7689fb48510a7d8fa0e13da757069b07e871fd43e3e6d564b19bf4f901"
+      }
+    },
+    "blind05_bazes_selfbiased_comp": {
+      "family": "blind_elec12_bazes_selfbiased_comp",
+      "analog_class": "comparator",
+      "num_devices": 12,
+      "area_bound_um2": 2728.0,
+      "anti_overlap": "Bazes self-biased fully complementary differential comparator (M. Bazes, IEEE JSSC 1991): complementary NMOS+PMOS differential pairs with negative-feedback self-biased dual tails (zero external bias pin) driving a 3-stage CMOS slicer. Zero Bazes topologies in all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "355a5deddaa3c2dbb8739e53a81dba7dba224734d8353608b1ca80f7d8643f94",
+        "pex_manifest.json": "253ebaa8ecaf6bf799552407401ae82a7742e2770d01ed2ff2b02ccdafb7189b",
+        "task.json": "fa0aa00856c5c628058bf4438a0337be4337e3f3126fa9cfddd2db3ea4c3e768",
+        "tb/tran_bazes.spice": "cdd66c7958687c7c9579535d82f318a609e83ea5ceca2c63f43f3905499f8ff1"
+      }
+    },
+    "blind06_ueno_multivt_vref": {
+      "family": "blind_elec12_ueno_multivt_vref",
+      "analog_class": "bias_reference",
+      "num_devices": 16,
+      "area_bound_um2": 4521.0,
+      "anti_overlap": "Resistorless, BJT-less Multi-Vt (SVT vs LVT) all-CMOS voltage reference (Ueno/Seok IEEE JSSC 2009/2012) generating a supply-independent Vref from threshold-voltage difference (Vth_svt - Vth_lvt) + cascode self-biased loop. Zero multi-Vt resistorless Vref topologies in all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "9bd010df8d6baacca946ecd40f2f5e2ecdde2c155a0c226ab9488cc3206327b4",
+        "pex_manifest.json": "c2470c5177d516ff0358611a713d1b0fca8acb58d3bf97da462b228b97559fdb",
+        "task.json": "c5d6ee6cad3928fd717283124e9f08b55483bf442c95fe172c5f6d7906c3268c",
+        "tb/dc_vref.spice": "e10f9e6d191606168f828b1308ad6bf499576ef814f63e0eee776c4327aa9ec5"
+      }
+    },
+    "blind07_oguey_triode_iref": {
+      "family": "blind_elec12_oguey_triode_iref",
+      "analog_class": "bias_reference",
+      "num_devices": 18,
+      "area_bound_um2": 5508.8,
+      "anti_overlap": "Oguey-Aebischer resistorless CMOS current reference (H. J. Oguey & D. Aebischer, IEEE JSSC 1997) replacing the poly resistor with a self-biased triode-region MOSFET whose gate tracks Vth via a dedicated diode branch. Zero Oguey-Aebischer topologies in all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "fb949307f8dfba570b4ee173e34f989353c0e358cb31dbfb63050dd49f081443",
+        "pex_manifest.json": "b4ece49d02f8dbfe2d74f27b0b2afd4f72611a67945e99b8fc4399ebf2e35fe7",
+        "task.json": "0394985734d8a7994d75438cf583f7bcf5eec78fb125cd7e8d99bf8d48b4a7b8",
+        "tb/dc_oguey.spice": "37e45674d1a45d7234302fcde7563ed3d88c5a23a22cc69574c3f3414c580900"
+      }
+    },
+    "blind08_rc_phase_shift_osc": {
+      "family": "blind_elec12_rc_phase_shift_osc",
+      "analog_class": "oscillator_timing",
+      "num_devices": 18,
+      "area_bound_um2": 15587.9,
+      "anti_overlap": "3-section poly-R / MIM-C phase-shift CMOS sinusoidal oscillator using a self-biased cascoded high-gain inverting CMOS sustaining amplifier + 3-section low-pass RC 180-deg phase-shift ladder + output buffer. Zero RC phase-shift oscillators in all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "98d531b6d1cf3fe761a6356d12b529e3ce86628b31de7fb51d939730aff26ab6",
+        "pex_manifest.json": "f2d53e98048254471516ca6362ae2efdcbb408928cedd8beb433fb8be929b754",
+        "task.json": "29d5ef8c3be10ea3929097fc805f6f16d8105ec3be901f7c194620f56b5e3060",
+        "tb/tran_rcosc.spice": "ed5833e69f30d3c4f930ccd5e95c5907575131002150b544ca1a661605126ce0"
+      }
+    },
+    "blind09_thyristor_delay_osc": {
+      "family": "blind_elec12_thyristor_delay_osc",
+      "analog_class": "oscillator_timing",
+      "num_devices": 20,
+      "area_bound_um2": 2728.0,
+      "anti_overlap": "3-stage CMOS thyristor (p-n-p-n cross-coupled regenerative latch) delay-element timing oscillator (G. Kim et al., IEEE JSSC 1996) with current-starved discharge trigger and monotonic VCTRL tuning. Structurally distinct from inverter ring VCOs, Maneatis VCOs, LC VCOs, and relaxation oscillators; zero thyristor oscillators across all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "f31884caaf4f069d0763ef79b89a9f885154eb84850fa7cfb450b236f1354195",
+        "pex_manifest.json": "cdaa871c5ab2825b0a7ffd420e5309c522925b213abf1ef75abe5e3a1580805a",
+        "task.json": "3fdde2604eb3b0c0aabc5510fa4632004b21b1742633af57e0b8bcf3a9eb5907",
+        "tb/tran_thy.spice": "fa2c43e0cc0e7c689617f15b68af0e5d5aaebe16f4c43265c610641d96d8accc"
+      }
+    },
+    "blind10_ccii_current_conveyor": {
+      "family": "blind_elec12_ccii_current_conveyor",
+      "analog_class": "matched_precision",
+      "num_devices": 11,
+      "area_bound_um2": 9130.0,
+      "anti_overlap": "Precision CMOS Second-Generation Current Conveyor (CCII+, Sedra & Smith 1970) enforcing V_X = V_Y and I_Z = +I_X via a voltage-following OTA coupled to ABBA common-centroid matched X->Z current-conveying mirrors. Zero current conveyors across all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "e4fe3bdefceaaa648f2617e0e0276a3b1491b3ad05c987b5852a6d28f51edee8",
+        "pex_manifest.json": "8d91f8425ac91734fbd7789736fad75882d7beacf9d97ecbd97cbbfb14178995",
+        "task.json": "c85e8def9c0414cb5518d320be0bf9ef739e4bc176502015e98a023ae4d8a894",
+        "tb/dc_ccii.spice": "b3219b3f7efd47c82c1abd908afb64993c327943bb2a9267c856a51f9a3d8a08"
+      }
+    },
+    "blind11_krummenacher_lin_ota": {
+      "family": "blind_elec12_krummenacher_lin_ota",
+      "analog_class": "matched_precision",
+      "num_devices": 9,
+      "area_bound_um2": 4334.0,
+      "anti_overlap": "Krummenacher-Joehl linearized CMOS transconductor (IEEE JSSC 1988): matched input diff pair source-degenerated by cross-coupled triode-region MOSFETs bridging dual matched tail sinks for wide linear Gm range. Zero Krummenacher-Joehl topologies in all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "4c35fd9da8b6cdc2d029fb93f58afad2a77f762a13fc7842126c8ae0e030137c",
+        "pex_manifest.json": "cad7eaf957514096943127f63b034ba13ae85ee351aed105027ea24541430531",
+        "task.json": "eb5f6e68be62e12e0850aef5883a897295493a36130de06ff9e6a0ff95e51bf7",
+        "tb/dc_ac_kj.spice": "1e3b5018269511e66f935d2c53125f2121732643bb075a52c5736602da2e06fa"
+      }
+    },
+    "blind12_triode_quad_multiplier": {
+      "family": "blind_elec12_triode_quad_multiplier",
+      "analog_class": "matched_precision",
+      "num_devices": 10,
+      "area_bound_um2": 2811.6,
+      "anti_overlap": "Four-quadrant triode-quad CMOS analog multiplier (Song & Kim JSSC 1990 / Han & Sanchez-Sinencio TCAS-II 1998): 4 matched deep-triode MOSFETs whose drains are voltage-clamped by 4 matched source-follower cascode FETs summing into resistive differential loads; exact cancellation of Vth and quadratic terms without a stacked Gilbert tail. Zero hits across all 410 train/eval families.",
+      "files_sha256": {
+        "netlist.spice": "15e86d0ba131fc9b9e2fb3e3f9eaed80f736d9272c094741e07c0da81d86df26",
+        "pex_manifest.json": "fcdd5feef0016620c84ecbc065a817b6203617cf75f2f346df65a1ea188bad12",
+        "task.json": "12ec20d26acb018a4ce702bd5c30d4761c75412e933092dcf429bc03d3fcafd2",
+        "tb/dc_mult4q.spice": "c92d56725e714961d7654ffd0e8a51ea1c709aa8188fa331aee2e1a284db1f21"
+      }
+    }
+  }
+}

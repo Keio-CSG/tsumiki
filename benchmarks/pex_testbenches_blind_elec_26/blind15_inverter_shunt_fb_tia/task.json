@@ -1,0 +1,177 @@
+{
+  "id": "blind15_inverter_shunt_fb_tia",
+  "tier": "T4",
+  "family": "blind_elec30_inverter_shunt_fb_tia",
+  "variant": 0,
+  "seed": 2026121315,
+  "generator_version": "blind_elec30_new18_v1",
+  "subckt": "TOP",
+  "ports": [
+    "IIN",
+    "VOUT",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_1n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N1",
+        "IIN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 10.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_1p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N1",
+        "IIN",
+        "VDD",
+        "VDD"
+      ],
+      "w": 24.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XR_f1",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "IIN",
+        "N_RFM",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_f2",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "N_RFM",
+        "N1",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 6.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_2n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N2",
+        "N1",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_2p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N2",
+        "N1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 15.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XR_2fb",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "N1",
+        "N2",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 16.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_3n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VOUT",
+        "N2",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_3p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "VOUT",
+        "N2",
+        "VDD",
+        "VDD"
+      ],
+      "w": 15.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XR_3fb",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "N2",
+        "VOUT",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 14.0,
+      "nf": 1,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP IIN VOUT VDD VSS\nXM_1n N1 IIN VSS VSS sky130_fd_pr__nfet_01v8 w=40.0 l=0.5 nf=4 m=1\nXM_1p N1 IIN VDD VDD sky130_fd_pr__pfet_01v8 w=96.0 l=0.5 nf=4 m=1\nXR_f1 IIN N_RFM VSS sky130_fd_pr__res_high_po_0p69 l=6.0\nXR_f2 N_RFM N1 VSS sky130_fd_pr__res_high_po_0p69 l=6.0\nXM_2n N2 N1 VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=0.5 nf=4 m=1\nXM_2p N2 N1 VDD VDD sky130_fd_pr__pfet_01v8 w=60.0 l=0.5 nf=4 m=1\nXR_2fb N1 N2 VSS sky130_fd_pr__res_high_po_0p69 l=16.0\nXM_3n VOUT N2 VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=0.5 nf=4 m=1\nXM_3p VOUT N2 VDD VDD sky130_fd_pr__pfet_01v8 w=60.0 l=0.5 nf=4 m=1\nXR_3fb N2 VOUT VSS sky130_fd_pr__res_high_po_0p69 l=14.0\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 5081.6,
+  "area_ratio_limit": 1.5,
+  "description": "Self-biased complementary CMOS inverter shunt-feedback optical/LiDAR transimpedance amplifier (TIA) with poly feedback resistor and cascaded complementary post-amplifier buffer."
+}

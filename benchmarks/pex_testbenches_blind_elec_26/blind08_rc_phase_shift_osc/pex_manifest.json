@@ -1,0 +1,26 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_rc_phaseshift",
+      "tb": "tb/tran_rcosc.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "vpp_V",
+          "unit": "V",
+          "min": 1.4
+        },
+        {
+          "name": "f_osc_Hz",
+          "unit": "Hz",
+          "min": 15000000.0,
+          "max": 350000000.0
+        }
+      ]
+    }
+  ]
+}

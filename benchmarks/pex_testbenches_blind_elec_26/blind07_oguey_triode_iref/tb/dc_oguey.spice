@@ -1,0 +1,34 @@
+Oguey-Aebischer resistorless current reference Iout, line reg, Rout TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VO IOUT 0 1.0
+XDUT IOUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+alter VA = 1.5
+op
+alter VA = 2.0
+op
+alter VA = 1.8
+alter VO = 0.7
+op
+alter VO = 1.4
+op
+let iout_1p8 = abs(op1.i(VO))
+let iout_1p5 = abs(op2.i(VO))
+let iout_2p0 = abs(op3.i(VO))
+let iout_vlo = abs(op4.i(VO))
+let iout_vhi = abs(op5.i(VO))
+let line_reg_pct_V = abs(iout_2p0 - iout_1p5) / max(iout_1p8, 1e-12) / 0.5 * 100.0
+let rout_ohm = 0.7 / max(abs(iout_vhi - iout_vlo), 1e-13)
+echo RESULT iout_1p8 = $&iout_1p8
+echo RESULT line_reg_pct_V = $&line_reg_pct_V
+echo RESULT rout_ohm = $&rout_ohm
+quit
+.endc
+.end

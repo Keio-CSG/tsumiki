@@ -1,0 +1,16 @@
+.subckt TOP SPAD_K EVT_OUT VDD VSS
+XR_bal SPAD_K VSS VSS sky130_fd_pr__res_high_po_0p69 l=16.0
+XM_s1n N_S1 SPAD_K VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=0.5 nf=4 m=1
+XM_s1p N_S1 SPAD_K VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1
+XM_s2n EVT_OUT N_S1 VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1
+XM_s2p EVT_OUT N_S1 VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=0.5 nf=2 m=1
+XM_q_en N_QMID N_DLY VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_q_pu SPAD_K N_S1 N_QMID VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XR_ho EVT_OUT N_RC VSS sky130_fd_pr__res_high_po_0p69 l=20.0
+XC_ho N_RC VSS sky130_fd_pr__cap_mim_m3_1 w=12.0 l=12.0 m=1
+XM_d1n N_DLYB N_RC VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1
+XM_d1p N_DLYB N_RC VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=0.5 nf=2 m=1
+XM_d2n N_DLY N_DLYB VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1
+XM_d2p N_DLY N_DLYB VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=0.5 nf=2 m=1
+XM_rst SPAD_K N_DLY VSS VSS sky130_fd_pr__nfet_01v8 w=40.0 l=0.5 nf=4 m=1
+.ends TOP

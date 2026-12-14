@@ -1,0 +1,41 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "ac_dc_diamond",
+      "tb": "tb/ac_dc_diamond.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "dc_gain_VV",
+          "unit": "V/V",
+          "min": 0.6,
+          "max": 1.05
+        },
+        {
+          "name": "v_offset_V",
+          "unit": "V",
+          "max": 0.12
+        },
+        {
+          "name": "bw_3db_Hz",
+          "unit": "Hz",
+          "min": 40000000.0
+        },
+        {
+          "name": "droop_sink_V",
+          "unit": "V",
+          "max": 0.12
+        },
+        {
+          "name": "droop_src_V",
+          "unit": "V",
+          "max": 0.12
+        }
+      ]
+    }
+  ]
+}

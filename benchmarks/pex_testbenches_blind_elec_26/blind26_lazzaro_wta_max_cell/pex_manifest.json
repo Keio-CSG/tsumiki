@@ -1,0 +1,40 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_wta",
+      "tb": "tb/dc_wta.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "v_a_win_V",
+          "unit": "V",
+          "min": 1.6
+        },
+        {
+          "name": "v_b_lose_V",
+          "unit": "V",
+          "max": 0.2
+        },
+        {
+          "name": "v_b_win_V",
+          "unit": "V",
+          "min": 1.6
+        },
+        {
+          "name": "v_a_lose_V",
+          "unit": "V",
+          "max": 0.2
+        },
+        {
+          "name": "v_diff_3uA_V",
+          "unit": "V",
+          "min": 1.2
+        }
+      ]
+    }
+  ]
+}

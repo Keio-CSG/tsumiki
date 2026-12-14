@@ -1,0 +1,31 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_oguey_iref",
+      "tb": "tb/dc_oguey.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "iout_1p8",
+          "unit": "A",
+          "min": 1e-06,
+          "max": 8e-05
+        },
+        {
+          "name": "line_reg_pct_V",
+          "unit": "pct/V",
+          "max": 25.0
+        },
+        {
+          "name": "rout_ohm",
+          "unit": "Ohm",
+          "min": 500000.0
+        }
+      ]
+    }
+  ]
+}

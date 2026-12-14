@@ -1,0 +1,15 @@
+.subckt TOP IOUT VDD VSS
+XM_p2 N_P2 N_P2 VDD VDD sky130_fd_pr__pfet_01v8_lvt w=48.0 l=2.5 nf=4 m=1
+XM_p1 N_P1 N_P2 VDD VDD sky130_fd_pr__pfet_01v8_lvt w=48.0 l=2.5 nf=4 m=1
+XM_n1 N_P1 N_TOP VSS VSS sky130_fd_pr__nfet_01v8_lvt w=32.0 l=1.0 nf=4 m=1
+XM_n2 N_P2 N_P1 N_TOP VSS sky130_fd_pr__nfet_01v8_lvt w=32.0 l=1.0 nf=4 m=1
+XR_ref1 N_TOP N_RM VSS sky130_fd_pr__res_high_po_0p69 l=11.0
+XR_ref2 N_RM VSS VSS sky130_fd_pr__res_high_po_0p69 l=11.0
+XM_st1 N_ST VSS VDD VDD sky130_fd_pr__pfet_01v8 w=2.0 l=6.0 nf=2 m=1
+XM_st2 N_ST N_TOP VSS VSS sky130_fd_pr__nfet_01v8_lvt w=16.0 l=0.5 nf=2 m=1
+XM_st3 VDD N_ST N_TOP VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1
+XM_out1 N_DRN N_TOP VSS VSS sky130_fd_pr__nfet_01v8_lvt w=32.0 l=1.0 nf=4 m=1
+XM_ocas IOUT N_GB N_DRN VSS sky130_fd_pr__nfet_01v8 w=32.0 l=1.0 nf=4 m=1
+XM_auxn N_GB N_DRN VSS VSS sky130_fd_pr__nfet_01v8_lvt w=12.0 l=1.0 nf=2 m=1
+XM_auxp N_GB N_P2 VDD VDD sky130_fd_pr__pfet_01v8_lvt w=8.0 l=1.5 nf=2 m=1
+.ends TOP

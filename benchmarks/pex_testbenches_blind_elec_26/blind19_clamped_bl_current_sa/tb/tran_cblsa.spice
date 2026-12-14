@@ -1,0 +1,36 @@
+Blalock-Jaeger clamped-bitline current sense amp +/-40uA current sensing TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VSAE SAE 0 pulse(0 1.8 5n 0.2n 0.2n 10n 20n)
+* Bitline parasitic capacitances (typical CIM/SRAM 0.5pF bitlines)
+CBLP BLP VSS 0.5p
+CBLN BLN VSS 0.5p
+* Bitline pull-down read currents from CIM/SRAM cells (sinking from BL to VSS):
+* Cycle 1 (0..19n): I_BLN=60u > I_BLP=10u -> BLN drops slightly faster -> OUTN snaps to 0V, OUTP=VDD (vdiff > +1.4V)
+* Cycle 2 (19.5..40n): I_BLP=60u > I_BLN=10u -> BLP drops slightly faster -> OUTP snaps to 0V, OUTN=VDD (vdiff < -1.4V)
+IBLP BLP VSS pwl(0 10u 19n 10u 19.5n 60u 40n 60u)
+IBLN BLN VSS pwl(0 60u 19n 60u 19.5n 10u 40n 10u)
+CLP OUTP VSS 30f
+CLN OUTN VSS 30f
+XDUT BLP BLN SAE OUTP OUTN VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.05n 40n uic
+let vdiff = v(OUTP) - v(OUTN)
+let bldiff = abs(v(BLP) - v(BLN))
+meas tran vdiff_pos_V find vdiff at=14n
+meas tran vdiff_neg_V find vdiff at=34n
+meas tran bl_delta_V find bldiff at=10n
+meas tran t_cross when vdiff=0.9 rise=1 td=5n
+let t_sense_ns = (t_cross - 5n) * 1e9
+echo RESULT vdiff_pos_V = $&vdiff_pos_V
+echo RESULT vdiff_neg_V = $&vdiff_neg_V
+echo RESULT bl_delta_V = $&bl_delta_V
+echo RESULT t_sense_ns = $&t_sense_ns
+quit
+.endc
+.end

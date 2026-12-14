@@ -1,0 +1,34 @@
+Gyrator-C active-inductor bandpass resonator peaking, selectivity, current tuning TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+ICTRL VDD ICTRL 30u
+VIN VIN 0 dc 0.55 ac 1.0
+XDUT VIN VOUT ICTRL VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+ac dec 80 100k 2G
+let g_db = db(v(VOUT))
+let g_dc = g_db[0]
+meas ac g_pk max g_db from=5Meg to=800Meg
+meas ac f_peak_lo when g_db=g_pk
+let peaking_over_dc_dB = g_pk - g_dc
+meas ac g_hi find g_db at=1.5G
+let high_rej_dB = g_pk - g_hi
+echo RESULT f_peak_lo = $&f_peak_lo
+echo RESULT peaking_over_dc_dB = $&peaking_over_dc_dB
+echo RESULT high_rej_dB = $&high_rej_dB
+alter ICTRL = 90u
+ac dec 80 100k 2G
+let g_db2 = db(v(VOUT))
+meas ac g_pk2 max g_db2 from=5Meg to=800Meg
+meas ac f_peak_hi when g_db2=g_pk2
+let f_tune_ratio = f_peak_hi / max(ac1.f_peak_lo, 1.0)
+echo RESULT f_peak_hi = $&f_peak_hi
+echo RESULT f_tune_ratio = $&f_tune_ratio
+quit
+.endc
+.end

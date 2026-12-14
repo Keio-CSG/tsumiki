@@ -1,0 +1,30 @@
+Traff CMOS current comparator +/-10uA differential step response TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IP VDD IIN_P PWL(0 30u 20n 30u 20.5n 20u 45n 20u 45.5n 30u 70n 30u)
+IN VDD IIN_N PWL(0 20u 20n 20u 20.5n 30u 45n 30u 45.5n 20u 70n 20u)
+CL OUT VSS 20f
+XDUT IIN_P IIN_N OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.05n 70n
+meas tran v_hi1 find v(OUT) at=18n
+meas tran v_lo find v(OUT) at=42n
+meas tran v_hi2 find v(OUT) at=68n
+meas tran t_hl when v(OUT)=0.9 fall=1 td=20n
+meas tran t_lh when v(OUT)=0.9 rise=1 td=45n
+let t_prop_hl_s = t_hl - 20.25n
+let t_prop_lh_s = t_lh - 45.25n
+let voh_V = min(v_hi1, v_hi2)
+let vol_V = v_lo
+echo RESULT voh_V = $&voh_V
+echo RESULT vol_V = $&vol_V
+echo RESULT t_prop_hl_s = $&t_prop_hl_s
+echo RESULT t_prop_lh_s = $&t_prop_lh_s
+quit
+.endc
+.end

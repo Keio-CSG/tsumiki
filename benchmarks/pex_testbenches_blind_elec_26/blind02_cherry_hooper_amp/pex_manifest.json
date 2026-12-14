@@ -1,0 +1,36 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "ac_broadband_ch",
+      "tb": "tb/ac_ch.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "mid_gain_dB",
+          "unit": "dB",
+          "min": 14.0
+        },
+        {
+          "name": "bw_3db_Hz",
+          "unit": "Hz",
+          "min": 200000000.0
+        },
+        {
+          "name": "vdiff_offset_V",
+          "unit": "V",
+          "max": 0.03
+        },
+        {
+          "name": "vcm_out_V",
+          "unit": "V",
+          "min": 0.8,
+          "max": 1.65
+        }
+      ]
+    }
+  ]
+}

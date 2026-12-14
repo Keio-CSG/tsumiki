@@ -1,0 +1,229 @@
+{
+  "id": "blind12_triode_quad_multiplier",
+  "tier": "T4",
+  "family": "blind_elec12_triode_quad_multiplier",
+  "variant": 0,
+  "seed": 2026121212,
+  "generator_version": "blind_elec12_v1",
+  "subckt": "TOP",
+  "ports": [
+    "VXP",
+    "VXN",
+    "VYP",
+    "VYN",
+    "OUTP",
+    "OUTN",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_q1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "NP1",
+        "VXP",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_q2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "NP2",
+        "VXN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_q3",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "NN1",
+        "VXP",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_q4",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "NN2",
+        "VXN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_c1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "VYP",
+        "NP1",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_c2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "VYN",
+        "NP2",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_c3",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "VYN",
+        "NN1",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_c4",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "VYP",
+        "NN2",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XR_p",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "VDD",
+        "OUTP",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 10.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_n",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "VDD",
+        "OUTN",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 10.0,
+      "nf": 1,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP VXP VXN VYP VYN OUTP OUTN VDD VSS\nXM_q1 NP1 VXP VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1\nXM_q2 NP2 VXN VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1\nXM_q3 NN1 VXP VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1\nXM_q4 NN2 VXN VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1\nXM_c1 OUTP VYP NP1 VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=1\nXM_c2 OUTP VYN NP2 VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=1\nXM_c3 OUTN VYN NN1 VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=1\nXM_c4 OUTN VYP NN2 VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=1\nXR_p VDD OUTP VSS sky130_fd_pr__res_high_po_0p69 l=10.0\nXR_n VDD OUTN VSS sky130_fd_pr__res_high_po_0p69 l=10.0\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "VYP",
+          "kind": "nfet",
+          "drain": "OUTP"
+        },
+        "b": {
+          "gate": "VYN",
+          "kind": "nfet",
+          "drain": "OUTN"
+        },
+        "nets": [
+          [
+            "VYP",
+            "VYN"
+          ]
+        ],
+        "route_mirror": false,
+        "route_balance": true,
+        "route_tolerance": 0.25
+      }
+    ],
+    "matching_groups": [
+      {
+        "id": "mult_triode_vxp_cc",
+        "members": [
+          {
+            "kind": "nfet",
+            "gate": "VXP",
+            "drain": "NP1",
+            "w_um": 2.0,
+            "l_um": 2.0
+          },
+          {
+            "kind": "nfet",
+            "gate": "VXP",
+            "drain": "NN1",
+            "w_um": 2.0,
+            "l_um": 2.0
+          }
+        ],
+        "common_centroid": true,
+        "centroid_tolerance_um": 0.005,
+        "same_orientation": true,
+        "check_second_moment": false
+      }
+    ],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 2811.6,
+  "area_ratio_limit": 1.5,
+  "description": "Four-quadrant triode-quad CMOS analog multiplier with ABBA common-centroid matched triode multiplier FETs, matched source-follower Y-clamping cascode quad, and matched poly resistive loads."
+}

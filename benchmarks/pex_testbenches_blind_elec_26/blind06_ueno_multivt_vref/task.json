@@ -1,0 +1,285 @@
+{
+  "id": "blind06_ueno_multivt_vref",
+  "tier": "T4",
+  "family": "blind_elec12_ueno_multivt_vref",
+  "variant": 0,
+  "seed": 2026121206,
+  "generator_version": "blind_elec12_v1",
+  "subckt": "TOP",
+  "ports": [
+    "VREF",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_p1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "P1",
+        "PG",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_p2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "P2",
+        "PG",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_p3",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "P3",
+        "PG",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pc1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "nets": [
+        "NG",
+        "PCG",
+        "P1",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pc2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "nets": [
+        "PG",
+        "PCG",
+        "P2",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pc3",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "nets": [
+        "VREF",
+        "PCG",
+        "P3",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pb",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "nets": [
+        "PCG",
+        "PCG",
+        "VDD",
+        "VDD"
+      ],
+      "w": 1.0,
+      "l": 3.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_nb",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "PCG",
+        "NG",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.0,
+      "l": 2.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_n1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "NG",
+        "NG",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_n2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8_lvt",
+      "nets": [
+        "PG",
+        "NG",
+        "NS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_n3",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8_lvt",
+      "nets": [
+        "NS",
+        "NG",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.0,
+      "l": 2.5,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_su_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "SU",
+        "VSS",
+        "VDD",
+        "VDD"
+      ],
+      "w": 0.5,
+      "l": 8.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_su_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8_lvt",
+      "nets": [
+        "SU",
+        "NG",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_su_inj",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "PG",
+        "SU",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.0,
+      "l": 2.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_ref_top",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VREF",
+        "VREF",
+        "NRM",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_ref_bot",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8_lvt",
+      "nets": [
+        "NRM",
+        "NRM",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP VREF VDD VSS\nXM_p1 P1 PG VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=2.0 nf=2 m=1\nXM_p2 P2 PG VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=2.0 nf=2 m=1\nXM_p3 P3 PG VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=2.0 nf=2 m=1\nXM_pc1 NG PCG P1 VDD sky130_fd_pr__pfet_01v8_lvt w=8.0 l=1.0 nf=2 m=1\nXM_pc2 PG PCG P2 VDD sky130_fd_pr__pfet_01v8_lvt w=8.0 l=1.0 nf=2 m=1\nXM_pc3 VREF PCG P3 VDD sky130_fd_pr__pfet_01v8_lvt w=8.0 l=1.0 nf=2 m=1\nXM_pb PCG PCG VDD VDD sky130_fd_pr__pfet_01v8_lvt w=1.0 l=3.0 nf=1 m=1\nXM_nb PCG NG VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=2.0 nf=1 m=1\nXM_n1 NG NG VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1\nXM_n2 PG NG NS VSS sky130_fd_pr__nfet_01v8_lvt w=8.0 l=1.0 nf=2 m=1\nXM_n3 NS NG VSS VSS sky130_fd_pr__nfet_01v8_lvt w=1.0 l=2.5 nf=1 m=1\nXM_su_p SU VSS VDD VDD sky130_fd_pr__pfet_01v8 w=0.5 l=8.0 nf=1 m=1\nXM_su_n SU NG VSS VSS sky130_fd_pr__nfet_01v8_lvt w=16.0 l=0.5 nf=4 m=1\nXM_su_inj PG SU VSS VSS sky130_fd_pr__nfet_01v8 w=1.0 l=2.0 nf=1 m=1\nXM_ref_top VREF VREF NRM VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_ref_bot NRM NRM VSS VSS sky130_fd_pr__nfet_01v8_lvt w=8.0 l=1.0 nf=2 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "PG",
+          "kind": "pfet",
+          "drain": "P1"
+        },
+        "b": {
+          "gate": "PG",
+          "kind": "pfet",
+          "drain": "P2"
+        },
+        "nets": [],
+        "route_mirror": false
+      }
+    ],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 4521.0,
+  "area_ratio_limit": 1.5,
+  "description": "Multi-Vt (SVT/LVT) resistorless all-CMOS voltage reference combining standard-Vt and low-Vt MOSFETs in a self-biased cascode delta-Vth loop with startup for low line sensitivity."
+}

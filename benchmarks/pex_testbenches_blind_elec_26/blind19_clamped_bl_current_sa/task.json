@@ -1,0 +1,236 @@
+{
+  "id": "blind19_clamped_bl_current_sa",
+  "tier": "T4",
+  "family": "blind_elec30_clamped_bl_current_sa",
+  "variant": 0,
+  "seed": 2026121319,
+  "generator_version": "blind_elec30_new18_v1",
+  "subckt": "TOP",
+  "ports": [
+    "BLP",
+    "BLN",
+    "SAE",
+    "OUTP",
+    "OUTN",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_eq_bl",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "BLP",
+        "SAE",
+        "BLN",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pbl_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "BLP",
+        "SAE",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_pbl_n",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "BLN",
+        "SAE",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_pc_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTP",
+        "SAE",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_pc_n",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTN",
+        "SAE",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_eq_o",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTP",
+        "SAE",
+        "OUTN",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_ln1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "OUTN",
+        "BLP",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_ln2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "OUTP",
+        "BLN",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_lp1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTP",
+        "OUTN",
+        "VDD",
+        "VDD"
+      ],
+      "w": 10.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_lp2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTN",
+        "OUTP",
+        "VDD",
+        "VDD"
+      ],
+      "w": 10.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_ft1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "BLP",
+        "SAE",
+        "VSS",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_ft2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "BLN",
+        "SAE",
+        "VSS",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP BLP BLN SAE OUTP OUTN VDD VSS\nXM_eq_bl BLP SAE BLN VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1\nXM_pbl_p BLP SAE VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_pbl_n BLN SAE VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_pc_p OUTP SAE VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_pc_n OUTN SAE VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_eq_o OUTP SAE OUTN VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1\nXM_ln1 OUTP OUTN BLP VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_ln2 OUTN OUTP BLN VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_lp1 OUTP OUTN VDD VDD sky130_fd_pr__pfet_01v8 w=40.0 l=0.5 nf=4 m=1\nXM_lp2 OUTN OUTP VDD VDD sky130_fd_pr__pfet_01v8 w=40.0 l=0.5 nf=4 m=1\nXM_ft1 BLP SAE VSS VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_ft2 BLN SAE VSS VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "OUTN",
+          "kind": "nfet",
+          "drain": "OUTP"
+        },
+        "b": {
+          "gate": "OUTP",
+          "kind": "nfet",
+          "drain": "OUTN"
+        },
+        "nets": [
+          [
+            "BLP",
+            "BLN"
+          ]
+        ],
+        "route_mirror": false,
+        "route_balance": true,
+        "route_tolerance": 0.25
+      }
+    ],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 5280.0,
+  "area_ratio_limit": 1.5,
+  "description": "Clamped-bitline current-mode CIM/SRAM sense amplifier holding bitlines at low voltage swing while rapidly resolving small differential read currents into rail-to-rail outputs."
+}

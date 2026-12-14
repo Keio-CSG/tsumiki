@@ -1,0 +1,35 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_miyahara",
+      "tb": "tb/tran_miyahara.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "vreset_diff_V",
+          "unit": "V",
+          "max": 0.05
+        },
+        {
+          "name": "vdiff_pos_V",
+          "unit": "V",
+          "min": 1.4
+        },
+        {
+          "name": "vdiff_neg_V",
+          "unit": "V",
+          "max": -1.4
+        },
+        {
+          "name": "t_dec_ns",
+          "unit": "ns",
+          "max": 5.0
+        }
+      ]
+    }
+  ]
+}

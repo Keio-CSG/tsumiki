@@ -1,0 +1,23 @@
+3-Section RC Phase-Shift CMOS Oscillator startup & frequency TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 PWL(0 0 1n 1.8 400n 1.8)
+CL OUT VSS 20f
+XDUT OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.1n 400n uic
+meas tran v_max max v(OUT) from=200n to=400n
+meas tran v_min min v(OUT) from=200n to=400n
+let vpp_V = v_max - v_min
+meas tran t1 when v(OUT)=0.9 rise=1 td=220n
+meas tran t4 when v(OUT)=0.9 rise=4 td=220n
+let f_osc_Hz = 3.0 / max(t4 - t1, 1e-12)
+echo RESULT vpp_V = $&vpp_V
+echo RESULT f_osc_Hz = $&f_osc_Hz
+quit
+.endc
+.end

@@ -1,0 +1,179 @@
+{
+  "id": "blind20_peaking_current_source",
+  "tier": "T4",
+  "family": "blind_elec30_peaking_current_source",
+  "variant": 0,
+  "seed": 2026121320,
+  "generator_version": "blind_elec30_new18_v1",
+  "subckt": "TOP",
+  "ports": [
+    "IIN",
+    "IOUT",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_D1",
+        "IIN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XR_pk1",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "IIN",
+        "N_R1",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 3.5,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_pk2",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "N_R1",
+        "N_D1",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 3.5,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_S2",
+        "N_D1",
+        "VSS",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 2.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_cas",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IOUT",
+        "N_VC",
+        "N_S2",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_b1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_B1",
+        "N_D1",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pb1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_B1",
+        "N_B1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pb2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_VC",
+        "N_B1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_cb1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_VC",
+        "N_VC",
+        "N_CS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_cb2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_CS",
+        "N_CS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP IIN IOUT VDD VSS\nXM_1 N_D1 IIN VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=2.0 nf=2 m=1\nXR_pk1 IIN N_R1 VSS sky130_fd_pr__res_high_po_0p69 l=3.5\nXR_pk2 N_R1 N_D1 VSS sky130_fd_pr__res_high_po_0p69 l=3.5\nXM_2 N_S2 N_D1 VSS VSS sky130_fd_pr__nfet_01v8 w=32.0 l=2.0 nf=4 m=1\nXM_cas IOUT N_VC N_S2 VSS sky130_fd_pr__nfet_01v8 w=32.0 l=1.0 nf=4 m=1\nXM_b1 N_B1 N_D1 VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=2.0 nf=2 m=1\nXM_pb1 N_B1 N_B1 VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.5 nf=2 m=1\nXM_pb2 N_VC N_B1 VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.5 nf=2 m=1\nXM_cb1 N_VC N_VC N_CS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1\nXM_cb2 N_CS N_CS VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 5166.3,
+  "area_ratio_limit": 1.5,
+  "description": "CMOS peaking (Nagata/Widlar) supply-stabilized current source with resistive-degenerated mirror peaking transfer and high-output-impedance cascode output leg."
+}

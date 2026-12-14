@@ -1,0 +1,32 @@
+Bazes self-biased comparator +/-15mV overdrive at two common-modes TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VIP INP 0 PWL(0 0.9075 15n 0.9075 15.2n 0.8925 35n 0.8925 35.2n 0.9075 55n 0.9075 55.2n 1.1425 75n 1.1425 75.2n 1.1575 95n 1.1575)
+VIN INN 0 PWL(0 0.8925 15n 0.8925 15.2n 0.9075 35n 0.9075 35.2n 0.8925 55n 0.8925 55.2n 1.1575 75n 1.1575 75.2n 1.1425 95n 1.1425)
+CL OUT VSS 20f
+XDUT INP INN OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.05n 95n
+meas tran v_hi_mid find v(OUT) at=14n
+meas tran v_lo_mid find v(OUT) at=34n
+meas tran v_hi_mid2 find v(OUT) at=54n
+meas tran v_lo_hi find v(OUT) at=74n
+meas tran v_hi_hi find v(OUT) at=94n
+meas tran t_hl when v(OUT)=0.9 fall=1 td=15n
+meas tran t_lh when v(OUT)=0.9 rise=1 td=35n
+let t_prop_hl_s = t_hl - 15.1n
+let t_prop_lh_s = t_lh - 35.1n
+let voh_min_V = min(v_hi_mid, min(v_hi_mid2, v_hi_hi))
+let vol_max_V = max(v_lo_mid, v_lo_hi)
+echo RESULT voh_min_V = $&voh_min_V
+echo RESULT vol_max_V = $&vol_max_V
+echo RESULT t_prop_hl_s = $&t_prop_hl_s
+echo RESULT t_prop_lh_s = $&t_prop_lh_s
+quit
+.endc
+.end

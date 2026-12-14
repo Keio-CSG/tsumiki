@@ -1,0 +1,33 @@
+Inverter shunt-feedback TIA transimpedance gain, BW, Zin, DC bias TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IIN VSS IIN dc 0 ac 1.0
+CPD IIN VSS 100f
+CL VOUT VSS 100f
+XDUT IIN VOUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+let vout_dc_V = v(VOUT)
+let vin_dc_V = v(IIN)
+let idd_A = abs(i(VA))
+echo RESULT vout_dc_V = $&vout_dc_V
+echo RESULT vin_dc_V = $&vin_dc_V
+echo RESULT idd_A = $&idd_A
+ac dec 50 10k 5G
+let zt_mag = mag(v(VOUT))
+let zt_db = 20 * log10(zt_mag)
+let zt_mid_dBohm = zt_db[0]
+let targ = zt_mid_dBohm - 3.0
+meas ac bw_3db_Hz when zt_db=targ fall=1
+let zin_ohm = mag(v(IIN))[0]
+echo RESULT zt_mid_dBohm = $&zt_mid_dBohm
+echo RESULT bw_3db_Hz = $&bw_3db_Hz
+echo RESULT zin_ohm = $&zin_ohm
+quit
+.endc
+.end

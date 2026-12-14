@@ -1,0 +1,338 @@
+{
+  "schema": "tsumiki.blind_elec30.preregistered_freeze_manifest.v1",
+  "freeze_utc": "2026-12-13T00:03:57.344753+00:00",
+  "strictly_blind_protocol": "FROZEN BEFORE ANY MODEL OR BASELINE EVALUATION RUN ON blind13..blind30 (AND BEFORE 9B EVALUATION ON ALL 30). Original Blind-Elec-12 (blind01..blind12) remains 100% untouched; no circuit netlist, testbench, electrical spec, area bound, prompt template, compiler, verifier, SA-L3 script, or model checkpoint may be modified after freeze_utc.",
+  "benchmark_summary": {
+    "new_tasks": 18,
+    "existing_blind_elec12_tasks": 12,
+    "combined_total_tasks": 30,
+    "new18_classes": {
+      "amplifier_ota": 4,
+      "comparator": 3,
+      "bias_reference": 3,
+      "oscillator_timing": 3,
+      "matched_precision": 5
+    },
+    "combined30_classes": {
+      "amplifier_ota": 7,
+      "comparator": 5,
+      "bias_reference": 5,
+      "oscillator_timing": 5,
+      "matched_precision": 8
+    },
+    "schematic_prelayout_pass": "18/18",
+    "api_v23_binding_pass": "18/18",
+    "frozen_grader_parse_pass": "18/18",
+    "audited_existing_corpus_families": 410,
+    "audited_existing_corpus_task_ids": 997,
+    "audited_including_blind12_families": 422,
+    "audited_including_blind12_task_ids": 1009,
+    "family_overlaps": 0,
+    "task_id_overlaps": 0
+  },
+  "bundle_sha256": {
+    "BLIND_ELEC30_NEW18_TASKS.json": "6c9f623bc973a98f0041ec9bf9169bc6b02511027d29f2074b18234bba83aa52",
+    "BLIND_ELEC30_ALL30_TASKS.json": "92b127fbbb0d86d609f3523cfb0951cbfb003b7db3bd4e1b267e7a04c8a8fc3e",
+    "SCHEMATIC_VERIFY_REPORT_NEW18.json": "f6c9c56030a9c3f09f5db14a452ef7de7fa062b189b206dc2bec7456223d2f01",
+    "ORIGINAL_BLIND_ELEC12_FROZEN_MANIFEST.json": "1cfb4ec8c7bf39342bc62c3260ce006f087f4e81ba01962c20654ec0607d9d66",
+    "ORIGINAL_BLIND_ELEC12_TASKS.json": "8c32d78e9873d1b16c810f1822a4b73b685b09dafbef7c434b5fe169c0adcd7e"
+  },
+  "frozen_code_and_prompt_sha256": {
+    "grade_one_v23.py": "58f765492f8d3742a9f85f0e93909f3cc702dad4345e96adafe0ce6734e75a26",
+    "eval_v23_27b.py": "1cf9e9afdfc8e6947f7e7a88490a5d8e82abe6c6577c654d9b80d37589a76df0",
+    "v23_prompt.py": "6813b462db3fd1e36a361ccb0c47983e15b742793839b02fdcf7f69ef8e392c6",
+    "API_DOC.md": "73d7c4aa2b0d0c873e5bb352cde7e8311745402dbd0f2e54f3f80fd18a45033f",
+    "layout_api_v2.py": "069cdc5022f8448ec6fd3924cfe670b583711106d231d435eb873fdef31fd857",
+    "sky130_backend.py": "0a70a0a22360a0b4902aa2e90d27c449bfd8d160bde61bcd6119ab5321424e01",
+    "sky130_tech.json": "7c5866107f1b0523b558ac3996b05958beb84de80e5e8427ca6c7fc6c5edc4bf",
+    "pipeline.py": "be6323cc814714255aaca73281b306854fbedb07eb062f5d3962cd71641cdb49",
+    "electrical.py": "c8cb362501090ba654cc3de3ca29c72ae783e379f1501e0a6d708cc79827b185",
+    "sa_l3_optimizer.py": "ee1b41e046a7c1f60decb0afc624e871261f75f74e1d5fdd671ae638e7c933f0"
+  },
+  "frozen_checkpoints_sha256": {
+    "zc_sft4_soup_a": {
+      "adapter_dir": "zc_sft4_soup_a",
+      "dragon_adapter_dir": "/tmp/tsumiki_27b_v2/zero_cloud_selfplay/soups/zc_sft4_soup_a",
+      "dragon_base_model": "/tmp/tsumiki_27b_v2/models/Qwen3.8-27B",
+      "files": {
+        "SHA256SUMS.txt": "924e5f4ef913b6f814cfa880dd057f01716faf81679a042de34150fcf209b40b",
+        "SOUP_MANIFEST.json": "bb83f281ce11c6d83af3403abdde7f5713b47e8aca2ec51c275f5f4b39866512",
+        "adapter_config.json": "55ae693b44407c17cf7718620559f32f42ef987ee45965ba819ba5dede2584bc",
+        "adapter_model.safetensors": "73bd9e005fbf6484e7a23143765b13ff680a98c3f7a9a05a80173cd0868f0647",
+        "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+        "tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+        "tokenizer_config.json": "8bc4d89c4796269595cb30552eff58cc18880faa684b0b63757304fc78712811"
+      }
+    },
+    "zc_9b_distill_ep3": {
+      "adapter_dir": "zc_9b_distill_ep3",
+      "dragon_adapter_dir": "/tmp/tsumiki_27b_v2/zero_cloud_selfplay/sft_zc_9b_distill/sft_out/adapter",
+      "dragon_base_model": "/data4/user/ken/layout_llm_ft/models/Qwen3.5-9B",
+      "files": {
+        "README.md": "bebb3878bf8d4225b141bb6ac53be0555da4dd4f42d387434b86d811dbe746b9",
+        "SHA256SUMS.txt": "8d74c8f0e15f4e1c04dd01d8ad7fbbbcb0a32f825845601acc0150d99fe4975c",
+        "TRAIN_SUMMARY.json": "441920fd6e512f65274ee9082a4831201090b44dbc424162c1deb8303aef097d",
+        "adapter_config.json": "be82da6e578278a6ff20acc4e6a4823457c37bdc52f8e6595d0b18954083c427",
+        "adapter_model.safetensors": "a5bfa3d1958846bc76b54d7db6834aebf3e72096d372b2cee3b8b17380f9947a",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+        "tokenizer_config.json": "bee8eba30f0eb4af73c0fe2cd06d0f89b657d7819941c438157ec42f7c80ea87"
+      }
+    }
+  },
+  "new18_packages": {
+    "blind13_super_source_follower": {
+      "family": "blind_elec30_super_source_follower",
+      "analog_class": "amplifier_ota",
+      "num_devices": 10,
+      "active_area_um2": 166.76,
+      "area_bound_um2": 4768.7,
+      "anti_overlap": "Super Source Follower (SSF, Gray & Meyer / Baker): NMOS source follower wrapped in a local PMOS common-source shunt-shunt negative feedback loop reducing output impedance by gm2*ro1, with mirrored NMOS/PMOS bias network. Zero super source followers across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "4caf831245be050202d709f9042739a6dcea95df9a534695e644de782e595129",
+        "pex_manifest.json": "297c22a10f8ad0077f165f4d2ebf26ee4405f228591003df7f53f6c492e6d068",
+        "task.json": "fe81b0641ac253107f7657ce523ee196f944482655b77750551d34d621039528",
+        "tb/ac_dc_ssf.spice": "700c936604fbf5069eb3684f9cf487f89be579872b3ca610d59642b491450407"
+      }
+    },
+    "blind14_diamond_transistor_buf": {
+      "family": "blind_elec30_diamond_transistor_buf",
+      "analog_class": "amplifier_ota",
+      "num_devices": 11,
+      "active_area_um2": 178.0,
+      "area_bound_um2": 5126.0,
+      "anti_overlap": "Complementary CMOS Diamond Buffer (Vgs-compensated dual input level-shifting source followers driving complementary push-pull NMOS/PMOS output followers). Structurally distinct from Monticelli class-AB floating-battery output stages. Zero diamond buffers across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "db4c21d6c4947ba00e9a23f63f4eaf933bc67fc9846734beecfe56dea4ab5784",
+        "pex_manifest.json": "be285df2b3f154d9c39c337999d432cd36fd6362e7f199973bc65b6cfc84f9bf",
+        "task.json": "99df8afe4f2847cfeb7fd0ae8c8555aada9a543702b5190d45abc8484e48ab18",
+        "tb/ac_dc_diamond.spice": "5ced2c30b9ca23362cfe668e8cdb7a04aa0ae43ccf6ddca808eadf0afed49ebc"
+      }
+    },
+    "blind15_inverter_shunt_fb_tia": {
+      "family": "blind_elec30_inverter_shunt_fb_tia",
+      "analog_class": "amplifier_ota",
+      "num_devices": 10,
+      "active_area_um2": 180.98,
+      "area_bound_um2": 5081.6,
+      "anti_overlap": "Self-biased complementary CMOS inverter shunt-shunt resistive-feedback Transimpedance Amplifier (Razavi / dToF LiDAR optical receiver) cascaded with a self-biased complementary post-amplifier. Structurally distinct from common-gate RGC-TIA topologies. Zero inverter shunt-FB TIAs across all 410 + 12.",
+      "files_sha256": {
+        "netlist.spice": "48b84bbee71c80fec482075a8de8e4f133e23cbd485c5e697366a1b852c13d2d",
+        "pex_manifest.json": "e264bb6c5508ceb874e3ae9c975c2093b64adb44570887db1a653e6687b64689",
+        "task.json": "e94e58baf80a613eff94a1b067072a5dea198e1e3290cfff6c921ea9835d41a5",
+        "tb/ac_tia.spice": "a51e201f13f845fcbb1d8f59b6966073ff35fa26f6760bf1ee1dfebe1a873ec6"
+      }
+    },
+    "blind16_slew_enhanced_fvf_ota": {
+      "family": "blind_elec30_slew_enhanced_fvf_ota",
+      "analog_class": "amplifier_ota",
+      "num_devices": 13,
+      "active_area_um2": 188.0,
+      "area_bound_um2": 5566.0,
+      "anti_overlap": "Super Class-AB Adaptive-Bias Flipped-Voltage-Follower (FVF) Differential OTA (Lopez-Martin et al., IEEE JSSC 2005): dual cross-coupled FVF tail cells dynamically boost differential-pair current during large-signal transients while maintaining low quiescent power, driving a symmetric current-mirror load. Zero FVF-tailed adaptive-bias Class-AB OTAs across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "6b04c6c69e424e13eac68a30e1d089f0234049234142cfb12796e316faabbed7",
+        "pex_manifest.json": "fffd81e3dbcd59baa98280f89f3b96e8476be889267ca34539449080122f1420",
+        "task.json": "bc841793d43d4ff0887fe509b7cef0773dfbe8ddde28ec598c0fd333d707d0ca",
+        "tb/ac_fvfota.spice": "decf7026bf1a883147c1b56687a9503acdfc3d3c8e83b7263c971b3c817f3b88",
+        "tb/tran_fvfota.spice": "fc7b50b94f1004f0a77988df487f96cf5a7e7908e6d4096306af7d1ba3a22548"
+      }
+    },
+    "blind17_miyahara_dyn_latch": {
+      "family": "blind_elec30_miyahara_dyn_latch",
+      "analog_class": "comparator",
+      "num_devices": 13,
+      "active_area_um2": 128.0,
+      "area_bound_um2": 4246.0,
+      "anti_overlap": "Miyahara Self-Timed Dynamic Latch Comparator (Miyahara et al., IEEE A-SSCC 2008): PMOS input dynamic pre-amplifier whose drain nodes (FN, FP) directly gate the dynamic NMOS tail switches of an NMOS/PMOS cross-coupled regenerative latch with zero intermediate clock inverter. Zero Miyahara dynamic latch topologies across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "e3a2dab172c8d0f659ec3b2874a1640697366a2908ea40bd3a388af8029f0e86",
+        "pex_manifest.json": "54ffe24f7a440b47b777406f2387a53f3942a730f3a6bb462f466bce60906878",
+        "task.json": "da1aeb3433a99aeac1912dc0aeac35272b271ce118282625987155c051212a79",
+        "tb/tran_miyahara.spice": "4a9adc172a38d48b03e1cd27ee235e6e9baa7cce1e6a035065f8f8b0705d52f6"
+      }
+    },
+    "blind18_schmitt_diff_receiver": {
+      "family": "blind_elec30_schmitt_diff_receiver",
+      "analog_class": "comparator",
+      "num_devices": 14,
+      "active_area_um2": 151.32,
+      "area_bound_um2": 4869.0,
+      "anti_overlap": "Differential-to-single-ended pre-amplifier cascaded into a classic 6-transistor stacked-feedback CMOS Schmitt trigger (Dokic / Filanovsky) plus output inverter. Hysteresis is generated by the stacked NMOS/PMOS source-feedback transistors of the 6T Schmitt core. Zero 6T Schmitt triggers across all 410 + 12.",
+      "files_sha256": {
+        "netlist.spice": "60a84db0bbe29ef6e2cfe3f692d9573db138f8f15a948a8105ea343be9fbc2e3",
+        "pex_manifest.json": "c7e4995f53794938f646346d8cba378e2b38a4b8c15e456c3bed7ae97b29f3ac",
+        "task.json": "aa356ac207629befbe0da4ada8362e6c4649c11a6229dd7a771513ed41c8e88d",
+        "tb/tran_schmitt.spice": "26a22c9cd2cee7898048b9799158f9c79afc43d631a8b280e9634e919e180c35"
+      }
+    },
+    "blind19_clamped_bl_current_sa": {
+      "family": "blind_elec30_clamped_bl_current_sa",
+      "analog_class": "comparator",
+      "num_devices": 12,
+      "active_area_um2": 180.0,
+      "area_bound_um2": 5280.0,
+      "anti_overlap": "Blalock-Jaeger Clamped-Bitline Current-Mode Sense Amplifier (IEEE JSSC 1991) for CIM/SRAM readout: low-impedance common-gate clamping FETs hold differential bitlines (BLP, BLN) at a clamped low voltage swing while steering differential bitline currents directly into a clocked cross-coupled CMOS latch. Zero clamped-bitline current sense amps across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "cb32344135bdb022af8fce8bc11232fec7270fc5066be10ec0c6f179ca67d94e",
+        "pex_manifest.json": "edc6af262e87a5f0bd2ec77bf37056eaafbfc89719df90db4bd9e4e4214917b4",
+        "task.json": "e7d1a6c81bab96c922c3c9fc69d20b5c482810a61acf9aa07faba46409292cfb",
+        "tb/tran_cblsa.spice": "3593d77b8e463975484e9843f417fa51c688a92e85ef042d6f26ea1d9e029531"
+      }
+    },
+    "blind20_peaking_current_source": {
+      "family": "blind_elec30_peaking_current_source",
+      "analog_class": "bias_reference",
+      "num_devices": 10,
+      "active_area_um2": 184.83,
+      "area_bound_um2": 5166.3,
+      "anti_overlap": "CMOS Peaking (Nagata / Widlar) Current Source (Gray & Meyer): diode-connected input branch with series poly resistor creates a non-monotonic peaking transfer curve (dIout/dIin = 0 at design point) stabilizing IOUT against input/supply changes without a beta-multiplier feedback loop. Zero peaking/Widlar current sources across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "f09013801e3064e0f1bd20b8fc52fd76cdfb3e25ca8f3a3663a1bc121a63ae21",
+        "pex_manifest.json": "61dc33d5957b1d99d3b7bf737b33cc55e4b6deef90597dd2e0ef9795a9424096",
+        "task.json": "d345be856bd808ddafe810ed96220641c3cc6ae5e281898d2d9a8724e3f4a5d2",
+        "tb/dc_peaking.spice": "21f120df404138be1093b7da35c73d7d914a1e067f92055ea4dbc3b972f260f0"
+      }
+    },
+    "blind21_vgs_referenced_regcas_iref": {
+      "family": "blind_elec30_vgs_referenced_regcas_iref",
+      "analog_class": "bias_reference",
+      "num_devices": 13,
+      "active_area_um2": 435.18,
+      "area_bound_um2": 11004.0,
+      "anti_overlap": "Vgs-Referenced (Iref = Vgs/R) Supply-Independent Current Reference (Sansen / Blauschild linear Vgs-over-R feedback loop with active startup \u2014 distinct from quadratic beta-multiplier 1/R^2 loop) driving a local gain-boosted regulated-cascode output sink for >1 MOhm output impedance. Zero Vgs-referenced regulated-cascode references across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "42b5f33ea496f6d507e49a9e31547bc52b9169374d8c2e1fce404cea5aba3d0c",
+        "pex_manifest.json": "0a5f75095beb04cc8f6a3c5c9a23934cd993585c795b3623f3698f760deabd14",
+        "task.json": "57c4ca207a5f625486751a478d8501762ca6ddacce677f8f0d7a88c11a489bf6",
+        "tb/dc_vgsref.spice": "55ba8add64da27ef73d93d1ba63e774cf8a3d2abdf11e5192651badaaf8ab771"
+      }
+    },
+    "blind22_minch_highswing_bias": {
+      "family": "blind_elec30_minch_highswing_bias",
+      "analog_class": "bias_reference",
+      "num_devices": 11,
+      "active_area_um2": 352.0,
+      "area_bound_um2": 8954.0,
+      "anti_overlap": "Minch High-Swing Self-Biased Cascode Bias Network (B. A. Minch, IEEE TCAS-II 2002): uses a stacked triode-biased level-shifting feedback branch to synthesize exact minimum-headroom cascode gate bias Vcas = Vth + 2*Vov for a dual-branch high-swing cascode current sink (compliance <0.5V, Rout >500 kOhm). Zero Minch high-swing bias networks across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "d4b8f004394a7f9f0a8f00568b48f6a9c0a68121d3f4affa28f1a23ed1bb7c48",
+        "pex_manifest.json": "9c9718138e5cbd33f0aaf5c4177184eb174f9d77d00aefb04766232895835a40",
+        "task.json": "c5f055648e3013593b72ba347c0cfcdb517fcd6f761ac4968ae5afadba6a60cc",
+        "tb/dc_minch.spice": "f4e2a72f4c9e8d98731da0a7fa4424390c004da6ef61f6f01e34a79d6b8b5a85"
+      }
+    },
+    "blind23_spad_active_quench_fe": {
+      "family": "blind_elec30_spad_active_quench_fe",
+      "analog_class": "oscillator_timing",
+      "num_devices": 14,
+      "active_area_um2": 274.84,
+      "area_bound_um2": 7586.5,
+      "anti_overlap": "SPAD Active-Quench & Holdoff Reset Pixel Front-End (dToF LiDAR photon-detection pixel): avalanche sensing inverter immediately triggers an active-quench pull-up transistor to extinguish avalanche, propagates through an RC/current-starved holdoff delay monostable, and pulses an active reset transistor to recharge the SPAD cathode. Zero SPAD active-quench front-ends across all 410 + 12.",
+      "files_sha256": {
+        "netlist.spice": "b8bec4fb464053bb90ee3063594bc999109625e6009b879cfcefd1ab00094748",
+        "pex_manifest.json": "31889af8afeacbfe272fb4505f88c44139236050b988180c445877f9fd6f0eeb",
+        "task.json": "08e2c1d58216886e5e8ad4d79f97ce32d25e93401a7f389b91e1544862a1758f",
+        "tb/tran_spad_aq.spice": "94d1bb488fde4b69d9360a6613af26d0665f8fee1a0248e5e1d21589edeb3490"
+      }
+    },
+    "blind24_astable_cmos_multivib": {
+      "family": "blind_elec30_astable_cmos_multivib",
+      "analog_class": "oscillator_timing",
+      "num_devices": 12,
+      "active_area_um2": 290.0,
+      "area_bound_um2": 7700.0,
+      "anti_overlap": "Current-Controlled 2-Inverter CMOS Astable Multivibrator VCO: regenerative positive-feedback MIM timing capacitor bridged across a two-inverter buffer with symmetric current-mirror-controlled charge/discharge switching restoring the timing node linearly at +/-ICTRL/C. Structurally distinct from ring VCOs, LC VCOs, and comparator relaxation oscillators. Zero astable CMOS multivibrators across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "1d376509168fe887a6519e1e1b12d94fb87e5fe645b17878e725bd190ce426da",
+        "pex_manifest.json": "bdb0122f4ac0c33446cc72902d353747bf484f31b7806de75dc651133728eae8",
+        "task.json": "e9331380da453735d050eb4ce1aefd51152d6116d3e20ca63698832a3881088f",
+        "tb/tran_scmv.spice": "f83cb0873f613cb7971db5797d7244b650e1efdda4fb41afbe1bea848f1e1cf3"
+      }
+    },
+    "blind25_gyrator_active_inductor_bpf": {
+      "family": "blind_elec30_gyrator_active_inductor_bpf",
+      "analog_class": "oscillator_timing",
+      "num_devices": 11,
+      "active_area_um2": 413.53,
+      "area_bound_um2": 10307.7,
+      "anti_overlap": "Gyrator-C Active-Inductor Tunable Bandpass Resonator (Karsilayan / Yuan CMOS active inductor): back-to-back inverting and non-inverting transconductors coupled to a shunt MIM capacitor synthesize a tunable active inductance Leq = C/(gm1*gm2) forming a bandpass tank with zero spiral inductors. Zero gyrator active-inductor circuits across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "c8fe219398d2b5f299faced573902a37a35dfe722c08f10b86ee175bc3b54759",
+        "pex_manifest.json": "1c524de8782fc52fd7e4e24643e24046e587b0ca5fc7b3556edfa7c689545875",
+        "task.json": "155b664df2b5871733fc42893bc1ae05b20c6f729550fc01b2dfd52c64f023f5",
+        "tb/ac_gyrator.spice": "c3cd36f1c98508320db3531e0c2cab8a3ede6d56966855005f50d7647779cb4f"
+      }
+    },
+    "blind26_lazzaro_wta_max_cell": {
+      "family": "blind_elec30_lazzaro_wta_max_cell",
+      "analog_class": "matched_precision",
+      "num_devices": 12,
+      "active_area_um2": 272.0,
+      "area_bound_um2": 7304.0,
+      "anti_overlap": "Lazzaro Competitive Analog Winner-Take-All (WTA) Current Max-Selector Cell (Lazzaro et al., 1989): two ABBA common-centroid matched input sensing transistors share a common inhibitory voltage node driving matched current-source loads and CMOS slicers so the larger input current captures the entire shared tail. Zero WTA cells across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "f5620b8c5507789b04b0fb2fd72221d2c6da7fd4cccc6be0ed8ee5f5592af1c5",
+        "pex_manifest.json": "992c2ca072db8b7c8b563dc7f31485d4814939d424c6d4120018ed94c0eec7ca",
+        "task.json": "177652fc559bce487319c6e89019b03e68c85acb23582db077d190f27a68f8b9",
+        "tb/dc_wta.spice": "244ac135ce6267a3cfe792c89c2300599d5c8d7c14e337a78ffd09a1ff2fe246"
+      }
+    },
+    "blind27_multitanh_doublet_ota": {
+      "family": "blind_elec30_multitanh_doublet_ota",
+      "analog_class": "matched_precision",
+      "num_devices": 9,
+      "active_area_um2": 199.32,
+      "area_bound_um2": 5375.0,
+      "anti_overlap": "Gilbert Multi-Tanh Doublet Linearized Transconductor (B. Gilbert, IEEE JSSC 1998): two intentionally asymmetric-ratioed (4:1 and 1:4) differential pairs summed in parallel with ABBA common-centroid matched tails and resistive differential loads to flatten Gm over +/-200mV without resistors or triode degeneration (distinct from Krummenacher blind11). Zero multi-tanh doublets across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "90df042fc33c166b31f89384f976eb65b74b7b0941e123297e35e2ed5d9d963d",
+        "pex_manifest.json": "3e285b365a93dfe7ad6f0c82415fb1a3601b57c73105d222b797bdb980625612",
+        "task.json": "9b705f622bacf22b149b8e43ef3a35421a55950e3249735f1c4f2c75bc71ce51",
+        "tb/dc_ac_multitanh.spice": "2ffdfba012ed0d8080d418560c8654fa759b3ad500d637fec03c03a6ee743622"
+      }
+    },
+    "blind28_fvf_degen_instr_preamp": {
+      "family": "blind_elec30_fvf_degen_instr_preamp",
+      "analog_class": "matched_precision",
+      "num_devices": 14,
+      "active_area_um2": 265.25,
+      "area_bound_um2": 7375.6,
+      "anti_overlap": "Cross-Coupled Flipped-Voltage-Follower (FVF) Source-Degenerated Instrumentation Pre-Amplifier (Lopez-Martin / Ramirez-Angulo): ABBA common-centroid matched differential input pair whose sources are actively clamped by dual local FVF feedback loops across a poly degeneration resistor Rdeg, locking differential gain Av = 2*RL/Rdeg independent of MOSFET gm with high CMRR. Zero FVF-degenerated instrumentation pre-amps across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "46c6b923b446244a3a27addd8455693a2c687c98d4cb7634fca7b58017036480",
+        "pex_manifest.json": "f6fcc2b5df6c20e909b1a2a68964278aee52cd06a2183748a29289052fa36b09",
+        "task.json": "bba6a4c0d1f3ff8bac2f2e4f61fe4d99b6064befa27e586edb29b169f0f9e625",
+        "tb/ac_dc_fvf_ina.spice": "d1a5fd3b5df48a3de5162f51f231eb4f68ba874775e22fb4338bc2992cc681cb"
+      }
+    },
+    "blind29_bult_squarer_detector": {
+      "family": "blind_elec30_bult_squarer_detector",
+      "analog_class": "matched_precision",
+      "num_devices": 10,
+      "active_area_um2": 244.16,
+      "area_bound_um2": 6471.5,
+      "anti_overlap": "Bult-Wallinga CMOS Differential Square-Law Squarer / Analog Power Detector (IEEE JSSC 1987): two ABBA common-centroid matched source-coupled NMOS transistors with complementary level-shifted input drives summing into a common load so odd harmonics cancel identically and output delta is strictly quadratic in Vid^2. Zero CMOS translinear squarers across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "5c5d1d16d279d2bd455a062ed62c086ee5631686684bf26140bd5c5512854f10",
+        "pex_manifest.json": "a832844180a9051af93fed0fdd6bd2905c8fb25bb0c0c53522592fa7eace2523",
+        "task.json": "e43c07f5021c772d0ea4fb4ee28f76cfb19db3edf1092f85e8a6a702358cca8c",
+        "tb/dc_squarer.spice": "1f0364f9cf788cfc44f7c9cdf81a4633cae8c95916b7138c93e14b5cb7d38c86"
+      }
+    },
+    "blind30_phase_interpolator_core": {
+      "family": "blind_elec30_phase_interpolator_core",
+      "analog_class": "matched_precision",
+      "num_devices": 10,
+      "active_area_um2": 183.59,
+      "area_bound_um2": 5139.0,
+      "anti_overlap": "Current-Steering Differential Phase Interpolator Core (DDR/LPDDR PHY & ADPLL phase blender): two ABBA common-centroid matched differential clock-input pairs (CLKA, CLKB) share a common resistive differential load, with their tail currents continuously weighted by a matched differential current-steering pair (WP, WN) to interpolate output clock phase linearly between CLKA and CLKB. Zero phase interpolator cores across all 410 families + Blind-Elec-12.",
+      "files_sha256": {
+        "netlist.spice": "8f148da938402d3342f5a201b7843941196bb417eff9ccac0393d684fa9b061c",
+        "pex_manifest.json": "bc0a37d077f0a0f8fc4ace840aea829060bd3596078de564284f7aeb901fd1e6",
+        "task.json": "b2e9fd3831857be1bc738e260e70ad7b7fe126ed4ca7134075e2a683c28c14f8",
+        "tb/tran_pi.spice": "6d15430ab790c27c03ca7d0612d381b69cbbee4f06fa3b39b3758be6996b8f7f"
+      }
+    }
+  }
+}

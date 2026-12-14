@@ -1,0 +1,33 @@
+Current-controlled CMOS astable multivibrator VCO oscillation & linear tuning TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 PWL(0 0 1n 1.8 600n 1.8)
+ICTRL VDD ICTRL 20u
+CLP OUTP VSS 30f
+CLN OUTN VSS 30f
+XDUT ICTRL OUTP OUTN VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.2n 600n uic
+meas tran vhi max v(OUTP) from=150n to=580n
+meas tran vlo min v(OUTP) from=150n to=580n
+let osc_swing_V = vhi - vlo
+meas tran t1 when v(OUTP)=0.9 rise=2 td=150n
+meas tran t2 when v(OUTP)=0.9 rise=5 td=150n
+let f_low_Hz = 3.0 / max(t2 - t1, 1e-12)
+echo RESULT osc_swing_V = $&osc_swing_V
+echo RESULT f_low_Hz = $&f_low_Hz
+alter ICTRL = 60u
+tran 0.2n 400n uic
+meas tran t3 when v(OUTP)=0.9 rise=2 td=100n
+meas tran t4 when v(OUTP)=0.9 rise=5 td=100n
+let f_high_Hz = 3.0 / max(t4 - t3, 1e-12)
+let f_tune_ratio = f_high_Hz / max(tran1.f_low_Hz, 1.0)
+echo RESULT f_high_Hz = $&f_high_Hz
+echo RESULT f_tune_ratio = $&f_tune_ratio
+quit
+.endc
+.end

@@ -1,0 +1,14 @@
+.subckt TOP BLP BLN SAE OUTP OUTN VDD VSS
+XM_eq_bl BLP SAE BLN VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1
+XM_pbl_p BLP SAE VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_pbl_n BLN SAE VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_pc_p OUTP SAE VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_pc_n OUTN SAE VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_eq_o OUTP SAE OUTN VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1
+XM_ln1 OUTP OUTN BLP VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_ln2 OUTN OUTP BLN VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_lp1 OUTP OUTN VDD VDD sky130_fd_pr__pfet_01v8 w=40.0 l=0.5 nf=4 m=1
+XM_lp2 OUTN OUTP VDD VDD sky130_fd_pr__pfet_01v8 w=40.0 l=0.5 nf=4 m=1
+XM_ft1 BLP SAE VSS VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_ft2 BLN SAE VSS VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1
+.ends TOP

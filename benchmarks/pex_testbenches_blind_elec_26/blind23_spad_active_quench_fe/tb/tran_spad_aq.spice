@@ -1,0 +1,31 @@
+SPAD active-quench & holdoff reset pixel front-end transient test TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+* SPAD junction capacitance + short photon avalanche current pulse (1ns, 300uA at t=5ns)
+CSPAD SPAD_K VSS 100f
+IAVAL VSS SPAD_K pulse(0 350u 5n 0.1n 0.1n 1.2n 100n)
+CL EVT_OUT VSS 30f
+XDUT SPAD_K EVT_OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.05n 45n uic
+meas tran v_idle_V find v(EVT_OUT) at=3n
+meas tran v_evt_hi_V max v(EVT_OUT) from=5n to=18n
+meas tran v_quench_V max v(SPAD_K) from=6.5n to=12n
+meas tran t_det when v(EVT_OUT)=0.9 rise=1 td=5n
+let t_det_ns = (t_det - 5n) * 1e9
+meas tran v_recov_V find v(SPAD_K) at=40n
+meas tran v_evt_recov_V find v(EVT_OUT) at=40n
+echo RESULT v_idle_V = $&v_idle_V
+echo RESULT v_evt_hi_V = $&v_evt_hi_V
+echo RESULT v_quench_V = $&v_quench_V
+echo RESULT t_det_ns = $&t_det_ns
+echo RESULT v_recov_V = $&v_recov_V
+echo RESULT v_evt_recov_V = $&v_evt_recov_V
+quit
+.endc
+.end

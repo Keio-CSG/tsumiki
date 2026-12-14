@@ -1,0 +1,210 @@
+{
+  "id": "blind24_astable_cmos_multivib",
+  "tier": "T4",
+  "family": "blind_elec30_astable_cmos_multivib",
+  "variant": 0,
+  "seed": 2026121324,
+  "generator_version": "blind_elec30_new18_v1",
+  "subckt": "TOP",
+  "ports": [
+    "ICTRL",
+    "OUTP",
+    "OUTN",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_b0",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "ICTRL",
+        "ICTRL",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_nb1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_PM",
+        "ICTRL",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pb0",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_PM",
+        "N_PM",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_1n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "NT",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_1p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTN",
+        "NT",
+        "VDD",
+        "VDD"
+      ],
+      "w": 14.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_2n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "OUTN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_2p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTP",
+        "OUTN",
+        "VDD",
+        "VDD"
+      ],
+      "w": 14.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XC_tim",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "OUTP",
+        "NT"
+      ],
+      "w": 12.0,
+      "l": 12.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_sn",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "NSN",
+        "ICTRL",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_sp",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "NSP",
+        "N_PM",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_rn",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "NT",
+        "OUTP",
+        "NSN",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_rp",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "NT",
+        "OUTP",
+        "NSP",
+        "VDD"
+      ],
+      "w": 12.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP ICTRL OUTP OUTN VDD VSS\nXM_b0 ICTRL ICTRL VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_nb1 N_PM ICTRL VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_pb0 N_PM N_PM VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.0 nf=2 m=1\nXM_1n OUTN NT VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=0.5 nf=4 m=1\nXM_1p OUTN NT VDD VDD sky130_fd_pr__pfet_01v8 w=56.0 l=0.5 nf=4 m=1\nXM_2n OUTP OUTN VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=0.5 nf=4 m=1\nXM_2p OUTP OUTN VDD VDD sky130_fd_pr__pfet_01v8 w=56.0 l=0.5 nf=4 m=1\nXC_tim OUTP NT sky130_fd_pr__cap_mim_m3_1 w=12.0 l=12.0 m=1\nXM_sn NSN ICTRL VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_sp NSP N_PM VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.0 nf=2 m=1\nXM_rn NT OUTP NSN VSS sky130_fd_pr__nfet_01v8 w=12.0 l=0.5 nf=2 m=1\nXM_rp NT OUTP NSP VDD sky130_fd_pr__pfet_01v8 w=24.0 l=0.5 nf=2 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 7700.0,
+  "area_ratio_limit": 1.5,
+  "description": "Current-controlled two-inverter CMOS astable multivibrator VCO using a positive-feedback MIM timing capacitor and complementary current-controlled charge/discharge restoring switches."
+}

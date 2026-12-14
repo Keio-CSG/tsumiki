@@ -1,0 +1,30 @@
+6T CMOS Schmitt differential receiver hysteresis window & rail-to-rail swing TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 50u
+VREF INN 0 1.0
+VIN INP 0 pwl(0 0.50 500n 1.50 1000n 0.50)
+CL OUT VSS 50f
+XDUT INP INN OUT IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 1n 1000n
+meas tran vout_lo_V find v(OUT) at=20n
+meas tran vout_hi_V find v(OUT) at=500n
+meas tran t_rise when v(OUT)=0.9 rise=1 td=50n
+meas tran t_fall when v(OUT)=0.9 fall=1 td=500n
+meas tran v_rise_V find v(INP) at=t_rise
+meas tran v_fall_V find v(INP) at=t_fall
+let v_hyst_V = v_rise_V - v_fall_V
+echo RESULT vout_lo_V = $&vout_lo_V
+echo RESULT vout_hi_V = $&vout_hi_V
+echo RESULT v_rise_V = $&v_rise_V
+echo RESULT v_fall_V = $&v_fall_V
+echo RESULT v_hyst_V = $&v_hyst_V
+quit
+.endc
+.end

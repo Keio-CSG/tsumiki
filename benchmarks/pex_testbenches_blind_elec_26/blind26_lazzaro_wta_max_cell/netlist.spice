@@ -1,0 +1,14 @@
+.subckt TOP INA INB OUTA OUTB IBIAS VDD VSS
+XM_b0 IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1
+XM_tc N_COM IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.0 nf=4 m=1
+XM_1a INA N_COM VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=2.5 nf=4 m=1
+XM_1b INB N_COM VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=2.5 nf=4 m=1
+XM_2a N_DA INA N_COM VSS sky130_fd_pr__nfet_01v8_lvt w=32.0 l=0.5 nf=4 m=1
+XM_2b N_DB INB N_COM VSS sky130_fd_pr__nfet_01v8_lvt w=32.0 l=0.5 nf=4 m=1
+XM_da N_DA N_DA VDD VDD sky130_fd_pr__pfet_01v8_lvt w=40.0 l=0.5 nf=4 m=1
+XM_db N_DB N_DB VDD VDD sky130_fd_pr__pfet_01v8_lvt w=40.0 l=0.5 nf=4 m=1
+XM_pa OUTA N_DA VDD VDD sky130_fd_pr__pfet_01v8_lvt w=40.0 l=0.5 nf=4 m=1
+XM_pb OUTB N_DB VDD VDD sky130_fd_pr__pfet_01v8_lvt w=40.0 l=0.5 nf=4 m=1
+XM_oa_s OUTA IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1
+XM_ob_s OUTB IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1
+.ends TOP

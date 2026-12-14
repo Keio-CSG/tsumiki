@@ -1,0 +1,37 @@
+Minch high-swing cascode bias accuracy, Rout, low-headroom compliance TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IREF IREF VSS 40u
+VO1 IOUT1 0 1.0
+VO2 IOUT2 0 1.0
+XDUT IREF IOUT1 IOUT2 VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+alter VO1 = 0.45
+op
+alter VO1 = 0.9
+op
+alter VO1 = 1.1
+op
+let i1_nom = abs(op1.i(VO1))
+let i2_nom = abs(op1.i(VO2))
+let i1_045 = abs(op2.i(VO1))
+let i_v1 = abs(op3.i(VO1))
+let i_v2 = abs(op4.i(VO1))
+let ratio_err_pct = 100.0 * abs(i1_nom - 40e-6) / 40e-6
+let branch_mismatch_pct = 100.0 * abs(i1_nom - i2_nom) / max(i1_nom, 1e-12)
+let compliance_ratio_045V = i1_045 / max(i1_nom, 1e-12)
+let rout_ohm = 0.2 / max(abs(i_v2 - i_v1), 1e-12)
+echo RESULT i1_nom = $&i1_nom
+echo RESULT ratio_err_pct = $&ratio_err_pct
+echo RESULT branch_mismatch_pct = $&branch_mismatch_pct
+echo RESULT compliance_ratio_045V = $&compliance_ratio_045V
+echo RESULT rout_ohm = $&rout_ohm
+quit
+.endc
+.end

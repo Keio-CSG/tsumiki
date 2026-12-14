@@ -1,0 +1,36 @@
+Lazzaro WTA competitive max-selector +/-5uA selection & symmetry TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 30u
+* Realistic supply-clamped current-source inputs (models PMOS input mirrors with 0..1.8V compliance)
+VSET_A N_SA 0 35u
+VSET_B N_SB 0 25u
+BA VDD INA I = v(N_SA) * (0.5 + 0.5 * tanh((1.72 - v(INA)) / 0.04))
+BB VDD INB I = v(N_SB) * (0.5 + 0.5 * tanh((1.72 - v(INB)) / 0.04))
+XDUT INA INB OUTA OUTB IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+alter VSET_A = 25u
+alter VSET_B = 35u
+op
+alter VSET_A = 32u
+alter VSET_B = 28u
+op
+let v_a_win_V = op1.v(OUTA)
+let v_b_lose_V = op1.v(OUTB)
+let v_b_win_V = op2.v(OUTB)
+let v_a_lose_V = op2.v(OUTA)
+let v_diff_3uA_V = op3.v(OUTA) - op3.v(OUTB)
+echo RESULT v_a_win_V = $&v_a_win_V
+echo RESULT v_b_lose_V = $&v_b_lose_V
+echo RESULT v_b_win_V = $&v_b_win_V
+echo RESULT v_a_lose_V = $&v_a_lose_V
+echo RESULT v_diff_3uA_V = $&v_diff_3uA_V
+quit
+.endc
+.end

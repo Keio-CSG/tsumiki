@@ -1,0 +1,37 @@
+Krummenacher-Joehl linearized OTA Gm, +/-200mV linearity ratio, offset, BW TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 25u
+VCM NCM 0 1.1
+VDIFF NDF 0 dc 0 ac 1.0
+EP INP NCM NDF 0 0.5
+EN INN NCM NDF 0 -0.5
+VOUT OUT 0 1.0
+XDUT INP INN OUT IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+dc VDIFF -0.25 0.25 0.01
+let iout = i(VOUT)
+let gm_vec = deriv(iout)
+meas dc gm0_S find gm_vec at=0.0
+meas dc gm_p200 find gm_vec at=0.20
+meas dc gm_m200 find gm_vec at=-0.20
+meas dc ioff_raw find iout at=0.0
+let gm_flatness_200mV = min(gm_p200, gm_m200) / max(abs(gm0_S), 1e-12)
+let ioff_rel = abs(ioff_raw) / max(abs(gm0_S) * 0.20, 1e-12)
+echo RESULT gm0_S = $&gm0_S
+echo RESULT gm_flatness_200mV = $&gm_flatness_200mV
+echo RESULT ioff_rel = $&ioff_rel
+ac dec 40 10k 1G
+let gm_ac = abs(i(VOUT))
+let gm_dc = gm_ac[0]
+let targ = gm_dc * 0.7071
+meas ac bw_gm_Hz when gm_ac=targ fall=1
+echo RESULT bw_gm_Hz = $&bw_gm_Hz
+quit
+.endc
+.end

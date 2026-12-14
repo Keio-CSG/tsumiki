@@ -1,0 +1,36 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_ac_krummenacher",
+      "tb": "tb/dc_ac_kj.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "gm0_S",
+          "unit": "S",
+          "min": 3e-05,
+          "max": 0.0004
+        },
+        {
+          "name": "gm_flatness_200mV",
+          "unit": "ratio",
+          "min": 0.65
+        },
+        {
+          "name": "ioff_rel",
+          "unit": "ratio",
+          "max": 0.15
+        },
+        {
+          "name": "bw_gm_Hz",
+          "unit": "Hz",
+          "min": 50000000.0
+        }
+      ]
+    }
+  ]
+}

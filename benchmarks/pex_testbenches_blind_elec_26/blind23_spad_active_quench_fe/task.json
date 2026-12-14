@@ -1,0 +1,237 @@
+{
+  "id": "blind23_spad_active_quench_fe",
+  "tier": "T4",
+  "family": "blind_elec30_spad_active_quench_fe",
+  "variant": 0,
+  "seed": 2026121323,
+  "generator_version": "blind_elec30_new18_v1",
+  "subckt": "TOP",
+  "ports": [
+    "SPAD_K",
+    "EVT_OUT",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XR_bal",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "SPAD_K",
+        "VSS",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 16.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_s1n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_S1",
+        "SPAD_K",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_s1p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_S1",
+        "SPAD_K",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_s2n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "EVT_OUT",
+        "N_S1",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_s2p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "EVT_OUT",
+        "N_S1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_q_en",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_QMID",
+        "N_DLY",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_q_pu",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "SPAD_K",
+        "N_S1",
+        "N_QMID",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XR_ho",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "EVT_OUT",
+        "N_RC",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 20.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_ho",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "N_RC",
+        "VSS"
+      ],
+      "w": 12.0,
+      "l": 12.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_d1n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_DLYB",
+        "N_RC",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_d1p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_DLYB",
+        "N_RC",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_d2n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_DLY",
+        "N_DLYB",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_d2p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_DLY",
+        "N_DLYB",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_rst",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "SPAD_K",
+        "N_DLY",
+        "VSS",
+        "VSS"
+      ],
+      "w": 10.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP SPAD_K EVT_OUT VDD VSS\nXR_bal SPAD_K VSS VSS sky130_fd_pr__res_high_po_0p69 l=16.0\nXM_s1n N_S1 SPAD_K VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=0.5 nf=4 m=1\nXM_s1p N_S1 SPAD_K VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1\nXM_s2n EVT_OUT N_S1 VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1\nXM_s2p EVT_OUT N_S1 VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=0.5 nf=2 m=1\nXM_q_en N_QMID N_DLY VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_q_pu SPAD_K N_S1 N_QMID VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXR_ho EVT_OUT N_RC VSS sky130_fd_pr__res_high_po_0p69 l=20.0\nXC_ho N_RC VSS sky130_fd_pr__cap_mim_m3_1 w=12.0 l=12.0 m=1\nXM_d1n N_DLYB N_RC VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1\nXM_d1p N_DLYB N_RC VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=0.5 nf=2 m=1\nXM_d2n N_DLY N_DLYB VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1\nXM_d2p N_DLY N_DLYB VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=0.5 nf=2 m=1\nXM_rst SPAD_K N_DLY VSS VSS sky130_fd_pr__nfet_01v8 w=40.0 l=0.5 nf=4 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 7586.5,
+  "area_ratio_limit": 1.5,
+  "description": "dToF LiDAR SPAD active-quench and holdoff-reset pixel front-end combining fast avalanche sensing, positive-feedback active quenching, RC holdoff timer, and automatic cathode recharge."
+}

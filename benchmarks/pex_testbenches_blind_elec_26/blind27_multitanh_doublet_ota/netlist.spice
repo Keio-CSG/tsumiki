@@ -1,0 +1,11 @@
+.subckt TOP INP INN OUTP OUTN IBIAS VDD VSS
+XM_b0 IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.5 nf=2 m=1
+XM_t1 TAIL1 IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=1.5 nf=4 m=1
+XM_t2 TAIL2 IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=1.5 nf=4 m=1
+XM_1p OUTN INP TAIL1 VSS sky130_fd_pr__nfet_01v8 w=40.0 l=1.0 nf=4 m=1
+XM_1n OUTP INN TAIL1 VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=4 m=1
+XM_2p OUTN INP TAIL2 VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=4 m=1
+XM_2n OUTP INN TAIL2 VSS sky130_fd_pr__nfet_01v8 w=40.0 l=1.0 nf=4 m=1
+XR_lp VDD OUTP VSS sky130_fd_pr__res_high_po_0p69 l=14.0
+XR_ln VDD OUTN VSS sky130_fd_pr__res_high_po_0p69 l=14.0
+.ends TOP

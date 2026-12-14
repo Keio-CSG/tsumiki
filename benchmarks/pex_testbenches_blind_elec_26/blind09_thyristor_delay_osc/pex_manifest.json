@@ -1,0 +1,31 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_thyristor_vco",
+      "tb": "tb/tran_thy.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 120,
+      "measures": [
+        {
+          "name": "vpp_min_V",
+          "unit": "V",
+          "min": 1.5
+        },
+        {
+          "name": "f_lo_Hz",
+          "unit": "Hz",
+          "min": 10000000.0,
+          "max": 800000000.0
+        },
+        {
+          "name": "tune_ratio",
+          "unit": "ratio",
+          "min": 1.25
+        }
+      ]
+    }
+  ]
+}

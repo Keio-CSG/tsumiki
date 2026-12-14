@@ -1,0 +1,12 @@
+.subckt TOP VXP VXN VYP VYN OUTP OUTN VDD VSS
+XM_q1 NP1 VXP VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1
+XM_q2 NP2 VXN VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1
+XM_q3 NN1 VXP VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1
+XM_q4 NN2 VXN VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=2.0 nf=2 m=1
+XM_c1 OUTP VYP NP1 VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=1
+XM_c2 OUTP VYN NP2 VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=1
+XM_c3 OUTN VYN NN1 VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=1
+XM_c4 OUTN VYP NN2 VSS sky130_fd_pr__nfet_01v8 w=16.0 l=0.5 nf=4 m=1
+XR_p VDD OUTP VSS sky130_fd_pr__res_high_po_0p69 l=10.0
+XR_n VDD OUTN VSS sky130_fd_pr__res_high_po_0p69 l=10.0
+.ends TOP

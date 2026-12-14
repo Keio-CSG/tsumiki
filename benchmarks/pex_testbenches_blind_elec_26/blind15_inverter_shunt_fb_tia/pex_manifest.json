@@ -1,0 +1,36 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "ac_tia",
+      "tb": "tb/ac_tia.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "zt_mid_dBohm",
+          "unit": "dBohm",
+          "min": 76.0
+        },
+        {
+          "name": "bw_3db_Hz",
+          "unit": "Hz",
+          "min": 40000000.0
+        },
+        {
+          "name": "zin_ohm",
+          "unit": "Ohm",
+          "max": 900.0
+        },
+        {
+          "name": "vout_dc_V",
+          "unit": "V",
+          "min": 0.55,
+          "max": 1.25
+        }
+      ]
+    }
+  ]
+}

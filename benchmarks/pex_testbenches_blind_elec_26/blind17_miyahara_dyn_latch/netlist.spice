@@ -1,0 +1,15 @@
+.subckt TOP INP INN CLK OUTP OUTN VDD VSS
+XM_tail N_TAIL CLK VSS VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_inp FN INP N_TAIL VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_inn FP INN N_TAIL VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_rst1 FN CLK VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1
+XM_rst2 FP CLK VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1
+XM_pg1 OUTP FN VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_pg2 OUTN FP VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1
+XM_nr1 OUTP FN VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1
+XM_nr2 OUTN FP VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1
+XM_ln1 OUTP OUTN VSS VSS sky130_fd_pr__nfet_01v8 w=12.0 l=0.5 nf=2 m=1
+XM_ln2 OUTN OUTP VSS VSS sky130_fd_pr__nfet_01v8 w=12.0 l=0.5 nf=2 m=1
+XM_lp1 OUTP OUTN VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=0.5 nf=2 m=1
+XM_lp2 OUTN OUTP VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=0.5 nf=2 m=1
+.ends TOP

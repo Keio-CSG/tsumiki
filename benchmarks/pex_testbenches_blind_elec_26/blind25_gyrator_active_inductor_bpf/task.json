@@ -1,0 +1,191 @@
+{
+  "id": "blind25_gyrator_active_inductor_bpf",
+  "tier": "T4",
+  "family": "blind_elec30_gyrator_active_inductor_bpf",
+  "variant": 0,
+  "seed": 2026121325,
+  "generator_version": "blind_elec30_new18_v1",
+  "subckt": "TOP",
+  "ports": [
+    "VIN",
+    "VOUT",
+    "ICTRL",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_nb0",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "ICTRL",
+        "ICTRL",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_nb1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_PM",
+        "ICTRL",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pb0",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_PM",
+        "N_PM",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pb1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "N_G",
+        "N_PM",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pb2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "VOUT",
+        "N_PM",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_gyr1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "nets": [
+        "VSS",
+        "VOUT",
+        "N_G",
+        "VDD"
+      ],
+      "w": 10.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XR_q",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "N_G",
+        "N_G2",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 7.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XM_gyr2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VOUT",
+        "N_G2",
+        "VSS",
+        "VSS"
+      ],
+      "w": 3.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XC_gyr",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "N_G2",
+        "VSS"
+      ],
+      "w": 13.0,
+      "l": 13.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XC_tank",
+      "kind": "mim",
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "nets": [
+        "VOUT",
+        "VSS"
+      ],
+      "w": 11.0,
+      "l": 11.0,
+      "nf": 1,
+      "m": 1
+    },
+    {
+      "name": "XR_in",
+      "kind": "res",
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "nets": [
+        "VIN",
+        "VOUT",
+        "VSS"
+      ],
+      "w": 0.69,
+      "l": 30.0,
+      "nf": 1,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP VIN VOUT ICTRL VDD VSS\nXM_nb0 ICTRL ICTRL VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_nb1 N_PM ICTRL VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_pb0 N_PM N_PM VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.0 nf=2 m=1\nXM_pb1 N_G N_PM VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.0 nf=2 m=1\nXM_pb2 VOUT N_PM VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=1.0 nf=4 m=1\nXM_gyr1 VSS VOUT N_G VDD sky130_fd_pr__pfet_01v8_lvt w=40.0 l=0.5 nf=4 m=1\nXR_q N_G N_G2 VSS sky130_fd_pr__res_high_po_0p69 l=7.0\nXM_gyr2 VOUT N_G2 VSS VSS sky130_fd_pr__nfet_01v8 w=6.0 l=1.0 nf=2 m=1\nXC_gyr N_G2 VSS sky130_fd_pr__cap_mim_m3_1 w=13.0 l=13.0 m=1\nXC_tank VOUT VSS sky130_fd_pr__cap_mim_m3_1 w=11.0 l=11.0 m=1\nXR_in VIN VOUT VSS sky130_fd_pr__res_high_po_0p69 l=30.0\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 10307.7,
+  "area_ratio_limit": 1.5,
+  "description": "Inductorless Gyrator-C active-inductor tunable bandpass resonator synthesizing a current-tuned equivalent inductance via back-to-back CMOS transconductors and MIM capacitance."
+}

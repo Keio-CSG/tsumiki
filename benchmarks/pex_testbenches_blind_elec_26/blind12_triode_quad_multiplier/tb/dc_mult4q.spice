@@ -1,0 +1,49 @@
+Four-Quadrant Triode-Quad CMOS Analog Multiplier 4-quadrant product & feedthrough TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VXP VXP 0 1.40
+VXN VXN 0 1.10
+VYP VYP 0 1.05
+VYN VYN 0 0.85
+XDUT VXP VXN VYP VYN OUTP OUTN VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+alter VXP = 1.10
+alter VXN = 1.40
+op
+alter VYP = 0.85
+alter VYN = 1.05
+op
+alter VXP = 1.40
+alter VXN = 1.10
+op
+alter VYP = 0.95
+alter VYN = 0.95
+op
+alter VXP = 1.25
+alter VXN = 1.25
+alter VYP = 1.05
+alter VYN = 0.85
+op
+let v_pp = op1.v(OUTN) - op1.v(OUTP)
+let v_np = op2.v(OUTN) - op2.v(OUTP)
+let v_nn = op3.v(OUTN) - op3.v(OUTP)
+let v_pn = op4.v(OUTN) - op4.v(OUTP)
+let v_ft_x = abs(op5.v(OUTN) - op5.v(OUTP))
+let v_ft_y = abs(op6.v(OUTN) - op6.v(OUTP))
+let q_pos_min_V = min(v_pp, v_nn)
+let q_neg_max_V = max(v_np, v_pn)
+let prod_amp_V = 0.25 * (v_pp + v_nn - v_np - v_pn)
+let max_feedthrough_ratio = max(v_ft_x, v_ft_y) / max(prod_amp_V, 1e-9)
+echo RESULT q_pos_min_V = $&q_pos_min_V
+echo RESULT q_neg_max_V = $&q_neg_max_V
+echo RESULT prod_amp_V = $&prod_amp_V
+echo RESULT max_feedthrough_ratio = $&max_feedthrough_ratio
+quit
+.endc
+.end

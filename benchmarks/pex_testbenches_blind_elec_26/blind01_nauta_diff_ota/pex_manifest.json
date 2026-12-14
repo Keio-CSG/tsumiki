@@ -1,0 +1,46 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "ac_dc_nauta",
+      "tb": "tb/ac_nauta.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "dc_gain_dB",
+          "unit": "dB",
+          "min": 18.0
+        },
+        {
+          "name": "ugbw_Hz",
+          "unit": "Hz",
+          "min": 40000000.0
+        },
+        {
+          "name": "phase_margin_deg",
+          "unit": "deg",
+          "min": 55.0
+        },
+        {
+          "name": "cmrr_dB",
+          "unit": "dB",
+          "min": 20.0
+        },
+        {
+          "name": "vcm_out_V",
+          "unit": "V",
+          "min": 0.6,
+          "max": 1.2
+        },
+        {
+          "name": "vdiff_offset_V",
+          "unit": "V",
+          "max": 0.03
+        }
+      ]
+    }
+  ]
+}

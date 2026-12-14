@@ -1,0 +1,250 @@
+{
+  "id": "blind01_nauta_diff_ota",
+  "tier": "T4",
+  "family": "blind_elec12_nauta_diff_ota",
+  "variant": 0,
+  "seed": 2026121201,
+  "generator_version": "blind_elec12_v1",
+  "subckt": "TOP",
+  "ports": [
+    "INP",
+    "INN",
+    "OUTP",
+    "OUTN",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_inp_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "INP",
+        "VSS",
+        "VSS"
+      ],
+      "w": 3.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_inp_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTN",
+        "INP",
+        "VDD",
+        "VDD"
+      ],
+      "w": 9.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_inn_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "INN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 3.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_inn_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTP",
+        "INN",
+        "VDD",
+        "VDD"
+      ],
+      "w": 9.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_dp_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "OUTP",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_dp_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTP",
+        "OUTP",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_dn_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "OUTN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_dn_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTN",
+        "OUTN",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_xp_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "OUTP",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.7,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_xp_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTN",
+        "OUTP",
+        "VDD",
+        "VDD"
+      ],
+      "w": 5.1,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_xn_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "OUTN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 1.7,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_xn_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTP",
+        "OUTN",
+        "VDD",
+        "VDD"
+      ],
+      "w": 5.1,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP INP INN OUTP OUTN VDD VSS\nXM_inp_n OUTN INP VSS VSS sky130_fd_pr__nfet_01v8 w=6.0 l=1.0 nf=2 m=1\nXM_inp_p OUTN INP VDD VDD sky130_fd_pr__pfet_01v8 w=18.0 l=1.0 nf=2 m=1\nXM_inn_n OUTP INN VSS VSS sky130_fd_pr__nfet_01v8 w=6.0 l=1.0 nf=2 m=1\nXM_inn_p OUTP INN VDD VDD sky130_fd_pr__pfet_01v8 w=18.0 l=1.0 nf=2 m=1\nXM_dp_n OUTP OUTP VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=1.0 nf=2 m=1\nXM_dp_p OUTP OUTP VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.0 nf=2 m=1\nXM_dn_n OUTN OUTN VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=1.0 nf=2 m=1\nXM_dn_p OUTN OUTN VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=1.0 nf=2 m=1\nXM_xp_n OUTN OUTP VSS VSS sky130_fd_pr__nfet_01v8 w=3.4 l=1.0 nf=2 m=1\nXM_xp_p OUTN OUTP VDD VDD sky130_fd_pr__pfet_01v8 w=10.2 l=1.0 nf=2 m=1\nXM_xn_n OUTP OUTN VSS VSS sky130_fd_pr__nfet_01v8 w=3.4 l=1.0 nf=2 m=1\nXM_xn_p OUTP OUTN VDD VDD sky130_fd_pr__pfet_01v8 w=10.2 l=1.0 nf=2 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "INP",
+          "kind": "nfet"
+        },
+        "b": {
+          "gate": "INN",
+          "kind": "nfet"
+        },
+        "nets": [
+          [
+            "INP",
+            "INN"
+          ]
+        ],
+        "route_mirror": false,
+        "route_balance": true,
+        "route_tolerance": 0.25
+      },
+      {
+        "a": {
+          "gate": "INP",
+          "kind": "pfet"
+        },
+        "b": {
+          "gate": "INN",
+          "kind": "pfet"
+        },
+        "nets": [
+          [
+            "INP",
+            "INN"
+          ]
+        ],
+        "route_mirror": false
+      }
+    ],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 3678.4,
+  "area_ratio_limit": 1.5,
+  "description": "Nauta complementary push-pull fully-differential CMOS OTA (6-inverter architecture: 2 main input transconductance inverters + 2 diode-connected and 2 cross-coupled common-mode stabilization inverters) with high differential gain, wideband UGBW, and high CMRR."
+}

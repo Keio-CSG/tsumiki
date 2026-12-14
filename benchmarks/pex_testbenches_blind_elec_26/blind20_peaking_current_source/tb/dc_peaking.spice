@@ -1,0 +1,44 @@
+CMOS Peaking Current Source peak flatness, nominal current, Rout, line reg TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IIN VDD IIN 40u
+VOUT IOUT 0 1.1
+XDUT IIN IOUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+alter IIN = 30u
+op
+alter IIN = 50u
+op
+alter IIN = 40u
+alter VOUT = 1.0
+op
+alter VOUT = 1.2
+op
+alter VOUT = 1.1
+alter VA = 1.6
+op
+alter VA = 2.0
+op
+let iout_nom_A = abs(op1.i(VOUT))
+let i_lo = abs(op2.i(VOUT))
+let i_hi = abs(op3.i(VOUT))
+let i_v1 = abs(op4.i(VOUT))
+let i_v2 = abs(op5.i(VOUT))
+let i_d1 = abs(op6.i(VOUT))
+let i_d2 = abs(op7.i(VOUT))
+let peak_flatness_pct = 100.0 * max(abs(i_lo - iout_nom_A), abs(i_hi - iout_nom_A)) / max(iout_nom_A, 1e-12)
+let rout_ohm = 0.2 / max(abs(i_v2 - i_v1), 1e-12)
+let line_sens_pct_per_V = 100.0 * abs(i_d2 - i_d1) / (0.4 * max(iout_nom_A, 1e-12))
+echo RESULT iout_nom_A = $&iout_nom_A
+echo RESULT peak_flatness_pct = $&peak_flatness_pct
+echo RESULT rout_ohm = $&rout_ohm
+echo RESULT line_sens_pct_per_V = $&line_sens_pct_per_V
+quit
+.endc
+.end

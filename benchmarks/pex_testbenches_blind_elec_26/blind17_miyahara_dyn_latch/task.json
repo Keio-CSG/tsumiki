@@ -1,0 +1,249 @@
+{
+  "id": "blind17_miyahara_dyn_latch",
+  "tier": "T4",
+  "family": "blind_elec30_miyahara_dyn_latch",
+  "variant": 0,
+  "seed": 2026121317,
+  "generator_version": "blind_elec30_new18_v1",
+  "subckt": "TOP",
+  "ports": [
+    "INP",
+    "INN",
+    "CLK",
+    "OUTP",
+    "OUTN",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_tail",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_TAIL",
+        "CLK",
+        "VSS",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_inp",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "FN",
+        "INP",
+        "N_TAIL",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_inn",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "FP",
+        "INN",
+        "N_TAIL",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_rst1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "FN",
+        "CLK",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_rst2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "FP",
+        "CLK",
+        "VDD",
+        "VDD"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_pg1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTP",
+        "FN",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_pg2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTN",
+        "FP",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_nr1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "FN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_nr2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "FP",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_ln1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTP",
+        "OUTN",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_ln2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTN",
+        "OUTP",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_lp1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTP",
+        "OUTN",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_lp2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUTN",
+        "OUTP",
+        "VDD",
+        "VDD"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP INP INN CLK OUTP OUTN VDD VSS\nXM_tail N_TAIL CLK VSS VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_inp FN INP N_TAIL VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_inn FP INN N_TAIL VSS sky130_fd_pr__nfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_rst1 FN CLK VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1\nXM_rst2 FP CLK VDD VDD sky130_fd_pr__pfet_01v8 w=12.0 l=0.5 nf=2 m=1\nXM_pg1 OUTP FN VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_pg2 OUTN FP VDD VDD sky130_fd_pr__pfet_01v8 w=32.0 l=0.5 nf=4 m=1\nXM_nr1 OUTP FN VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1\nXM_nr2 OUTN FP VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=0.5 nf=2 m=1\nXM_ln1 OUTP OUTN VSS VSS sky130_fd_pr__nfet_01v8 w=12.0 l=0.5 nf=2 m=1\nXM_ln2 OUTN OUTP VSS VSS sky130_fd_pr__nfet_01v8 w=12.0 l=0.5 nf=2 m=1\nXM_lp1 OUTP OUTN VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=0.5 nf=2 m=1\nXM_lp2 OUTN OUTP VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=0.5 nf=2 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "INP",
+          "kind": "nfet"
+        },
+        "b": {
+          "gate": "INN",
+          "kind": "nfet"
+        },
+        "nets": [
+          [
+            "INP",
+            "INN"
+          ]
+        ],
+        "route_mirror": false,
+        "route_balance": true,
+        "route_tolerance": 0.25
+      }
+    ],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 4246.0,
+  "area_ratio_limit": 1.5,
+  "description": "Miyahara self-timed two-stage dynamic latch comparator (PMOS input pre-amplifier directly gating dynamic NMOS latch tails) for high-speed SAR ADC quantization."
+}

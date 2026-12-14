@@ -1,0 +1,31 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_schmitt",
+      "tb": "tb/tran_schmitt.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "vout_hi_V",
+          "unit": "V",
+          "min": 1.65
+        },
+        {
+          "name": "vout_lo_V",
+          "unit": "V",
+          "max": 0.15
+        },
+        {
+          "name": "v_hyst_V",
+          "unit": "V",
+          "min": 0.05,
+          "max": 0.5
+        }
+      ]
+    }
+  ]
+}

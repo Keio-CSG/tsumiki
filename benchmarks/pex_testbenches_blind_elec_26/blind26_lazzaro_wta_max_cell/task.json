@@ -1,0 +1,260 @@
+{
+  "id": "blind26_lazzaro_wta_max_cell",
+  "tier": "T4",
+  "family": "blind_elec30_lazzaro_wta_max_cell",
+  "variant": 0,
+  "seed": 2026121326,
+  "generator_version": "blind_elec30_new18_v1",
+  "subckt": "TOP",
+  "ports": [
+    "INA",
+    "INB",
+    "OUTA",
+    "OUTB",
+    "IBIAS",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_b0",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IBIAS",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_tc",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "N_COM",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_1a",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "INA",
+        "N_COM",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 2.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_1b",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "INB",
+        "N_COM",
+        "VSS",
+        "VSS"
+      ],
+      "w": 6.0,
+      "l": 2.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_2a",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8_lvt",
+      "nets": [
+        "N_DA",
+        "INA",
+        "N_COM",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_2b",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8_lvt",
+      "nets": [
+        "N_DB",
+        "INB",
+        "N_COM",
+        "VSS"
+      ],
+      "w": 8.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_da",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "nets": [
+        "N_DA",
+        "N_DA",
+        "VDD",
+        "VDD"
+      ],
+      "w": 10.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_db",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "nets": [
+        "N_DB",
+        "N_DB",
+        "VDD",
+        "VDD"
+      ],
+      "w": 10.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_pa",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "nets": [
+        "OUTA",
+        "N_DA",
+        "VDD",
+        "VDD"
+      ],
+      "w": 10.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_pb",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "nets": [
+        "OUTB",
+        "N_DB",
+        "VDD",
+        "VDD"
+      ],
+      "w": 10.0,
+      "l": 0.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_oa_s",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTA",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_ob_s",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUTB",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 2,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP INA INB OUTA OUTB IBIAS VDD VSS\nXM_b0 IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_tc N_COM IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.0 nf=4 m=1\nXM_1a INA N_COM VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=2.5 nf=4 m=1\nXM_1b INB N_COM VSS VSS sky130_fd_pr__nfet_01v8 w=24.0 l=2.5 nf=4 m=1\nXM_2a N_DA INA N_COM VSS sky130_fd_pr__nfet_01v8_lvt w=32.0 l=0.5 nf=4 m=1\nXM_2b N_DB INB N_COM VSS sky130_fd_pr__nfet_01v8_lvt w=32.0 l=0.5 nf=4 m=1\nXM_da N_DA N_DA VDD VDD sky130_fd_pr__pfet_01v8_lvt w=40.0 l=0.5 nf=4 m=1\nXM_db N_DB N_DB VDD VDD sky130_fd_pr__pfet_01v8_lvt w=40.0 l=0.5 nf=4 m=1\nXM_pa OUTA N_DA VDD VDD sky130_fd_pr__pfet_01v8_lvt w=40.0 l=0.5 nf=4 m=1\nXM_pb OUTB N_DB VDD VDD sky130_fd_pr__pfet_01v8_lvt w=40.0 l=0.5 nf=4 m=1\nXM_oa_s OUTA IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\nXM_ob_s OUTB IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.0 nf=2 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "INA",
+          "kind": "nfet",
+          "drain": "N_DA"
+        },
+        "b": {
+          "gate": "INB",
+          "kind": "nfet",
+          "drain": "N_DB"
+        },
+        "nets": [
+          [
+            "INA",
+            "INB"
+          ]
+        ],
+        "route_mirror": false,
+        "route_balance": true,
+        "route_tolerance": 0.25
+      }
+    ],
+    "matching_groups": [
+      {
+        "id": "wta_sense_pair_cc",
+        "members": [
+          {
+            "kind": "nfet",
+            "gate": "N_COM",
+            "drain": "INA",
+            "w_um": 6.0,
+            "l_um": 2.5
+          },
+          {
+            "kind": "nfet",
+            "gate": "N_COM",
+            "drain": "INB",
+            "w_um": 6.0,
+            "l_um": 2.5
+          }
+        ],
+        "common_centroid": true,
+        "centroid_tolerance_um": 0.005,
+        "same_orientation": true,
+        "check_second_moment": false
+      }
+    ],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 7304.0,
+  "area_ratio_limit": 1.5,
+  "description": "Lazzaro analog Winner-Take-All (WTA) competitive current-mode max-selector cell with ABBA common-centroid matched sensing transistors and symmetric differential output slicers."
+}

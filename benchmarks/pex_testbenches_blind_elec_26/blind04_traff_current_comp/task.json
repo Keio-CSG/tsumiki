@@ -1,0 +1,232 @@
+{
+  "id": "blind04_traff_current_comp",
+  "tier": "T4",
+  "family": "blind_elec12_traff_current_comp",
+  "variant": 0,
+  "seed": 2026121204,
+  "generator_version": "blind_elec12_v1",
+  "subckt": "TOP",
+  "ports": [
+    "IIN_P",
+    "IIN_N",
+    "OUT",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_m1",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IIN_P",
+        "IIN_P",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_m2",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "MID1",
+        "IIN_P",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_p1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "MID1",
+        "MID1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_p2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "INODE",
+        "MID1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_m3",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IIN_N",
+        "IIN_N",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_m4",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "INODE",
+        "IIN_N",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_tr_n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VDD",
+        "VINV1",
+        "INODE",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_tr_p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "VSS",
+        "VINV1",
+        "INODE",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 0.25,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_i1n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "VINV1",
+        "INODE",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_i1p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "VINV1",
+        "INODE",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 0.25,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_i2n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUT",
+        "VINV1",
+        "VSS",
+        "VSS"
+      ],
+      "w": 2.0,
+      "l": 0.25,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_i2p",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUT",
+        "VINV1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 0.25,
+      "nf": 2,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP IIN_P IIN_N OUT VDD VSS\nXM_m1 IIN_P IIN_P VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.5 nf=2 m=1\nXM_m2 MID1 IIN_P VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.5 nf=2 m=1\nXM_p1 MID1 MID1 VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=0.5 nf=2 m=1\nXM_p2 INODE MID1 VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=0.5 nf=2 m=1\nXM_m3 IIN_N IIN_N VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.5 nf=2 m=1\nXM_m4 INODE IIN_N VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.5 nf=2 m=1\nXM_tr_n VDD VINV1 INODE VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.25 nf=2 m=1\nXM_tr_p VSS VINV1 INODE VDD sky130_fd_pr__pfet_01v8 w=8.0 l=0.25 nf=2 m=1\nXM_i1n VINV1 INODE VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.25 nf=2 m=1\nXM_i1p VINV1 INODE VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=0.25 nf=2 m=1\nXM_i2n OUT VINV1 VSS VSS sky130_fd_pr__nfet_01v8 w=4.0 l=0.25 nf=2 m=1\nXM_i2p OUT VINV1 VDD VDD sky130_fd_pr__pfet_01v8 w=8.0 l=0.25 nf=2 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "IIN_P",
+          "kind": "nfet",
+          "drain": "IIN_P"
+        },
+        "b": {
+          "gate": "IIN_N",
+          "kind": "nfet",
+          "drain": "IIN_N"
+        },
+        "nets": [
+          [
+            "IIN_P",
+            "IIN_N"
+          ]
+        ],
+        "route_mirror": false
+      }
+    ],
+    "matching_groups": [],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 1870.0,
+  "area_ratio_limit": 1.5,
+  "description": "Traff high-speed CMOS current-mode comparator with differential input current subtractor, complementary NMOS/PMOS source-follower shunt-feedback low-Z input stage, and rail-to-rail slicer."
+}

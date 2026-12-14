@@ -1,0 +1,31 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "tran_scmv",
+      "tb": "tb/tran_scmv.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "osc_swing_V",
+          "unit": "V",
+          "min": 1.4
+        },
+        {
+          "name": "f_low_Hz",
+          "unit": "Hz",
+          "min": 5000000.0,
+          "max": 100000000.0
+        },
+        {
+          "name": "f_tune_ratio",
+          "unit": "ratio",
+          "min": 1.8
+        }
+      ]
+    }
+  ]
+}

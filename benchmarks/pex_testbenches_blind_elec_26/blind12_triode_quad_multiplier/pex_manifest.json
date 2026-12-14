@@ -1,0 +1,30 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_four_quadrant",
+      "tb": "tb/dc_mult4q.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "q_pos_min_V",
+          "unit": "V",
+          "min": 0.04
+        },
+        {
+          "name": "q_neg_max_V",
+          "unit": "V",
+          "max": -0.04
+        },
+        {
+          "name": "max_feedthrough_ratio",
+          "unit": "ratio",
+          "max": 0.12
+        }
+      ]
+    }
+  ]
+}

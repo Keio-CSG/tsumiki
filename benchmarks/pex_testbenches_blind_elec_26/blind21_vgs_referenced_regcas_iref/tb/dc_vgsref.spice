@@ -1,0 +1,36 @@
+Vgs-referenced regulated-cascode Iref self-startup, line reg, ultra-high Rout TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VOUT IOUT 0 1.1
+XDUT IOUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+op
+alter VA = 1.6
+op
+alter VA = 2.0
+op
+alter VA = 1.8
+alter VOUT = 1.0
+op
+alter VOUT = 1.2
+op
+let iout_A = abs(op1.i(VOUT))
+let idd_A = abs(op1.i(VA))
+let i_16 = abs(op2.i(VOUT))
+let i_20 = abs(op3.i(VOUT))
+let i_v1 = abs(op4.i(VOUT))
+let i_v2 = abs(op5.i(VOUT))
+let line_reg_pct_per_V = 100.0 * abs(i_20 - i_16) / (0.4 * max(iout_A, 1e-12))
+let rout_ohm = 0.2 / max(abs(i_v2 - i_v1), 1e-12)
+echo RESULT iout_A = $&iout_A
+echo RESULT idd_A = $&idd_A
+echo RESULT line_reg_pct_per_V = $&line_reg_pct_per_V
+echo RESULT rout_ohm = $&rout_ohm
+quit
+.endc
+.end

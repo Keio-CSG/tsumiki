@@ -1,0 +1,35 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_ac_multitanh",
+      "tb": "tb/dc_ac_multitanh.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "gm_flatness_180mV",
+          "unit": "ratio",
+          "min": 0.72
+        },
+        {
+          "name": "voff_V",
+          "unit": "V",
+          "max": 0.025
+        },
+        {
+          "name": "mid_gain_dB",
+          "unit": "dB",
+          "min": 4.0
+        },
+        {
+          "name": "bw_3db_Hz",
+          "unit": "Hz",
+          "min": 40000000.0
+        }
+      ]
+    }
+  ]
+}

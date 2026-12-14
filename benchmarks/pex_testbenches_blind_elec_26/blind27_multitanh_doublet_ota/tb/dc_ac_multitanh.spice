@@ -1,0 +1,40 @@
+Gilbert Multi-Tanh Doublet linearized OTA gain, flatness, offset, BW TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+IB VDD IBIAS 30u
+VCM NCM 0 1.15
+VDIFF NDF 0 dc 0 ac 1.0
+EP INP NCM NDF 0 0.5
+EN INN NCM NDF 0 -0.5
+CLP OUTP VSS 100f
+CLN OUTN VSS 100f
+XDUT INP INN OUTP OUTN IBIAS VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+dc VDIFF -0.25 0.25 0.01
+let vdiff_out = v(OUTP) - v(OUTN)
+let avdiff_out = abs(vdiff_out)
+let av_vec = deriv(vdiff_out)
+meas dc av0 find av_vec at=0.0
+meas dc av_p180 find av_vec at=0.18
+meas dc av_m180 find av_vec at=-0.18
+meas dc voff_V find avdiff_out at=0.0
+let gm_flatness_180mV = min(av_p180, av_m180) / max(abs(av0), 1e-12)
+echo RESULT av0 = $&av0
+echo RESULT gm_flatness_180mV = $&gm_flatness_180mV
+echo RESULT voff_V = $&voff_V
+ac dec 50 10k 2G
+let vdiff_ac = v(OUTP) - v(OUTN)
+let gain_db = db(vdiff_ac)
+let mid_gain_dB = gain_db[0]
+let targ = mid_gain_dB - 3.0
+meas ac bw_3db_Hz when gain_db=targ fall=1
+echo RESULT mid_gain_dB = $&mid_gain_dB
+echo RESULT bw_3db_Hz = $&bw_3db_Hz
+quit
+.endc
+.end

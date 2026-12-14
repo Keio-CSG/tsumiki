@@ -1,0 +1,36 @@
+CMOS Thyristor Delay Oscillator oscillation and monotonic VCTRL tuning TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 PWL(0 0 0.5n 1.8 300n 1.8)
+VC VCTRL 0 0.70
+CL OUT VSS 20f
+XDUT VCTRL OUT VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.1n 300n uic
+meas tran vmax_lo max v(OUT) from=60n to=300n
+meas tran vmin_lo min v(OUT) from=60n to=300n
+let vpp_lo_V = vmax_lo - vmin_lo
+meas tran t1_lo when v(OUT)=0.9 rise=1 td=60n
+meas tran t4_lo when v(OUT)=0.9 rise=4 td=60n
+let f_lo_Hz = 3.0 / max(t4_lo - t1_lo, 1e-12)
+echo RESULT f_lo_Hz = $&f_lo_Hz
+alter VC = 1.25
+tran 0.1n 150n uic
+meas tran vmax_hi max v(OUT) from=30n to=150n
+meas tran vmin_hi min v(OUT) from=30n to=150n
+let vpp_hi_V = vmax_hi - vmin_hi
+meas tran t1_hi when v(OUT)=0.9 rise=1 td=30n
+meas tran t4_hi when v(OUT)=0.9 rise=4 td=30n
+let f_hi_Hz = 3.0 / max(t4_hi - t1_hi, 1e-12)
+let tune_ratio = f_hi_Hz / max(tran1.f_lo_Hz, 1.0)
+let vpp_min_V = min(tran1.vpp_lo_V, vpp_hi_V)
+echo RESULT vpp_min_V = $&vpp_min_V
+echo RESULT f_hi_Hz = $&f_hi_Hz
+echo RESULT tune_ratio = $&tune_ratio
+quit
+.endc
+.end

@@ -1,0 +1,36 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "ac_gyrator",
+      "tb": "tb/ac_gyrator.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "f_peak_lo",
+          "unit": "Hz",
+          "min": 15000000.0,
+          "max": 300000000.0
+        },
+        {
+          "name": "peaking_over_dc_dB",
+          "unit": "dB",
+          "min": 5.0
+        },
+        {
+          "name": "high_rej_dB",
+          "unit": "dB",
+          "min": 10.0
+        },
+        {
+          "name": "f_tune_ratio",
+          "unit": "ratio",
+          "min": 1.15
+        }
+      ]
+    }
+  ]
+}

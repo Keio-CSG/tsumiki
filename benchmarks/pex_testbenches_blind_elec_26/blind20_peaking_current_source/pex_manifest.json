@@ -1,0 +1,36 @@
+{
+  "pex_mode": "RC",
+  "credit_unit": "metric",
+  "tests": [
+    {
+      "id": "dc_peaking",
+      "tb": "tb/dc_peaking.spice",
+      "corner": "tt",
+      "temperature_C": 27,
+      "timeout_seconds": 90,
+      "measures": [
+        {
+          "name": "iout_nom_A",
+          "unit": "A",
+          "min": 1e-05,
+          "max": 8e-05
+        },
+        {
+          "name": "peak_flatness_pct",
+          "unit": "%",
+          "max": 15.0
+        },
+        {
+          "name": "rout_ohm",
+          "unit": "Ohm",
+          "min": 250000.0
+        },
+        {
+          "name": "line_sens_pct_per_V",
+          "unit": "%/V",
+          "max": 12.0
+        }
+      ]
+    }
+  ]
+}

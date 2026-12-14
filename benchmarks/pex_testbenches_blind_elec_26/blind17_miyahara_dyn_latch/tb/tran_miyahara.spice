@@ -1,0 +1,30 @@
+Miyahara self-timed dynamic latch comparator +15mV/-15mV decision & delay TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+VCLK CLK 0 pulse(0 1.8 5n 0.2n 0.2n 10n 20n)
+VIP INP 0 pwl(0 0.9075 19n 0.9075 19.5n 0.8925 40n 0.8925)
+VIN INN 0 pwl(0 0.8925 19n 0.8925 19.5n 0.9075 40n 0.9075)
+CLP OUTP VSS 30f
+CLN OUTN VSS 30f
+XDUT INP INN CLK OUTP OUTN VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+tran 0.05n 40n uic
+let vdiff = v(OUTP) - v(OUTN)
+let avdiff = abs(vdiff)
+meas tran vreset_diff_V find avdiff at=4n
+meas tran vdiff_pos_V find vdiff at=14n
+meas tran vdiff_neg_V find vdiff at=34n
+meas tran t_pos_cross when vdiff=0.9 rise=1 td=5n
+let t_dec_ns = (t_pos_cross - 5n) * 1e9
+echo RESULT vreset_diff_V = $&vreset_diff_V
+echo RESULT vdiff_pos_V = $&vdiff_pos_V
+echo RESULT vdiff_neg_V = $&vdiff_neg_V
+echo RESULT t_dec_ns = $&t_dec_ns
+quit
+.endc
+.end

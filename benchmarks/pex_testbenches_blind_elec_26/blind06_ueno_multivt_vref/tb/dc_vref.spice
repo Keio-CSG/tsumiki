@@ -1,0 +1,23 @@
+Multi-Vt resistorless voltage reference Vref, line regulation, startup TT27
+@@PDK_LIB@@
+.include dut_pex.spice
+.temp 27
+.option reltol=1e-4 abstol=1e-12 method=gear
+VG VSS 0 0
+VA VDD 0 1.8
+XDUT VREF VDD VSS DUT_WRAPPER
+.control
+set numdgt=12
+dc VA 1.5 2.0 0.05
+meas dc vref_1p5 find v(VREF) at=1.5
+meas dc vref_1p8 find v(VREF) at=1.8
+meas dc vref_2p0 find v(VREF) at=2.0
+meas dc idd_raw find i(VA) at=1.8
+let line_reg_mV_V = abs(vref_2p0 - vref_1p5) / 0.5 * 1000.0
+let idd_A = abs(idd_raw)
+echo RESULT vref_1p8 = $&vref_1p8
+echo RESULT line_reg_mV_V = $&line_reg_mV_V
+echo RESULT idd_A = $&idd_A
+quit
+.endc
+.end

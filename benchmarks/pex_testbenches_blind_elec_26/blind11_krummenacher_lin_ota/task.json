@@ -1,0 +1,214 @@
+{
+  "id": "blind11_krummenacher_lin_ota",
+  "tier": "T4",
+  "family": "blind_elec12_krummenacher_lin_ota",
+  "variant": 0,
+  "seed": 2026121211,
+  "generator_version": "blind_elec12_v1",
+  "subckt": "TOP",
+  "ports": [
+    "INP",
+    "INN",
+    "OUT",
+    "IBIAS",
+    "VDD",
+    "VSS"
+  ],
+  "devices": [
+    {
+      "name": "XM_b0",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "IBIAS",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.5,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_tp",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "SP",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_tn",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "SN",
+        "IBIAS",
+        "VSS",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_1p",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "D1",
+        "INP",
+        "SP",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_1n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "OUT",
+        "INN",
+        "SN",
+        "VSS"
+      ],
+      "w": 4.0,
+      "l": 1.0,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_2p",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "SP",
+        "INP",
+        "SN",
+        "VSS"
+      ],
+      "w": 1.5,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_2n",
+      "kind": "nfet",
+      "model": "sky130_fd_pr__nfet_01v8",
+      "nets": [
+        "SN",
+        "INN",
+        "SP",
+        "VSS"
+      ],
+      "w": 1.5,
+      "l": 2.0,
+      "nf": 2,
+      "m": 1
+    },
+    {
+      "name": "XM_p1",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "D1",
+        "D1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    },
+    {
+      "name": "XM_p2",
+      "kind": "pfet",
+      "model": "sky130_fd_pr__pfet_01v8",
+      "nets": [
+        "OUT",
+        "D1",
+        "VDD",
+        "VDD"
+      ],
+      "w": 4.0,
+      "l": 1.5,
+      "nf": 4,
+      "m": 1
+    }
+  ],
+  "netlist": ".subckt TOP INP INN OUT IBIAS VDD VSS\nXM_b0 IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=8.0 l=1.5 nf=2 m=1\nXM_tp SP IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.5 nf=4 m=1\nXM_tn SN IBIAS VSS VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.5 nf=4 m=1\nXM_1p D1 INP SP VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.0 nf=4 m=1\nXM_1n OUT INN SN VSS sky130_fd_pr__nfet_01v8 w=16.0 l=1.0 nf=4 m=1\nXM_2p SP INP SN VSS sky130_fd_pr__nfet_01v8 w=3.0 l=2.0 nf=2 m=1\nXM_2n SN INN SP VSS sky130_fd_pr__nfet_01v8 w=3.0 l=2.0 nf=2 m=1\nXM_p1 D1 D1 VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=1.5 nf=4 m=1\nXM_p2 OUT D1 VDD VDD sky130_fd_pr__pfet_01v8 w=16.0 l=1.5 nf=4 m=1\n.ends TOP\n",
+  "constraints": {
+    "guard_rings": true,
+    "symmetric_pairs": [
+      {
+        "a": {
+          "gate": "INP",
+          "kind": "nfet",
+          "drain": "D1"
+        },
+        "b": {
+          "gate": "INN",
+          "kind": "nfet",
+          "drain": "OUT"
+        },
+        "nets": [
+          [
+            "INP",
+            "INN"
+          ]
+        ],
+        "route_mirror": false,
+        "route_balance": true,
+        "route_tolerance": 0.25
+      }
+    ],
+    "matching_groups": [
+      {
+        "id": "kj_dual_tail_cc",
+        "members": [
+          {
+            "kind": "nfet",
+            "gate": "IBIAS",
+            "drain": "SP",
+            "w_um": 4.0,
+            "l_um": 1.5
+          },
+          {
+            "kind": "nfet",
+            "gate": "IBIAS",
+            "drain": "SN",
+            "w_um": 4.0,
+            "l_um": 1.5
+          }
+        ],
+        "common_centroid": true,
+        "centroid_tolerance_um": 0.005,
+        "same_orientation": true,
+        "check_second_moment": false
+      }
+    ],
+    "dummies": [],
+    "net_classes": {},
+    "differential_nets": [],
+    "coupling_pairs": [],
+    "max_aspect_ratio": 4.0
+  },
+  "area_bound_um2": 4334.0,
+  "area_ratio_limit": 1.5,
+  "description": "Krummenacher-Joehl linearized CMOS transconductor using cross-coupled active-triode source-degeneration MOSFETs and ABBA common-centroid matched dual tail current sinks."
+}
